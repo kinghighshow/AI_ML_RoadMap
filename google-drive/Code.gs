@@ -8,11 +8,17 @@
 // true: you get an email each time a student hands something in.
 var EMAIL_ME = true;
 
+// The address of the website. Personal links for students start with it.
+var SITE = 'https://kinghighshow.github.io/AI_ML_RoadMap/';
+
 var SHEET = 'Submissions';
-var HEADERS = ['Received', 'Milestone', 'Student', 'Project link', 'Status', 'Score', 'Feedback',
+var HEADERS = ['Received', 'Milestone', 'Student ID', 'Student', 'Project link', 'Status', 'Score', 'Feedback',
   'Description', 'How AI was used', 'Demo link', 'Checklist', 'Assessment', 'Student code', 'Entry id'];
 var STATUSES = ['Waiting for review', 'In review', 'Changes requested', 'Approved'];
 var DAILY_LIMIT = 200;   // stops a stranger from filling the sheet
+
+var PEOPLE = 'Students';
+var PEOPLE_HEADERS = ['Student ID', 'Name', 'Personal link (send this to the student)', 'Private code'];
 
 /** A student hands in a project. */
 function doPost(e) {
@@ -21,18 +27,22 @@ function doPost(e) {
     var problem = check_(d);
     if (problem) return reply_({ ok: false, error: problem });
 
+    ready_();
     var lock = LockService.getScriptLock();
     lock.waitLock(20000);
     try {
-      var sheet = sheet_();
+      var sheet = book_().getSheetByName(SHEET);
+      var person = person_(d.code);
+      if (person) d.student = person.name || d.student;
+      d.studentId = person ? person.id : '';
       var rows = rows_(sheet);
       // The same entry sent twice (a slow connection, a second click) is saved once.
-      if (rows.some(function (r) { return r[13] === d.id; })) return reply_({ ok: true });
+      if (rows.some(function (r) { return r[14] === d.id; })) return reply_({ ok: true });
       var dayAgo = Date.now() - 24 * 60 * 60 * 1000;
       var today = rows.filter(function (r) { return new Date(r[0]).getTime() > dayAgo; });
       if (today.length >= DAILY_LIMIT) return reply_({ ok: false, error: 'Too many entries today. Try again tomorrow.' });
 
-      sheet.appendRow([new Date(), Number(d.milestone), safe_(d.student), safe_(d.link), STATUSES[0], '', '',
+      sheet.appendRow([new Date(), Number(d.milestone), safe_(d.studentId), safe_(d.student), safe_(d.link), STATUSES[0], '', '',
         safe_(d.about), safe_(d.ai), safe_(d.demo), safe_(d.checklist), safe_(d.assessment), d.code, d.id]);
       SpreadsheetApp.flush();
     } finally {
@@ -49,21 +59,29 @@ function doPost(e) {
 /** The website asks for one student's entries, using that student's private code. */
 function doGet(e) {
   var code = String((e && e.parameter && e.parameter.student) || '');
-  if (!/^[a-z][a-z0-9]{15}$/.test(code)) return reply_({ ok: true, entries: [] });
-  var entries = rows_(sheet_())
-    .filter(function (r) { return r[12] === code; })
+  ready_();
+  if (!CODE.test(code)) return reply_({ ok: true, student: null, entries: [] });
+  var entries = rows_(book_().getSheetByName(SHEET))
+    .filter(function (r) { return r[13] === code; })
     .map(function (r) {
-      return { received: new Date(r[0]).toISOString(), milestone: r[1], link: r[3],
-        status: String(r[4]), score: String(r[5]), feedback: String(r[6]) };
+      return { received: new Date(r[0]).toISOString(), milestone: r[1], link: r[4],
+        status: String(r[5]), score: String(r[6]), feedback: String(r[7]) };
     })
     .reverse();
-  return reply_({ ok: true, entries: entries });
+  return reply_({ ok: true, student: person_(code), entries: entries });
 }
+
+/** You type a student ID and a name in the Students tab. The link appears by itself. */
+function onEdit(e) {
+  if (e && e.range && e.range.getSheet().getName() === PEOPLE) links_(e.range.getSheet());
+}
+
+var CODE = /^[a-z][a-z0-9]{15}$/;
 
 function check_(d) {
   if (!d || typeof d !== 'object') return 'The entry is empty.';
   if (!/^[1-5]$/.test(String(d.milestone))) return 'The milestone number is wrong.';
-  if (!/^[a-z][a-z0-9]{15}$/.test(String(d.code)) || !/^[a-z][a-z0-9]{15}$/.test(String(d.id))) return 'The student code is wrong.';
+  if (!CODE.test(String(d.code)) || !CODE.test(String(d.id))) return 'The student code is wrong.';
   if (!String(d.student || '').trim()) return 'The name is missing.';
   if (!/^https?:\/\/\S+$/.test(String(d.link || ''))) return 'The project link is wrong.';
   if (d.demo && !/^https?:\/\/\S+$/.test(String(d.demo))) return 'The demo link is wrong.';
@@ -83,20 +101,78 @@ function rows_(sheet) {
   return last < 2 ? [] : sheet.getRange(2, 1, last - 1, HEADERS.length).getValues();
 }
 
+function book_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+
+/** The student who owns a private code, or null when you have not added them. */
+function person_(code) {
+  var sheet = book_().getSheetByName(PEOPLE), last = sheet.getLastRow();
+  if (last < 2) return null;
+  var row = sheet.getRange(2, 1, last - 1, 4).getValues().filter(function (r) { return r[3] === code && String(r[0]).trim(); })[0];
+  return row ? { id: String(row[0]).trim(), name: String(row[1]).trim() } : null;
+}
+
+/** Gives every student in the list a private code and a personal link. */
+function links_(sheet) {
+  var last = sheet.getLastRow();
+  if (last < 2) return;
+  var rows = sheet.getRange(2, 1, last - 1, 4).getValues(), seen = {}, codes = {};
+  rows.forEach(function (r, i) {
+    var id = String(r[0]).trim(), code = String(r[3]);
+    if (!id && !code) return;
+    if (!CODE.test(code) || codes[code]) code = 'a' + Utilities.getUuid().replace(/-/g, '').slice(0, 12) + Utilities.getUuid().slice(0, 3);
+    codes[code] = true;
+    var link = !id ? 'Add a student ID' : seen[id.toLowerCase()] ? 'This student ID is already used above' : SITE + '#me=' + code;
+    if (id) seen[id.toLowerCase()] = true;
+    if (r[2] !== link || r[3] !== code) sheet.getRange(i + 2, 3, 1, 2).setValues([[link, code]]);
+  });
+}
+
+/** Makes the two tabs the first time, and adds the Student ID column to an older sheet. */
+function ready_() {
+  var sheet = book_().getSheetByName(SHEET);
+  if (sheet && book_().getSheetByName(PEOPLE) && sheet.getRange(1, 3).getValue() === HEADERS[2]) return;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    sheet = sheet_();
+    if (sheet.getRange(1, 3).getValue() !== HEADERS[2]) {
+      sheet.insertColumnBefore(3);
+      sheet.getRange(1, 3).setValue(HEADERS[2]);
+      sheet.setColumnWidth(3, 100);
+    }
+    people_();
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function people_() {
+  var sheet = book_().getSheetByName(PEOPLE);
+  if (sheet) return sheet;
+  sheet = book_().insertSheet(PEOPLE, 1);
+  sheet.appendRow(PEOPLE_HEADERS);
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, 4).setFontWeight('bold');
+  [110, 180, 560, 170].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
+  sheet.getRange('A2:B').setNumberFormat('@');   // keeps an ID such as 001 as you typed it
+  return sheet;
+}
+
 /** Finds the Submissions tab, or makes it the first time. */
 function sheet_() {
-  var book = SpreadsheetApp.getActiveSpreadsheet();
+  var book = book_();
   var sheet = book.getSheetByName(SHEET);
   if (sheet) return sheet;
   sheet = book.insertSheet(SHEET, 0);
   sheet.appendRow(HEADERS);
   sheet.setFrozenRows(1);
   sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-  [130, 80, 120, 240, 150, 60, 360, 360, 280, 200, 280, 100, 150, 150].forEach(function (w, i) {
+  [130, 80, 100, 120, 240, 150, 60, 360, 360, 280, 200, 280, 100, 150, 150].forEach(function (w, i) {
     sheet.setColumnWidth(i + 1, w);
   });
-  sheet.getRange('A2:N').setWrap(true).setVerticalAlignment('top');
-  sheet.getRange('E2:E').setDataValidation(
+  sheet.getRange('A2:O').setWrap(true).setVerticalAlignment('top');
+  sheet.getRange('F2:F').setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
   return sheet;
 }
@@ -104,7 +180,7 @@ function sheet_() {
 function tell_(d) {
   try {
     MailApp.sendEmail(Session.getEffectiveUser().getEmail(),
-      'Milestone ' + d.milestone + ' from ' + String(d.student).replace(/\s+/g, ' '),
+      'Milestone ' + d.milestone + ' from ' + (d.studentId ? d.studentId + ' ' : '') + String(d.student).replace(/\s+/g, ' '),
       'Project: ' + d.link + '\n\n' + d.about + '\n\nReview it here: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
   } catch (err) {
     console.error(err);   // the entry is already saved, so a failed email is not a failed hand-in
@@ -115,8 +191,9 @@ function reply_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Run this once from the editor. It makes the Submissions tab and asks for permission. */
+/** Run this once from the editor. It makes the two tabs and asks for permission. */
 function setup() {
-  sheet_();
+  ready_();
+  links_(people_());
   MailApp.getRemainingDailyQuota();
 }

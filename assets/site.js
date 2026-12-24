@@ -191,6 +191,39 @@ const ask = async (url, options = {}) => {
   return r.json();
 };
 
+// Who the teacher says this student is. It comes from the Students tab in the Sheet.
+const greet = () => {
+  const me = load().me;
+  for (const el of $$("[data-me]")) {
+    el.hidden = !me;
+    if (me) el.textContent = `${me.name ? `Hello, ${me.name}. ` : ""}Your student ID is ${me.id}.`;
+  }
+};
+const fetchMine = async code => {
+  const answer = await ask(`${cfg.scriptUrl}?student=${code}`);
+  if (!answer.ok) throw 0;
+  if (answer.student || load().me) save({ me: answer.student || null });
+  greet();
+  return answer;
+};
+// A personal link ends in #me= and the private code.
+const invite = /^#me=([a-z][a-z0-9]{15})$/.exec(location.hash);
+if (invite) {
+  const said = $("#hello");
+  const tell = text => { if (said) { said.hidden = false; said.textContent = text; } };
+  const old = { code: load().code, me: load().me };
+  tell("Opening your personal link…");
+  ask(`${cfg.scriptUrl}?student=${invite[1]}`).then(answer => {
+    if (!answer.student) throw "unknown";
+    save({ code: invite[1], me: answer.student }); greet();
+    history.replaceState(null, "", location.pathname);
+  }).catch(why => {
+    if (old.me) greet();
+    tell(why === "unknown" ? "This link is not on your teacher's list. Ask your teacher for a new one." : "We could not check your personal link. Look at your connection, then open the link again.");
+  });
+}
+greet();
+
 // ---------- quizzes ----------
 const shuffle = list => {
   const a = [...list];
@@ -292,6 +325,13 @@ if (form) {
   const names = ["student", "link", "demo", "about", "ai"];
   const draft = load()[draftKey] || {};
   names.forEach(k => { if (draft[k]) f(k).value = draft[k]; });
+  // A student on the teacher's list does not type a name.
+  const known = () => {
+    const me = load().me;
+    f("student").closest(".field").hidden = !!me; $("#noId").hidden = !!me;
+    if (me) f("student").value = me.name || me.id;
+  };
+  known(); addEventListener("mine", known);
   const boxes = $$("[name=have]", form);
   boxes.forEach((b, i) => (b.checked = !!draft.have?.[i]));
   form.addEventListener("input", () => save({ [draftKey]: { ...Object.fromEntries(names.map(k => [k, f(k).value])), have: boxes.map(b => b.checked) } }));
@@ -343,7 +383,7 @@ if (form) {
       const answer = await ask(cfg.scriptUrl, { method: "POST", body: JSON.stringify({ ...entry, id }) });
       if (answer.ok) {
         save({ [draftKey]: { student: entry.student }, ["try" + n]: null });
-        names.slice(1).forEach(k => (f(k).value = "")); boxes.forEach(b => (b.checked = false));
+        names.slice(1).forEach(k => (f(k).value = "")); known(); boxes.forEach(b => (b.checked = false));
         tell("Sent", "Your teacher has your project. Their feedback will show up below on this page.");
         dispatchEvent(new Event("sent"));
       } else tell("Not sent", `${answer.error} Your text is still in the form.`);
@@ -369,8 +409,8 @@ if (subs) {
     if (!load().code) { status.textContent = none; return; }
     status.textContent = "Checking…"; refresh.disabled = true;
     try {
-      const answer = await ask(`${cfg.scriptUrl}?student=${studentCode()}`);
-      if (!answer.ok) throw 0;
+      const answer = await fetchMine(studentCode());
+      dispatchEvent(new Event("mine"));
       const list = answer.entries.filter(i => !only || String(i.milestone) === only);
       status.textContent = list.length ? "" : none;
       for (const i of list) {
@@ -393,13 +433,13 @@ if (subs) {
 
   const codeForm = $("#codeForm");
   if (codeForm) {
-    const draw = () => { $("#myCode").textContent = load().code || "You get a code when you hand in your first project."; };
+    const draw = () => { $("#myCode").textContent = load().code || "Open the personal link from your teacher to get your code."; };
     codeForm.addEventListener("submit", e => {
       e.preventDefault();
-      const value = $("#f-code").value.trim().toLowerCase(), good = CODE.test(value);
+      const value = $("#f-code").value.trim().toLowerCase().split("#me=").pop(), good = CODE.test(value);
       $("#e-code").hidden = good;
       if (!good) return $("#f-code").focus();
-      save({ code: value }); $("#f-code").value = ""; draw(); show();
+      save({ code: value, me: null }); greet(); $("#f-code").value = ""; draw(); show();
     });
     draw();
   }

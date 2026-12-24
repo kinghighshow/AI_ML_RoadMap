@@ -27,7 +27,7 @@ You do this once. It takes about ten minutes, on a computer.
 
 4. In the bar at the top, choose the function `setup` and press **Run**.
 5. Google asks for permission. Pick your account. Because you made this script yourself, Google says it has not verified the app. Choose **Advanced**, then **Go to (your project name)**, and allow it.
-6. Go back to the sheet. There is now a tab called **Submissions**.
+6. Go back to the sheet. There are now two tabs, **Submissions** and **Students**.
 
 **Make its web address**
 
@@ -40,7 +40,25 @@ You do this once. It takes about ten minutes, on a computer.
 10. In this repository, open `assets/config.js`, press the pencil, paste the address between the quotes after `scriptUrl:`, and press **Commit changes**.
 11. Wait a few minutes, hand in a test project on the site, and check that it appears in your sheet.
 
-If you change the script later, choose **Deploy**, **Manage deployments**, the pencil, **New version**, **Deploy**. That keeps the same address.
+## Update the script
+
+Do this when `google-drive/Code.gs` changes. Your address, your rows and the permission stay the same.
+
+1. In the sheet, open **Extensions**, then **Apps Script**. Replace all the code with the new [`google-drive/Code.gs`](google-drive/Code.gs) and press **Save**.
+2. Choose **Deploy**, then **Manage deployments**, then the pencil.
+3. Under **Version**, choose **New version**. Press **Deploy**.
+
+Do not choose "New deployment", because that makes a different address.
+
+## Give each student an ID
+
+1. Open the **Students** tab in the sheet.
+2. Type an ID you choose, such as `AI-001`, and the student's name.
+3. A **personal link** appears in the same row. Send it to that student only.
+
+When the student opens the link, the site greets them by name and shows their ID. Every project they hand in then arrives with their ID and name. They open the link once on each computer or phone they use.
+
+The ID is not a password. The personal link holds a private code, and only that code opens the student's feedback. If a link gets out, delete the code in the last column of the **Students** tab and send the new link that appears. Then change that student's code in the **Submissions** tab too, so they keep their old feedback.
 
 ## What the student sees
 
@@ -77,7 +95,7 @@ A good habit: point at any line of the project and ask the student to explain it
 
 - Quiz scores and finished weeks are saved in the student's own browser. You see an assessment score only when they submit a milestone.
 - Quiz answers can be found in the page source. The quizzes are for practice, not for grading.
-- Submissions are private: only you can open the sheet. Each student gets a random code, and the site uses it to show them their own feedback only. If a student loses the code, it is in the **Student code** column.
+- Submissions are private: only you can open the sheet. Each student has a private code inside their personal link, and the site uses it to show them their own feedback only. If a student loses the link, copy it again from the **Students** tab.
 - The script address is visible in the website's code. Someone who finds it could send a fake entry, but could not read your sheet. The script accepts 200 entries a day at most.
 - The form takes links and text, not files. Students share files through their project link.
 
