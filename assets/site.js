@@ -8,11 +8,15 @@ const cfg = window.COURSE;
 const KEY = "ai-roadmap-v1";
 let memory = {};
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return memory; } };
+// These items belong to the student and follow them to other devices.
+const MINE = /^(week|mile|quiz|exam|draft|step-week|step-mile)\d+$/;
+const store = all => { memory = all; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode: keep going */ } };
 const save = change => {
-  const all = { ...load(), ...change };
-  memory = all;
-  try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* private mode: keep going */ }
+  const all = { ...load(), ...change }, times = { ...all.t };
+  for (const k in change) if (MINE.test(k)) { times[k] = Date.now(); all.unsaved = true; }
+  store({ ...all, t: times });
   paint();
+  if (all.unsaved) saveSoon();
 };
 
 function paint() {
@@ -191,38 +195,110 @@ const ask = async (url, options = {}) => {
   return r.json();
 };
 
-// Who the teacher says this student is. It comes from the Students tab in the Sheet.
+// ---------- the student's account ----------
+// me = { id, name, on } comes from the Students tab in the teacher's Sheet.
 const greet = () => {
   const me = load().me;
   for (const el of $$("[data-me]")) {
     el.hidden = !me;
-    if (me) el.textContent = `${me.name ? `Hello, ${me.name}. ` : ""}Your student ID is ${me.id}.`;
+    if (me) el.textContent = `${me.name ? `Hello, ${me.name}. ` : ""}Your student ID is ${me.id}.${me.on === false ? " Your teacher has paused your access." : ""}`;
+  }
+  // The same rule runs in the head of each lesson, so a closed lesson never flashes up.
+  if ($("#gate")) {
+    const shut = !!cfg.lessonsNeedId && (!me || me.on === false);
+    document.documentElement.classList.toggle("locked", shut);
+    if (shut) document.documentElement.classList.remove("focus");
+    $("#gateHead").textContent = me ? "Your access is paused" : "This page is for enrolled students";
+    $("#gateText").textContent = me ? "Your teacher has paused your access. Your progress is saved. Ask your teacher to switch it on again, then reload this page."
+      : "Open the personal link from your teacher, or paste it here.";
+    $("#gate form").hidden = !!me;
   }
 };
-const fetchMine = async code => {
-  const answer = await ask(`${cfg.scriptUrl}?student=${code}`);
-  if (!answer.ok) throw 0;
-  if (answer.student || load().me) save({ me: answer.student || null });
-  greet();
-  return answer;
+
+let timer = 0, busy = false;
+const mine = () => {
+  const all = load(), data = {};
+  for (const k in all) if (MINE.test(k)) data[k] = [all[k], all.t?.[k] || 1];
+  return data;
 };
-// A personal link ends in #me= and the private code.
+const sync = async () => {
+  clearTimeout(timer);
+  const { code, me } = load();
+  if (!cfg.scriptUrl || !me || busy) return;
+  busy = true;
+  try {
+    store({ ...load(), unsaved: false });
+    const answer = await ask(cfg.scriptUrl, { method: "POST", body: JSON.stringify({ action: "sync", code, data: mine() }) });
+    if (!answer.ok) throw 0;
+    const all = load();
+    if (all.code === code) {
+      const times = { ...all.t };
+      for (const [k, [v, t]] of Object.entries(answer.data || {})) if (MINE.test(k) && t > (times[k] || 0)) { all[k] = v; times[k] = t; }
+      store({ ...all, t: times, me: answer.student || null, synced: answer.student?.on ? Date.now() : all.synced });
+      paint(); greet(); dispatchEvent(new Event("mine"));
+    }
+  } catch { store({ ...load(), unsaved: true }); }
+  busy = false; saveState();
+  if (load().unsaved) saveSoon(60000);
+};
+const saveSoon = (wait = 6000) => { clearTimeout(timer); if (load().me) timer = setTimeout(sync, wait); };
+// Leaving the page: send what is left without waiting for an answer.
+addEventListener("pagehide", () => {
+  const all = load();
+  if (all.unsaved && all.me && cfg.scriptUrl) navigator.sendBeacon?.(cfg.scriptUrl, JSON.stringify({ action: "sync", code: all.code, data: mine() }));
+});
+const saveState = () => {
+  const all = load();
+  for (const el of $$("[data-saved]")) el.textContent = !all.me ? "Your progress is saved in this browser only. Your teacher's personal link saves it to your student ID."
+    : all.unsaved || !all.synced ? "Your latest progress is waiting to be saved to your student ID. Stay online for a moment."
+    : "Your progress is saved to your student ID. It follows you to any device where you open your personal link.";
+};
+
+// A personal link ends in #me= and the private code. Resolves to a problem, or "" when it worked.
+const claim = async code => {
+  let answer;
+  try { answer = await ask(`${cfg.scriptUrl}?student=${code}`); } catch { return "We could not check your personal link. Look at your connection, then try again."; }
+  if (!answer.student) return "This link is not on your teacher's list. Ask your teacher for a new one.";
+  const before = load();
+  if (before.me && before.code !== code) {        // another student used this browser: save their work, then clear it
+    if (before.unsaved) await sync();
+    if (load().unsaved && !confirmSwitch) { confirmSwitch = true; return "The last student's work is not saved yet. Get online, or try again to switch anyway."; }
+    const kept = load();
+    for (const k in kept) if (MINE.test(k) || /^try/.test(k)) delete kept[k];
+    store({ ...kept, t: {}, unsaved: false, synced: 0 });
+  }
+  store({ ...load(), code, me: answer.student });
+  paint(); greet(); await sync();
+  return "";
+};
+let confirmSwitch = false;
 const invite = /^#me=([a-z][a-z0-9]{15})$/.exec(location.hash);
 if (invite) {
-  const said = $("#hello");
+  const said = $("#hello") || $("#gateSay");
   const tell = text => { if (said) { said.hidden = false; said.textContent = text; } };
-  const old = { code: load().code, me: load().me };
   tell("Opening your personal link…");
-  ask(`${cfg.scriptUrl}?student=${invite[1]}`).then(answer => {
-    if (!answer.student) throw "unknown";
-    save({ code: invite[1], me: answer.student }); greet();
-    history.replaceState(null, "", location.pathname);
-  }).catch(why => {
-    if (old.me) greet();
-    tell(why === "unknown" ? "This link is not on your teacher's list. Ask your teacher for a new one." : "We could not check your personal link. Look at your connection, then open the link again.");
-  });
+  claim(invite[1]).then(problem => problem ? tell(problem) : history.replaceState(null, "", location.pathname));
 }
-greet();
+// The link was opened in a tab that already shows this page.
+addEventListener("hashchange", () => { if (location.hash.startsWith("#me=")) location.reload(); });
+$("#gate form")?.addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = $("#gateLink").value.trim().toLowerCase().split("#me=").pop();
+  $("#gateSay").textContent = CODE.test(code) ? "Checking…" : "Paste the whole link. It ends in a code of 16 letters and numbers.";
+  if (CODE.test(code)) $("#gateSay").textContent = await claim(code);
+});
+greet(); saveState();
+addEventListener("mine", saveState);
+if (!invite) sync();
+
+// ---------- videos: YouTube is contacted only after the student presses play ----------
+for (const b of $$("[data-video]")) b.addEventListener("click", () => {
+  const f = document.createElement("iframe");
+  f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`;
+  f.title = b.dataset.title; f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  b.replaceWith(f); f.focus();
+});
 
 // ---------- quizzes ----------
 const shuffle = list => {
@@ -323,8 +399,11 @@ if (form) {
   const n = form.dataset.n, draftKey = "draft" + n;
   const f = name => form.elements[name];
   const names = ["student", "link", "demo", "about", "ai"];
-  const draft = load()[draftKey] || {};
-  names.forEach(k => { if (draft[k]) f(k).value = draft[k]; });
+  const draft = load()[draftKey] || {}, boxes = $$("[name=have]", form);
+  const fillDraft = d => {
+    names.forEach(k => { if (d[k]) f(k).value = d[k]; });
+    boxes.forEach((b, i) => (b.checked = !!d.have?.[i]));
+  };
   // A student on the teacher's list does not type a name.
   const known = () => {
     const me = load().me;
@@ -332,8 +411,9 @@ if (form) {
     if (me) f("student").value = me.name || me.id;
   };
   known(); addEventListener("mine", known);
-  const boxes = $$("[name=have]", form);
-  boxes.forEach((b, i) => (b.checked = !!draft.have?.[i]));
+  fillDraft(draft);
+  // A draft from another device arrives a moment later. It never replaces text that is already here.
+  addEventListener("mine", () => { if (!names.slice(1).some(k => f(k).value)) fillDraft(load()[draftKey] || {}); });
   form.addEventListener("input", () => save({ [draftKey]: { ...Object.fromEntries(names.map(k => [k, f(k).value])), have: boxes.map(b => b.checked) } }));
 
   const problem = (name, text) => {
@@ -409,8 +489,9 @@ if (subs) {
     if (!load().code) { status.textContent = none; return; }
     status.textContent = "Checking…"; refresh.disabled = true;
     try {
-      const answer = await fetchMine(studentCode());
-      dispatchEvent(new Event("mine"));
+      const answer = await ask(`${cfg.scriptUrl}?student=${studentCode()}`);
+      if (!answer.ok) throw 0;
+      if (answer.student?.on === false) { status.textContent = "Your teacher has paused your access."; refresh.disabled = false; return; }
       const list = answer.entries.filter(i => !only || String(i.milestone) === only);
       status.textContent = list.length ? "" : none;
       for (const i of list) {
@@ -434,12 +515,15 @@ if (subs) {
   const codeForm = $("#codeForm");
   if (codeForm) {
     const draw = () => { $("#myCode").textContent = load().code || "Open the personal link from your teacher to get your code."; };
-    codeForm.addEventListener("submit", e => {
+    codeForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const value = $("#f-code").value.trim().toLowerCase().split("#me=").pop(), good = CODE.test(value);
-      $("#e-code").hidden = good;
-      if (!good) return $("#f-code").focus();
-      save({ code: value, me: null }); greet(); $("#f-code").value = ""; draw(); show();
+      const value = $("#f-code").value.trim().toLowerCase().split("#me=").pop(), say = $("#e-code");
+      say.hidden = false;
+      say.textContent = CODE.test(value) ? "Checking…" : "Paste the whole link. It ends in a code of 16 letters and numbers.";
+      if (!CODE.test(value)) return $("#f-code").focus();
+      const problem = await claim(value);
+      say.textContent = problem; say.hidden = !problem;
+      if (!problem) { $("#f-code").value = ""; draw(); show(); }
     });
     draw();
   }
@@ -504,14 +588,20 @@ if (plot) {
 // ---------- home page: the road, inked up to where the student is ----------
 const road = $("#road");
 if (road) {
-  const stops = $$("[data-key]", road), saved = load();
-  let now = stops.findIndex(s => !saved[s.dataset.key]);
-  if (now < 0) now = stops.length;
-  stops.forEach((s, i) => { s.classList.toggle("past", i < now); s.classList.toggle("now", i === now); });
-  if (stops[now]) {
-    const here = document.createElement("span"); here.className = "here";
-    here.textContent = now ? "You are here" : "Start here"; stops[now].append(here);
-  }
+  const stops = $$("[data-key]", road);
+  let now = 0;
+  const mark = () => {
+    const saved = load();
+    now = stops.findIndex(s => !saved[s.dataset.key]);
+    if (now < 0) now = stops.length;
+    stops.forEach((s, i) => { s.classList.toggle("past", i < now); s.classList.toggle("now", i === now); });
+    $(".here", road)?.remove();
+    if (stops[now]) {
+      const here = document.createElement("span"); here.className = "here";
+      here.textContent = now ? "You are here" : "Start here"; stops[now].append(here);
+    }
+  };
+  mark();
   const route = () => {
     const box = road.getBoundingClientRect();
     const at = stops.map(s => { const r = $("i", s).getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
@@ -527,6 +617,7 @@ if (road) {
     $(".ink", road).setAttribute("d", now ? path(at.slice(0, now + 1)) : "");
   };
   route(); new ResizeObserver(route).observe(road); document.fonts?.ready.then(route);
+  addEventListener("mine", () => { const old = now; mark(); if (now !== old) route(); });
   const ink = $(".ink", road);
   if (now && !calm()) new IntersectionObserver((seen, watch) => {
     if (!seen.some(s => s.isIntersecting)) return;

@@ -50,15 +50,20 @@ Do this when `google-drive/Code.gs` changes. Your address, your rows and the per
 
 Do not choose "New deployment", because that makes a different address.
 
-## Give each student an ID
+## Student IDs, saved progress and access
 
-1. Open the **Students** tab in the sheet.
-2. Type an ID you choose, such as `AI-001`, and the student's name.
-3. A **personal link** appears in the same row. Send it to that student only.
+Everything happens in the **Students** tab of your sheet.
 
-When the student opens the link, the site greets them by name and shows their ID. Every project they hand in then arrives with their ID and name. They open the link once on each computer or phone they use.
+1. Type an ID you choose, such as `AI-001`, and the student's name.
+2. A **personal link** appears in the same row. Send it to that student only.
 
-The ID is not a password. The personal link holds a private code, and only that code opens the student's feedback. If a link gets out, delete the code in the last column of the **Students** tab and send the new link that appears. Then change that student's code in the **Submissions** tab too, so they keep their old feedback.
+When the student opens the link, the site knows them. Their finished weeks, quiz scores, last step and unsent drafts are saved to their ID, so they carry on from any phone or computer where they open the link. You see **Progress** and **Last seen** in their row, and every project arrives with their ID.
+
+**Access** is **On** or **Off**. When it is Off, the student cannot hand in, save progress or see feedback, and the site closes the lessons the next time they load a page. Their work is kept, so you can switch them On again at any time.
+
+**A link got out?** Delete the code in that student's **Private code** cell and send the new link that appears. Then put the new code in the **Student code** column of their old rows in **Submissions**, so they keep their feedback.
+
+**What this can and cannot block.** Handing in, saved progress and feedback are checked by your Google script, so nobody can get past that without a working link. The lessons are different. They are ordinary files in a public repository, so a person with technical skill can still read them on GitHub. To open the lessons to everyone, set `lessonsNeedId` to `false` in `assets/config.js`.
 
 ## What the student sees
 
@@ -66,6 +71,7 @@ The ID is not a password. The personal link holds a private code, and only that 
 - **One step at a time.** A lesson shows one small part, then the next. The page remembers the last step. "Show everything on one page" turns this off.
 - **Focus mode.** The button at the top of a lesson hides the menus, the list of steps and the footer, and stops all movement. Esc leaves it.
 - **The road on the home page** turns red up to the week the student has reached.
+- **Videos.** Every week has one main video that plays on the page. YouTube is contacted only after the student presses play.
 - **Learning resources** collects the videos, readings, interactive pages and exercises. It also shows which week covers each unit of the four courses.
 
 ## How to review
@@ -93,7 +99,7 @@ A good habit: point at any line of the project and ask the student to explain it
 
 ## Good to know
 
-- Quiz scores and finished weeks are saved in the student's own browser. You see an assessment score only when they submit a milestone.
+- Progress is saved to the student's ID a few seconds after each change. Without a personal link it stays in that browser only.
 - Quiz answers can be found in the page source. The quizzes are for practice, not for grading.
 - Submissions are private: only you can open the sheet. Each student has a private code inside their personal link, and the site uses it to show them their own feedback only. If a student loses the link, copy it again from the **Students** tab.
 - The script address is visible in the website's code. Someone who finds it could send a fake entry, but could not read your sheet. The script accepts 200 entries a day at most.
@@ -103,7 +109,7 @@ A good habit: point at any line of the project and ask the student to explain it
 
 | To change | Edit |
 | --- | --- |
-| Where submissions go | `assets/config.js` |
+| Where submissions go, and whether lessons need an ID | `assets/config.js` |
 | A lesson and its quiz | `weeks/week-01.html` to `week-18.html` |
 | The PowerPoint files | `slides/week-01.pptx` to `week-18.pptx` |
 | The list of free resources | `resources.html`, and the "Learn more" step in each week |

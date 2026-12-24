@@ -8,7 +8,8 @@
 <meta name="description" content="A step-by-step guide to AI and machine learning for complete beginners, with slides, quizzes and five milestone projects.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<script>{let d=document.documentElement;d.classList.add("js");}</script>
+<script src="assets/config.js"></script>
+<script>{let d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage["ai-roadmap-v1"])||{}}catch{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -26,8 +27,7 @@
 <section class="week"><h2>What a week feels like</h2><p>You flick through a few slides, then read one small step at a time. You run the code yourself and see the same answer. Then you build something of your own, and a short quiz shows you what stuck.</p><p>Too much on the screen? Press <b>Focus mode</b> on any lesson, and everything but the lesson goes away.</p><p><a href="setup.html">Set up your computer</a> before week 2.</p></section>
 <section class="lamp"><h2>When to use AI</h2><p class="intro">Working with AI is part of this course. So is knowing when to think alone. Every week shows one of these lights.</p><div><svg class="art " viewBox="0 0 120 390" aria-hidden="true"><path class="n" d="M60 2v26"/><rect x="12" y="28" width="96" height="360" rx="32"/><circle cx="60" cy="99" r="33" style="fill:#d81e4a"/><circle cx="60" cy="211" r="33" style="fill:#e9a400"/><circle cx="60" cy="323" r="33" style="fill:#1a7a4c"/></svg><dl><div><dt>AI off</dt><dd>Close the chat. This shows what you know by yourself.</dd></div><div><dt>AI as a coach</dt><dd>It may explain, question and hint. You write the code.</dd></div><div><dt>AI on</dt><dd>Let it write code. You direct it, test it and own the result.</dd></div></dl></div><p><a href="ai-guide.html">How to ask AI, and how to check it</a></p></section>
 </main>
-<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
-<script src="assets/config.js"></script>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p data-saved>Your progress is saved in this browser only.</p></footer>
 <script src="assets/site.js"></script>
 </body>
 </html>

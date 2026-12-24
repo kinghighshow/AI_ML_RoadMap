@@ -7,7 +7,8 @@
 <meta name="description" content="When AI is allowed in this course, how to ask, and how to check.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<script>{let d=document.documentElement;d.classList.add("js");}</script>
+<script src="assets/config.js"></script>
+<script>{let d=document.documentElement,s={};d.classList.add("js");try{s=JSON.parse(localStorage["ai-roadmap-v1"])||{}}catch{}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
@@ -50,8 +51,7 @@ How I knew: I looked for fit steps above the split line</code></pre></div>
 <p>This is not a confession. It is the part of your work that shows good judgement, and it counts towards your mark.</p>
 <h2>Keep people safe</h2>
 <p>Never paste passwords, private keys, or names and details of real people into an AI chat. Use made-up rows with the same shape.</p></main>
-<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
-<script src="assets/config.js"></script>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p data-saved>Your progress is saved in this browser only.</p></footer>
 <script src="assets/site.js"></script>
 </body>
 </html>

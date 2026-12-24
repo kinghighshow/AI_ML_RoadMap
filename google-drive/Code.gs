@@ -18,12 +18,14 @@ var STATUSES = ['Waiting for review', 'In review', 'Changes requested', 'Approve
 var DAILY_LIMIT = 200;   // stops a stranger from filling the sheet
 
 var PEOPLE = 'Students';
-var PEOPLE_HEADERS = ['Student ID', 'Name', 'Personal link (send this to the student)', 'Private code'];
+var PEOPLE_HEADERS = ['Student ID', 'Name', 'Access', 'Progress', 'Last seen',
+  'Personal link (send this to the student)', 'Private code', 'Saved data (do not edit)'];
 
-/** A student hands in a project. */
+/** The website sends a project, or a student's progress. */
 function doPost(e) {
   try {
     var d = JSON.parse(e.postData.contents);
+    if (d && d.action === 'sync') return reply_(sync_(d));
     var problem = check_(d);
     if (problem) return reply_({ ok: false, error: problem });
 
@@ -33,8 +35,10 @@ function doPost(e) {
     try {
       var sheet = book_().getSheetByName(SHEET);
       var person = person_(d.code);
-      if (person) d.student = person.name || d.student;
-      d.studentId = person ? person.id : '';
+      if (!person) return reply_({ ok: false, error: 'Open the personal link from your teacher first, then send again.' });
+      if (!person.on) return reply_({ ok: false, error: 'Your teacher has paused your access.' });
+      d.student = person.name || person.id;
+      d.studentId = person.id;
       var rows = rows_(sheet);
       // The same entry sent twice (a slow connection, a second click) is saved once.
       if (rows.some(function (r) { return r[14] === d.id; })) return reply_({ ok: true });
@@ -61,6 +65,8 @@ function doGet(e) {
   var code = String((e && e.parameter && e.parameter.student) || '');
   ready_();
   if (!CODE.test(code)) return reply_({ ok: true, student: null, entries: [] });
+  var person = person_(code);
+  if (person && !person.on) return reply_({ ok: true, student: public_(person), entries: [] });
   var entries = rows_(book_().getSheetByName(SHEET))
     .filter(function (r) { return r[13] === code; })
     .map(function (r) {
@@ -68,7 +74,7 @@ function doGet(e) {
         status: String(r[5]), score: String(r[6]), feedback: String(r[7]) };
     })
     .reverse();
-  return reply_({ ok: true, student: person_(code), entries: entries });
+  return reply_({ ok: true, student: public_(person), entries: entries });
 }
 
 /** You type a student ID and a name in the Students tab. The link appears by itself. */
@@ -107,30 +113,89 @@ function book_() { return SpreadsheetApp.getActiveSpreadsheet(); }
 function person_(code) {
   var sheet = book_().getSheetByName(PEOPLE), last = sheet.getLastRow();
   if (last < 2) return null;
-  var row = sheet.getRange(2, 1, last - 1, 4).getValues().filter(function (r) { return r[3] === code && String(r[0]).trim(); })[0];
-  return row ? { id: String(row[0]).trim(), name: String(row[1]).trim() } : null;
+  var rows = sheet.getRange(2, 1, last - 1, 8).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    if (r[6] === code && String(r[0]).trim()) {
+      return { row: i + 2, id: String(r[0]).trim(), name: String(r[1]).trim(), on: !/^\s*off\s*$/i.test(String(r[2])), seen: r[4], saved: String(r[7] || '') };
+    }
+  }
+  return null;
+}
+
+/** The part of a student's row that their own browser may see. */
+function public_(person) { return person ? { id: person.id, name: person.name, on: person.on } : null; }
+
+/**
+ * Keeps a student's progress in the Students tab. Every item carries the time it
+ * changed, so work from two devices is joined and the newest version of each item wins.
+ */
+function sync_(d) {
+  if (!CODE.test(String(d.code))) return { ok: false, error: 'The student code is wrong.' };
+  ready_();
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var person = person_(d.code);
+    if (!person || !person.on) return { ok: true, student: public_(person), data: {} };
+    var data = {}, changed = false;
+    try { data = clean_(JSON.parse(person.saved || '{}')); } catch (err) { console.error(err); }
+    var sent = clean_(d.data);
+    for (var k in sent) if (!data[k] || sent[k][1] > data[k][1]) { data[k] = sent[k]; changed = true; }
+    var text = JSON.stringify(data), sheet = book_().getSheetByName(PEOPLE);
+    if (text.length > 45000) return { ok: false, error: 'There is too much saved text.' };
+    if (changed) {
+      sheet.getRange(person.row, 8).setValue(text);
+      sheet.getRange(person.row, 4).setValue(count_(data, 'week') + ' of 18 weeks, ' + count_(data, 'mile') + ' of 5 milestones');
+    }
+    if (changed || !person.seen || Date.now() - new Date(person.seen).getTime() > 600000) sheet.getRange(person.row, 5).setValue(new Date());
+    SpreadsheetApp.flush();
+    return { ok: true, student: public_(person), data: data };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function count_(data, word) {
+  return Object.keys(data).filter(function (k) { return k.indexOf(word) === 0 && data[k][0] === true; }).length;
+}
+
+/** Lets through only the items the website saves: ticks, scores, the current step and unsent drafts. */
+function clean_(data) {
+  var out = {}, latest = Date.now() + 60000;
+  if (!data || typeof data !== 'object') return out;
+  Object.keys(data).forEach(function (k) {
+    var item = data[k];
+    if (!/^(week|mile|quiz|exam|draft|step-week|step-mile)\d{1,2}$/.test(k) || !Array.isArray(item) || typeof item[1] !== 'number') return;
+    var v = item[0], fine = v === null || typeof v === 'boolean' || typeof v === 'number' || (typeof v === 'string' && v.length <= 40);
+    if (/^draft/.test(k) && v && typeof v === 'object' && JSON.stringify(v).length <= 7000) fine = true;
+    if (fine) out[k] = [v, Math.min(item[1], latest)];
+  });
+  return out;
 }
 
 /** Gives every student in the list a private code and a personal link. */
 function links_(sheet) {
   var last = sheet.getLastRow();
   if (last < 2) return;
-  var rows = sheet.getRange(2, 1, last - 1, 4).getValues(), seen = {}, codes = {};
+  var rows = sheet.getRange(2, 1, last - 1, 8).getValues(), seen = {}, codes = {};
   rows.forEach(function (r, i) {
-    var id = String(r[0]).trim(), code = String(r[3]);
+    var id = String(r[0]).trim(), code = String(r[6]);
     if (!id && !code) return;
     if (!CODE.test(code) || codes[code]) code = 'a' + Utilities.getUuid().replace(/-/g, '').slice(0, 12) + Utilities.getUuid().slice(0, 3);
     codes[code] = true;
     var link = !id ? 'Add a student ID' : seen[id.toLowerCase()] ? 'This student ID is already used above' : SITE + '#me=' + code;
     if (id) seen[id.toLowerCase()] = true;
-    if (r[2] !== link || r[3] !== code) sheet.getRange(i + 2, 3, 1, 2).setValues([[link, code]]);
+    if (r[5] !== link || r[6] !== code) sheet.getRange(i + 2, 6, 1, 2).setValues([[link, code]]);
+    if (id && !String(r[2]).trim()) sheet.getRange(i + 2, 3).setValue('On');
   });
 }
 
 /** Makes the two tabs the first time, and adds the Student ID column to an older sheet. */
 function ready_() {
   var sheet = book_().getSheetByName(SHEET);
-  if (sheet && book_().getSheetByName(PEOPLE) && sheet.getRange(1, 3).getValue() === HEADERS[2]) return;
+  var people = book_().getSheetByName(PEOPLE);
+  if (sheet && people && sheet.getRange(1, 3).getValue() === HEADERS[2] && people.getRange(1, 3).getValue() === PEOPLE_HEADERS[2]) return;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -149,13 +214,15 @@ function ready_() {
 
 function people_() {
   var sheet = book_().getSheetByName(PEOPLE);
-  if (sheet) return sheet;
-  sheet = book_().insertSheet(PEOPLE, 1);
-  sheet.appendRow(PEOPLE_HEADERS);
+  if (sheet && sheet.getRange(1, 3).getValue() === PEOPLE_HEADERS[2]) return sheet;
+  if (sheet) for (var n = 0; n < 3; n++) sheet.insertColumnBefore(3);   // an earlier version of this tab had four columns
+  else sheet = book_().insertSheet(PEOPLE, 1);
+  sheet.getRange(1, 1, 1, 8).setValues([PEOPLE_HEADERS]).setFontWeight('bold');
   sheet.setFrozenRows(1);
-  sheet.getRange(1, 1, 1, 4).setFontWeight('bold');
-  [110, 180, 560, 170].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
+  [110, 180, 70, 230, 140, 560, 170, 200].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
   sheet.getRange('A2:B').setNumberFormat('@');   // keeps an ID such as 001 as you typed it
+  sheet.getRange('C2:C').setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(['On', 'Off'], true).build());
   return sheet;
 }
 
