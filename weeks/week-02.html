@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 2: Numbers, arrays and averages | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="You learn to handle thousands of numbers at once and to describe them honestly.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html" aria-current="page"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 2 of 18, in phase 1: Python and data</p>
+<h1>Numbers, arrays and averages</h1>
+<p class="lead">You learn to handle thousands of numbers at once and to describe them honestly.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Use NumPy to do math on whole lists of numbers in one line</li><li>Tell numerical, categorical and ordinal data apart</li><li>Explain what standard deviation says that the average hides</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>Pass a function to a function</h2>
+<p>In Python, a function is a thing you can hand to another function. This is useful for sorting and for applying one step to many items.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">people</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="mi">21</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Ben"</span><span class="p">,</span> <span class="mi">19</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Chi"</span><span class="p">,</span> <span class="mi">25</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">people</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">person</span><span class="p">:</span> <span class="n">person</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[(&#x27;Ben&#x27;, 19), (&#x27;Ada&#x27;, 21), (&#x27;Chi&#x27;, 25)]</pre></div>
+<p><code>lambda</code> makes a tiny function with no name. This one says: "given a person, return the second item." So the list is sorted by age.</p>
+<p>You can also build a list in one line. This is called a <strong>list comprehension</strong>:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">prices</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">p</span> <span class="o">*</span> <span class="mi">2</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">prices</span> <span class="k">if</span> <span class="n">p</span> <span class="o">&gt;</span> <span class="mi">15</span><span class="p">])</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[50, 80]</pre></div>
+<h2>Meet NumPy</h2>
+<p><strong>NumPy</strong> is a library. A library is a box of tools other people wrote. You open it with <code>import</code>. NumPy gives you the <strong>array</strong>: a list built for math.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">prices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">40</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prices</span><span class="p">[</span><span class="n">prices</span> <span class="o">&gt;</span> <span class="mi">15</span><span class="p">])</span>
+
+<span class="n">table</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span>
+                  <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>         <span class="c1"># (rows, columns)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>   <span class="c1"># add down each column</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[20 50 80]
+[15 30 45]
+[25 40]
+(2, 3)
+[5 7 9]</pre></div>
+<p>With a normal list you would need a loop for each of these. NumPy also works far faster on large data, and every ML library you will meet uses its ideas.</p>
+<h2>Know your data type</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Can you average it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Numerical</td>
+<td>Real amounts</td>
+<td>Height, price</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Categorical</td>
+<td>Names with no order</td>
+<td>City, colour</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ordinal</td>
+<td>Names with an order</td>
+<td>Small, medium, large</td>
+<td>Not directly</td>
+</tr>
+</tbody>
+</table></div>
+<p>A trap: a phone number or postcode is made of digits, but it is categorical. The average of two postcodes means nothing.</p>
+<h2>Population and sample</h2>
+<p>The <strong>population</strong> is everyone you care about. A <strong>sample</strong> is the part you actually measured. You want to know the average height of all students in a country. You measure 200. The 200 are your sample, and you use them to estimate the truth.</p>
+<h2>Describe the centre and the spread</h2>
+<p>Two classes sat the same test:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">class_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">68</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">69</span><span class="p">,</span> <span class="mi">72</span><span class="p">])</span>
+<span class="n">class_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">40</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">95</span><span class="p">,</span> <span class="mi">60</span><span class="p">])</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">marks</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">class_a</span><span class="p">),</span> <span class="p">(</span><span class="s2">"B"</span><span class="p">,</span> <span class="n">class_b</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="n">marks</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="s2">" std"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">marks</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">A mean 70.0  std 1.6
+B mean 70.0  std 26.2</pre></div>
+<p>The averages are the same. The classes are not. The <strong>standard deviation</strong> (std) says how far marks usually sit from the average. In class A everyone is close to 70. In class B the marks are all over the place.</p>
+<ul>
+<li><strong>Variance</strong> is the average squared distance from the mean. The standard deviation is its square root, which brings it back to normal units.</li>
+<li><strong>Range</strong> is the biggest value minus the smallest.</li>
+<li>The <strong>25th percentile</strong> is the value that 25% of the data sits below. The 75th works the same way.</li>
+<li><code>ddof=1</code> divides by one less than the count. Use it when your data is a sample.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">pay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1800</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2100</span><span class="p">,</span> <span class="mi">2200</span><span class="p">,</span> <span class="mi">2400</span><span class="p">,</span> <span class="mi">25000</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean  "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pay</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">pay</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"25th and 75th percentile"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">pay</span><span class="p">,</span> <span class="p">[</span><span class="mi">25</span><span class="p">,</span> <span class="mi">75</span><span class="p">]))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">mean   5917
+median 2150.0
+25th and 75th percentile [2025. 2350.]</pre></div>
+<p>One very rich person dragged the mean far above what anyone else earns. The median barely noticed. When data has extreme values, trust the median more.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Below are daily steps for a week. Use NumPy to find the mean, median, range and sample standard deviation. Then say which single day affects the mean the most.</p>
+<p><code>[4200, 5100, 4800, 5000, 4700, 5300, 19800]</code></p><details class="answer"><summary>Show a hint</summary><div><p>Range is <code>steps.max() - steps.min()</code>.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">steps</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">4200</span><span class="p">,</span> <span class="mi">5100</span><span class="p">,</span> <span class="mi">4800</span><span class="p">,</span> <span class="mi">5000</span><span class="p">,</span> <span class="mi">4700</span><span class="p">,</span> <span class="mi">5300</span><span class="p">,</span> <span class="mi">19800</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean  "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">steps</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"median"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">steps</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"range "</span><span class="p">,</span> <span class="n">steps</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">steps</span><span class="o">.</span><span class="n">min</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"std   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">steps</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"mean without the last day"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">steps</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">mean   6986
+median 5000.0
+range  15600
+std    5661
+mean without the last day 4850</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Ask AI to quiz you. It is good at making endless practice questions at your level.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Give me 5 short practice questions on mean, median and standard deviation for a beginner. Ask one at a time, wait for my answer, then tell me if I am right and why.</code></pre></div>
+<p><strong>Then check it.</strong> Run the numbers in NumPy yourself. AI chat tools sometimes make arithmetic mistakes, and this is an easy place to catch one.</p>
+<h2 id="build">Build this week</h2>
+<p>Redo your week 1 notebook with NumPy. Add variance, standard deviation, range and the 25th and 75th percentiles. Write three sentences describing your week of data to someone who has never heard of these words.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://statquest.org/video_index.html">StatQuest video index</a> Look for the videos on mean, variance and standard deviation.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz2",
+ "exam": false,
+ "items": [
+  {
+   "q": "Shirt sizes S, M, L and XL are which kind of data?",
+   "options": [
+    "Ordinal",
+    "Numerical",
+    "Categorical with no order",
+    "Continuous"
+   ],
+   "why": "The sizes have a natural order, but the gaps between them are not measured amounts."
+  },
+  {
+   "q": "House prices in a town include one palace. Which number best describes a typical house?",
+   "options": [
+    "The median",
+    "The mean",
+    "The maximum",
+    "The range"
+   ],
+   "why": "The palace pulls the mean upwards. The median is the middle house, so one extreme value hardly moves it."
+  },
+  {
+   "q": "Two shops have the same average daily sales, but shop B has a much bigger standard deviation. What does that tell you?",
+   "options": [
+    "Shop B's sales change more from day to day",
+    "Shop B sells more in total",
+    "Shop B has more customers",
+    "Shop B's average is wrong"
+   ],
+   "why": "Standard deviation measures spread. It says nothing about which shop sells more."
+  },
+  {
+   "q": "`a = np.array([1, 2, 3])`. What is `a * 2`?",
+   "options": [
+    "`[2 4 6]`",
+    "`[1 2 3 1 2 3]`",
+    "`6`",
+    "An error"
+   ],
+   "why": "NumPy multiplies each item. A normal Python list would be repeated instead, which is a common surprise."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week2" data-label="Mark week 2 as done">Mark week 2 as done</button><a class="btn" href="week-03.html">Go to week 3</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

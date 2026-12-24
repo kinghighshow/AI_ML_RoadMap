@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 6: Chance and probability | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Models never say &quot;yes&quot;. They say &quot;probably&quot;. This week you learn what that means.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html" aria-current="page"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 6 of 18, in phase 2: Math and statistics</p>
+<h1>Chance and probability</h1>
+<p class="lead">Models never say "yes". They say "probably". This week you learn what that means.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Simulate chance on a computer and compare it with a formula</li><li>Tell a probability mass function from a probability density function</li><li>Estimate an unknown probability from a sample</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>One yes-or-no try</h2>
+<p>A <strong>Bernoulli trial</strong> is one try with two outcomes: heads or tails, clicked or not, spam or not. You need only one number to describe it: <code>p</code>, the chance of "yes".</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>    <span class="c1"># a seed makes the "random" results repeatable</span>
+<span class="n">flips</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.5</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">flips</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"heads:"</span><span class="p">,</span> <span class="n">flips</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">"out of 10"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[False False False  True False  True False  True False False]
+heads: 3 out of 10</pre></div>
+<p>Ten fair flips often do not give exactly five heads. Small samples wobble. That is normal and it is the most important lesson of the week.</p>
+<h2>Many tries: the binomial distribution</h2>
+<p>If you repeat a Bernoulli trial n times and count the "yes" results, the count follows a <strong>binomial distribution</strong>.</p>
+<p>Example: 20% of visitors to a site buy something. Out of 10 visitors, how likely is it that exactly 2 buy?</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">binom</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"formula:   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">0.2</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">buyers</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="n">n</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">100_000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"simulation:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">buyers</span> <span class="o">==</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">formula:    0.302
+simulation: 0.3</pre></div>
+<p>We played out 100,000 groups of visitors and simply counted. The simulation agrees with the formula. If you ever doubt a formula, simulate it.</p>
+<p>A <strong>probability mass function</strong> (PMF) lists the chance of each separate outcome. All the chances add up to 1.</p>
+<h2>Guess p from a sample</h2>
+<p>In real life you do not know <code>p</code>. You see data and work backwards. Say 14 of 50 visitors bought. Which <code>p</code> makes that result most likely?</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">binom</span>
+
+<span class="n">p_values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.99</span><span class="p">,</span> <span class="mi">99</span><span class="p">)</span>
+<span class="n">likelihood</span> <span class="o">=</span> <span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="n">p_values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"best guess for p:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">p_values</span><span class="p">[</span><span class="n">likelihood</span><span class="o">.</span><span class="n">argmax</span><span class="p">()],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"simple share:    "</span><span class="p">,</span> <span class="mi">14</span> <span class="o">/</span> <span class="mi">50</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">best guess for p: 0.28
+simple share:     0.28</pre></div>
+<p>Trying every <code>p</code> and keeping the best one is called <strong>maximum likelihood</strong>. Many ML models are trained with exactly this idea. Here it lands on the plain share, 14 out of 50, which is comforting.</p>
+<h2>Smooth numbers: density functions</h2>
+<p>You can count heads, but height can be 170.1 or 170.1382. For continuous numbers, the chance of any one exact value is zero. So we ask about ranges instead: what is the chance of being between 165 and 175?</p>
+<p>A <strong>probability density function</strong> (PDF) is a curve. The <strong>area</strong> under it across a range is the probability.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+
+<span class="n">height</span> <span class="o">=</span> <span class="n">norm</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="mi">170</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>      <span class="c1"># mean 170, standard deviation 8</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"between 162 and 178:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">height</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mi">178</span><span class="p">)</span> <span class="o">-</span> <span class="n">height</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mi">162</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"between 154 and 186:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">height</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mi">186</span><span class="p">)</span> <span class="o">-</span> <span class="n">height</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mi">154</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"taller than 190:    "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">height</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mi">190</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">between 162 and 178: 0.683
+between 154 and 186: 0.954
+taller than 190:     0.0062</pre></div>
+<p>The bell shape is the <strong>normal distribution</strong>. About 68% of values sit within one standard deviation of the mean, and about 95% within two. <code>cdf(x)</code> means "the chance of being below x".</p>
+<h2>Random vectors</h2>
+<p>One person has a height <strong>and</strong> a weight, and the two are linked. A <strong>random vector</strong> is several random numbers drawn together. Their link is stored in a covariance matrix.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">mean</span> <span class="o">=</span> <span class="p">[</span><span class="mi">170</span><span class="p">,</span> <span class="mi">70</span><span class="p">]</span>
+<span class="n">cov</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">64</span><span class="p">,</span> <span class="mi">48</span><span class="p">],</span>
+       <span class="p">[</span><span class="mi">48</span><span class="p">,</span> <span class="mi">100</span><span class="p">]]</span>
+<span class="n">people</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">multivariate_normal</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="n">cov</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">5000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">people</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"correlation:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">people</span><span class="o">.</span><span class="n">T</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[[169.8  68.4]
+ [165.3  64.3]]
+correlation: 0.61</pre></div>
+<p>Each row of a dataset can be seen as one draw of a random vector. That is how statisticians picture your data tables.</p>
+<h2 id="try">Try it yourself</h2>
+<p>A free throw shooter scores 70% of the time. Out of 10 shots, what is the chance of scoring <strong>at least 9</strong>? Get the answer with the formula and with a simulation.</p><details class="answer"><summary>Show a hint</summary><div><p>"At least 9" means exactly 9 or exactly 10. Add the two chances.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">binom</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"formula:   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">)</span> <span class="o">+</span> <span class="n">binom</span><span class="o">.</span><span class="n">pmf</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">shots</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">binomial</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">100_000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"simulation:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">shots</span> <span class="o">&gt;=</span> <span class="mi">9</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">formula:    0.149
+simulation: 0.152</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>AI chat tools can get probability puzzles wrong while sounding very sure. That makes this a great week to practise checking.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Give me a short probability puzzle with two coins or two dice, and your answer with the steps.</code></pre></div>
+<p><strong>Then check it.</strong> Write a simulation with 100,000 tries. If your number and the AI's number disagree, find out who is wrong. Save this example, because it proves why we check.</p>
+<h2 id="build">Build this week</h2>
+<p>Pick a secret probability and simulate samples of 10, 100, 1,000 and 10,000 tries. For each size, repeat 200 times and draw a histogram of your estimates. Write what happens to the spread as the sample grows.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://mml-book.github.io/">Mathematics for Machine Learning</a> Chapter 6 covers probability and distributions.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz6",
+ "exam": false,
+ "items": [
+  {
+   "q": "You flip a fair coin 10 times and get 7 heads. What should you think?",
+   "options": [
+    "This is quite normal for a small sample",
+    "The coin must be unfair",
+    "The next flip will be tails",
+    "The code has a bug"
+   ],
+   "why": "Seven or more heads happens in about 17% of tries with a fair coin. The coin has no memory, so the next flip is still 50/50."
+  },
+  {
+   "q": "Which of these follows a binomial distribution?",
+   "options": [
+    "The number of buyers among 50 visitors",
+    "The height of a student",
+    "The exact time a bus arrives",
+    "The temperature at noon"
+   ],
+   "why": "It counts \"yes\" results over a fixed number of tries. The others are continuous measurements."
+  },
+  {
+   "q": "For a PDF, what gives you a probability?",
+   "options": [
+    "The area under the curve over a range",
+    "The height of the curve at one point",
+    "The highest point of the curve",
+    "The length of the curve"
+   ],
+   "why": "The height is a density, not a chance. The chance of one exact value is zero."
+  },
+  {
+   "q": "Marks are normal with mean 60 and standard deviation 10. About what share is between 40 and 80?",
+   "options": [
+    "95%",
+    "50%",
+    "68%",
+    "100%"
+   ],
+   "why": "40 and 80 are two standard deviations away on each side, which covers about 95%."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week6" data-label="Mark week 6 as done">Mark week 6 as done</button><a class="btn" href="week-07.html">Go to week 7</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

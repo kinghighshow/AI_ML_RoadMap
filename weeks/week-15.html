@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 15: Teach a computer to read | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reviews, messages and emails are data too. This week you turn words into numbers and measure mood.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html" aria-current="page"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 15 of 18, in phase 4: Deep learning and applications</p>
+<h1>Teach a computer to read</h1>
+<p class="lead">Reviews, messages and emails are data too. This week you turn words into numbers and measure mood.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Break text into words and reduce them to a common form with NLTK</li><li>Score the mood of a sentence with VADER</li><li>Beat it, or fail to, with a model you train yourself</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>Set up NLTK</h2>
+<p><strong>Natural language processing</strong> (NLP) means working with human language. NLTK is a teaching-friendly library for it. Install it with <code>pip install nltk</code>, then download the word lists once:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">nltk</span>
+<span class="n">nltk</span><span class="o">.</span><span class="n">download</span><span class="p">([</span><span class="s2">"punkt_tab"</span><span class="p">,</span> <span class="s2">"vader_lexicon"</span><span class="p">,</span> <span class="s2">"movie_reviews"</span><span class="p">,</span> <span class="s2">"wordnet"</span><span class="p">])</span></code></pre></div>
+<h2>Cut text into pieces</h2>
+<p><strong>Tokenization</strong> splits text into words and punctuation. <strong>Stemming</strong> chops off endings, so that "running" and "runs" count as the same word.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.stem</span><span class="w"> </span><span class="kn">import</span> <span class="n">PorterStemmer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.tokenize</span><span class="w"> </span><span class="kn">import</span> <span class="n">word_tokenize</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"The deliveries weren't late, and the drivers were amazing!"</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">word_tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">words</span><span class="p">)</span>
+
+<span class="n">stem</span> <span class="o">=</span> <span class="n">PorterStemmer</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">stem</span><span class="o">.</span><span class="n">stem</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">isalpha</span><span class="p">()])</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[&#x27;The&#x27;, &#x27;deliveries&#x27;, &#x27;were&#x27;, &quot;n&#x27;t&quot;, &#x27;late&#x27;, &#x27;,&#x27;, &#x27;and&#x27;, &#x27;the&#x27;, &#x27;drivers&#x27;, &#x27;were&#x27;, &#x27;amazing&#x27;, &#x27;!&#x27;]
+[&#x27;the&#x27;, &#x27;deliveri&#x27;, &#x27;were&#x27;, &#x27;late&#x27;, &#x27;and&#x27;, &#x27;the&#x27;, &#x27;driver&#x27;, &#x27;were&#x27;, &#x27;amaz&#x27;]</pre></div>
+<p>Look: "deliveries" became "deliveri". Stems are rough and are not always real words. That is fine, because only the computer reads them. Notice too that "weren't" became two pieces. If you throw away "n't", you turn "not late" into "late". Small cleaning choices can flip the meaning.</p>
+<h2>Words and their meaning</h2>
+<p><strong>Semantic analysis</strong> is about meaning. WordNet is a dictionary that links words with related meanings, and NLTK can read it.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">wordnet</span>
+
+<span class="k">for</span> <span class="n">meaning</span> <span class="ow">in</span> <span class="n">wordnet</span><span class="o">.</span><span class="n">synsets</span><span class="p">(</span><span class="s2">"bank"</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="n">meaning</span><span class="o">.</span><span class="n">definition</span><span class="p">())</span>
+
+<span class="n">happy</span> <span class="o">=</span> <span class="n">wordnet</span><span class="o">.</span><span class="n">synsets</span><span class="p">(</span><span class="s2">"happy"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">lemmas</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"opposite of happy:"</span><span class="p">,</span> <span class="n">happy</span><span class="o">.</span><span class="n">antonyms</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">name</span><span class="p">())</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">- sloping land (especially the slope beside a body of water)
+- a financial institution that accepts deposits and channels the money into lending activities
+- a long ridge or pile
+opposite of happy: unhappy</pre></div>
+<p>One word, several meanings. This is why language is hard: "bank" depends on the words around it.</p>
+<h2>Measure mood with VADER</h2>
+<p><strong>Sentiment analysis</strong> asks if a text is positive or negative. VADER uses a hand-made list of words with scores, plus rules for "not", capitals and exclamation marks. It needs no training. The compound score runs from -1 to 1.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.sentiment.vader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentimentIntensityAnalyzer</span>
+
+<span class="n">vader</span> <span class="o">=</span> <span class="n">SentimentIntensityAnalyzer</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"I love this phone"</span><span class="p">,</span>
+             <span class="s2">"I do not love this phone"</span><span class="p">,</span>
+             <span class="s2">"Great, it broke on the first day"</span><span class="p">,</span>
+             <span class="s2">"It arrived on Tuesday"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">vader</span><span class="o">.</span><span class="n">polarity_scores</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="s1">'compound'</span><span class="p">]</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0"> 0.64  I love this phone
+-0.52  I do not love this phone
+ 0.32  Great, it broke on the first day
+ 0.00  It arrived on Tuesday</pre></div>
+<p>Check the third one. A person hears sarcasm. VADER sees the word "great".</p>
+<h2>Train your own</h2>
+<p>Turn each review into numbers with <strong>TF-IDF</strong>. It counts words, but gives more weight to words that are rare elsewhere. "The" counts for little. "Dreadful" counts for a lot. Then use a classifier from week 10.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.corpus</span><span class="w"> </span><span class="kn">import</span> <span class="n">movie_reviews</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.sentiment.vader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentimentIntensityAnalyzer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.feature_extraction.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">TfidfVectorizer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+
+<span class="n">files</span> <span class="o">=</span> <span class="n">movie_reviews</span><span class="o">.</span><span class="n">fileids</span><span class="p">()</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="n">movie_reviews</span><span class="o">.</span><span class="n">raw</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"pos"</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">]</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">TfidfVectorizer</span><span class="p">(</span><span class="n">min_df</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">LogisticRegression</span><span class="p">())</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">vader</span> <span class="o">=</span> <span class="n">SentimentIntensityAnalyzer</span><span class="p">()</span>
+<span class="n">by_vader</span> <span class="o">=</span> <span class="p">[</span><span class="n">vader</span><span class="o">.</span><span class="n">polarity_scores</span><span class="p">(</span><span class="n">t</span><span class="p">)[</span><span class="s2">"compound"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">X_test</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"VADER    "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">by_vader</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"our model"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">accuracy_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">VADER     0.65
+our model 0.84</pre></div>
+<p>A model trained on film reviews beats general rules <strong>on film reviews</strong>. On text messages it might lose. Always test on the kind of text you will really use.</p>
+<h2>Where chat assistants fit in</h2>
+<p>A <strong>large language model</strong> (LLM) is a very large neural network trained to predict the next piece of text. It can judge mood, catch sarcasm and explain its answer. It also costs money for each request, is slower, and can be confidently wrong. A good problem solver asks: do I need it? For a million simple reviews, the small model above may be the better tool.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Find two sentences that fool VADER: one positive that it scores as negative, and one negative that it scores as positive. Say why it fails.</p><details class="answer"><summary>Show a hint</summary><div><p>Think of slang, sarcasm and words such as "sick" or "killer".</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">nltk.sentiment.vader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentimentIntensityAnalyzer</span>
+<span class="n">vader</span> <span class="o">=</span> <span class="n">SentimentIntensityAnalyzer</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"This cake is wicked and I would kill for another slice"</span><span class="p">,</span>
+             <span class="s2">"Oh great, another perfect Monday with no hot water"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">vader</span><span class="o">.</span><span class="n">polarity_scores</span><span class="p">(</span><span class="n">line</span><span class="p">)[</span><span class="s1">'compound'</span><span class="p">]</span><span class="si">:</span><span class="s2">5.2f</span><span class="si">}</span><span class="s2">  </span><span class="si">{</span><span class="n">line</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">-0.84  This cake is wicked and I would kill for another slice
+ 0.77  Oh great, another perfect Monday with no hot water</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>This week an AI assistant can also be a <strong>competitor</strong> to your model. Compare them as you would compare any two models.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Label each of these 30 reviews as positive or negative. Reply with a table of number and label only: [paste 30 reviews without the true labels]</code></pre></div>
+<p><strong>Then check it.</strong> Score the assistant, VADER and your own model against the true labels. Thirty is a small sample. What did week 7 teach you about small samples?</p>
+<h2 id="build">Build this week</h2>
+<p>Make a sentiment tool for one kind of text you care about, such as app reviews or film reviews. Compare VADER with your trained model, then study 10 mistakes and sort them by cause: sarcasm, "not", slang, mixed feelings. Save the trained model with <code>joblib.dump(model, "sentiment.joblib")</code>. You need it next week.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.nltk.org/book/">NLTK book</a> Chapters 1, 3 and 6.</li><li><a target="_blank" rel="noopener" href="https://www.nltk.org/howto/sentiment">NLTK sentiment guide</a> More VADER examples.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz15",
+ "exam": false,
+ "items": [
+  {
+   "q": "What does a stemmer do?",
+   "options": [
+    "Cuts words down to a common root",
+    "Translates words",
+    "Finds spelling mistakes",
+    "Deletes short words"
+   ],
+   "why": "It lets \"delivery\" and \"deliveries\" count as one word, even if the root is not a real word."
+  },
+  {
+   "q": "You remove \"not\" from all reviews as an unimportant word. What is the danger?",
+   "options": [
+    "\"Not good\" becomes \"good\"",
+    "The file gets bigger",
+    "The tokenizer stops working",
+    "Nothing, \"not\" has no meaning"
+   ],
+   "why": "Common stop-word lists contain \"not\". For sentiment, that one word flips the meaning."
+  },
+  {
+   "q": "Why does TF-IDF give \"the\" a low weight?",
+   "options": [
+    "It appears in almost every document",
+    "It is short",
+    "It is negative",
+    "It is not in the dictionary"
+   ],
+   "why": "A word that is everywhere cannot help tell one document from another."
+  },
+  {
+   "q": "Your model gets 85% on film reviews. You now want to use it on bank complaints. What should you do first?",
+   "options": [
+    "Test it on labelled bank complaints",
+    "Launch it, because 85% is good",
+    "Use a bigger computer",
+    "Remove the word \"film\""
+   ],
+   "why": "The words and style are different, so the old score may not carry over."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week15" data-label="Mark week 15 as done">Mark week 15 as done</button><a class="btn" href="week-16.html">Go to week 16</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

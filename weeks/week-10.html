@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 10: Predict a category | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Is this email spam? Is this lump harmful? This week your models choose between labels, and you learn to judge them properly.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html" aria-current="page"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 10 of 18, in phase 3: Classical machine learning</p>
+<h1>Predict a category</h1>
+<p class="lead">Is this email spam? Is this lump harmful? This week your models choose between labels, and you learn to judge them properly.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Train four different classifiers and compare them fairly</li><li>Read a confusion matrix and explain precision and recall</li><li>Choose the right score for the real cost of a mistake</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>Logistic regression: from a line to a chance</h2>
+<p>A straight line can give any number, but a chance must sit between 0 and 1. <strong>Logistic regression</strong> bends the line into an S-shape with the <strong>sigmoid</strong> function. The result is a probability. Above 0.5 we say "yes", unless we choose another cut-off.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sigmoid</span><span class="p">(</span><span class="n">z</span><span class="p">):</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[0.02 0.5  0.98]</pre></div>
+<p>Despite its name, logistic regression is used for <strong>classification</strong>.</p>
+<h2>Three other ways to decide</h2>
+<ul>
+<li><strong>Nearest neighbours (KNN):</strong> look at the 5 most similar past cases and take a vote. This uses distance from week 4, so scale your data.</li>
+<li><strong>Naïve Bayes:</strong> work out how likely each clue is within each class, then combine the clues. It is "naïve" because it acts as if the clues have nothing to do with each other. It is fast and works well on text.</li>
+<li><strong>Linear discriminant analysis (LDA):</strong> assume each class is a bell-shaped cloud, then draw the line that separates the clouds best.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.discriminant_analysis</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearDiscriminantAnalysis</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_score</span><span class="p">,</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.naive_bayes</span><span class="w"> </span><span class="kn">import</span> <span class="n">GaussianNB</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.neighbors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KNeighborsClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">y</span>                       <span class="c1"># now 1 means cancer</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">models</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"logistic"</span><span class="p">:</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">),</span>
+          <span class="s2">"neighbours"</span><span class="p">:</span> <span class="n">KNeighborsClassifier</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span>
+          <span class="s2">"naive bayes"</span><span class="p">:</span> <span class="n">GaussianNB</span><span class="p">(),</span>
+          <span class="s2">"lda"</span><span class="p">:</span> <span class="n">LinearDiscriminantAnalysis</span><span class="p">()}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">pipe</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">model</span><span class="p">)</span>
+    <span class="n">recall</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">scoring</span><span class="o">=</span><span class="s2">"recall"</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">acc</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">pipe</span><span class="p">,</span> <span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">12</span><span class="si">}</span><span class="s2"> accuracy </span><span class="si">{</span><span class="n">acc</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  recall </span><span class="si">{</span><span class="n">recall</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">logistic     accuracy 0.98  recall 0.97
+neighbours   accuracy 0.97  recall 0.92
+naive bayes  accuracy 0.93  recall 0.89
+lda          accuracy 0.96  recall 0.91</pre></div>
+<h2>Which mistakes did it make?</h2>
+<p>There are two ways to be wrong. Missing a cancer is far worse than a false alarm. A <strong>confusion matrix</strong> counts each kind.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">confusion_matrix</span><span class="p">,</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span><span class="p">,</span> <span class="n">roc_auc_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">y</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+
+<span class="n">guess</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">chance</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">confusion_matrix</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">guess</span><span class="p">))</span>     <span class="c1"># rows: truth, columns: guess</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"precision"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">guess</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"recall   "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">guess</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"AUC      "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">chance</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[[90  0]
+ [ 2 51]]
+precision 1.0
+recall    0.96
+AUC       0.996</pre></div>
+<ul>
+<li><strong>Precision:</strong> when the model says "cancer", how often is it right?</li>
+<li><strong>Recall:</strong> of all the real cancers, how many did it find?</li>
+<li>They pull against each other. Lower the cut-off and you catch more cancers, but raise more false alarms.</li>
+</ul>
+<p>The <strong>ROC curve</strong> shows this trade for every possible cut-off. <strong>AUC</strong> is the area under it: 1.0 is perfect and 0.5 is a coin flip. In words, AUC is the chance that a random sick patient gets a higher score than a random healthy one.</p>
+<h2>Read the model</h2>
+<p>For logistic regression, a positive coefficient pushes towards "yes" and a negative one towards "no". For Naïve Bayes, look at the average of each feature within each class. For LDA, look at the weight each feature has in the dividing line. Being able to say <strong>why</strong> a model answered as it did is often worth more than one extra point of accuracy.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Using the last model, lower the cut-off from 0.5 to 0.2. How do precision and recall change?</p><details class="answer"><summary>Show a hint</summary><div><p><code>guess = chance &gt;= 0.2</code></p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">precision_score</span><span class="p">,</span> <span class="n">recall_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">y</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">(),</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">chance</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">X_test</span><span class="p">)[:,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">cut</span> <span class="ow">in</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]:</span>
+    <span class="n">guess</span> <span class="o">=</span> <span class="n">chance</span> <span class="o">&gt;=</span> <span class="n">cut</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">cut</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">precision_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">guess</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" recall"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">recall_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span> <span class="n">guess</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">0.5 precision 1.0  recall 0.96
+0.2 precision 0.85  recall 0.98</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Use AI to think about consequences. The best metric depends on people, not on code.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>I am building a model that predicts [what] for [who]. Describe what happens to a real person when it gives a false alarm, and when it misses a case. Then argue for precision and argue for recall. Do not choose for me.</code></pre></div>
+<p><strong>Then check it.</strong> You choose. Write down your metric and your reason before you look at any scores.</p>
+<h2 id="build">Build this week</h2>
+<p>Take one yes-or-no dataset. Train all four classifiers with cross-validation and put the results in one table. Choose a metric first and defend it. Then show the confusion matrix of your best model and describe two cases it got wrong.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://statlearning.com">An Introduction to Statistical Learning</a> Read chapter 4 on classification.</li><li><a target="_blank" rel="noopener" href="https://statquest.org/video_index.html">StatQuest video index</a> See "ROC and AUC".</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz10",
+ "exam": false,
+ "items": [
+  {
+   "q": "Of 100 real fraud cases, the model finds 60. What is 60%?",
+   "options": [
+    "Recall",
+    "Precision",
+    "Accuracy",
+    "AUC"
+   ],
+   "why": "Recall is the share of real cases that were found. Precision looks at the alarms and asks how many were right."
+  },
+  {
+   "q": "A spam filter keeps hiding important emails. Which score should you improve?",
+   "options": [
+    "Precision",
+    "Recall",
+    "R²",
+    "The p-value"
+   ],
+   "why": "Good emails marked as spam are false alarms. Precision goes up when false alarms go down."
+  },
+  {
+   "q": "What does an AUC of 0.5 mean?",
+   "options": [
+    "The model ranks cases no better than a coin flip",
+    "The model is right half the time and that is good",
+    "Half of the data is missing",
+    "The cut-off must be 0.5"
+   ],
+   "why": "0.5 is the score for random ranking. 1.0 is perfect."
+  },
+  {
+   "q": "What does logistic regression give you before the cut-off?",
+   "options": [
+    "A probability between 0 and 1",
+    "A price",
+    "A group number",
+    "The nearest neighbour"
+   ],
+   "why": "The sigmoid squeezes the result between 0 and 1, and the cut-off turns it into a label."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week10" data-label="Mark week 10 as done">Mark week 10 as done</button><a class="btn" href="week-11.html">Go to week 11</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

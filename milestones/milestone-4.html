@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milestone 4: The shop helper app | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build a real desktop app that looks at a photo, reads a review and helps a small online shop.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html" aria-current="page"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Milestone 4 of 5, after weeks 13 to 16</p>
+<h1>The shop helper app</h1>
+<p class="lead">Build a real desktop app that looks at a photo, reads a review and helps a small online shop.</p>
+<p>A small clothes shop gets photos and customer reviews all day. Build one app with two tools. The first looks at a clothing photo and says what it is. The second reads a review and says if the customer is happy. The owner does not know what Python is.</p>
+<section class="panel" id="assessment"><h2>Phase 4 assessment</h2><p>Eight questions on this phase and the ones before it. You need 6 to pass, and you can take it again. Keep AI and your notes closed. Your score is added to your submission.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "exam4",
+ "exam": true,
+ "items": [
+  {
+   "q": "Your network's training loss falls but its validation loss starts to rise. What is happening?",
+   "options": [
+    "It has started to overfit",
+    "It needs many more epochs",
+    "The learning rate is zero",
+    "The test set is too big"
+   ],
+   "why": "It is now memorising the training data. Stop earlier, use more data or make the network smaller."
+  },
+  {
+   "q": "What does a convolution layer learn?",
+   "options": [
+    "The numbers in small windows that slide over the picture",
+    "The file names",
+    "The number of classes",
+    "The colours of the screen"
+   ],
+   "why": "Each window learns to respond to a pattern such as an edge or a texture."
+  },
+  {
+   "q": "Why are ReLU neurons popular in hidden layers?",
+   "options": [
+    "Their slope does not fade for positive inputs, so deep networks can learn",
+    "They always give a value from 0 to 1",
+    "They need no weights",
+    "They make the data smaller"
+   ],
+   "why": "Sigmoid and tanh go flat at the ends, which leaves gradient descent with almost no slope."
+  },
+  {
+   "q": "VADER gives a sarcastic complaint a happy score. Why?",
+   "options": [
+    "It adds up word scores and does not understand the situation",
+    "It was not trained for long enough",
+    "The review was too short",
+    "NLTK was not imported"
+   ],
+   "why": "VADER uses a word list and some rules. Sarcasm uses happy words with an unhappy meaning."
+  },
+  {
+   "q": "The app freezes for four seconds on every click. What is the likely cause?",
+   "options": [
+    "The model is loaded again on every click",
+    "The window is too small",
+    "The review is in capitals",
+    "Tkinter is not installed"
+   ],
+   "why": "Load it once at the start and reuse it. A profiler would show this straight away."
+  },
+  {
+   "q": "Phase 3 check: a CNN gets 91% and a random forest gets 87% on the same photos. What else should you compare?",
+   "options": [
+    "Speed, size and which mistakes each one makes",
+    "Nothing, the higher score always wins",
+    "The number of lines in the README",
+    "The name of the framework"
+   ],
+   "why": "The best model depends on where it will run and what each mistake costs."
+  },
+  {
+   "q": "Phase 2 check: you test on 20 reviews. Model A gets 17 right and model B gets 16. What do you conclude?",
+   "options": [
+    "There are far too few reviews to pick a winner",
+    "A is better",
+    "B is broken",
+    "The p-value is 17/20"
+   ],
+   "why": "One review out of 20 is easily luck. Test on hundreds."
+  },
+  {
+   "q": "Phase 1 check: 80% of your reviews are positive. What accuracy does a model get if it always says \"positive\"?",
+   "options": [
+    "80%",
+    "50%",
+    "20%",
+    "100%"
+   ],
+   "why": "This is the baseline. Always look at the balance of classes before you trust an accuracy."
+  }
+ ]
+}
+</script></section>
+<h2>Skills you must show</h2>
+<p>This project covers the whole of this phase and everything before it.</p>
+<div class="scroll skills"><table><thead><tr><th>From</th><th>Skill</th><th>How to show it</th></tr></thead><tbody><tr><td>Phase 1</td><td>Exploring data</td><td>Show the balance of classes, sample photos and the length of reviews before you train</td></tr><tr><td>Phase 2</td><td>Tests and uncertainty</td><td>Compare two models on the same test items and say if the gap could be luck. Show the chance next to each answer in the app</td></tr><tr><td>Phase 3</td><td>Baselines, pipelines and metrics</td><td>Beat a baseline for both tools. Use TF-IDF with a classic classifier for reviews, and report a confusion matrix for each tool</td></tr><tr><td>Week 13</td><td>Neural networks in two frameworks</td><td>Train the same small dense network in Keras and PyTorch on Fashion-MNIST, try two activations, and compare</td></tr><tr><td>Week 14</td><td>Computer vision</td><td>Train a CNN and prepare real photos with OpenCV: grey, resize, invert if needed</td></tr><tr><td>Week 15</td><td>NLP</td><td>Compare VADER with your own review model and study 10 mistakes</td></tr><tr><td>Week 16</td><td>Apps and speed</td><td>Build a Tkinter window and a command-line version. Profile it, speed one thing up and package it</td></tr></tbody></table></div>
+<h2>Steps</h2><ol><li>Sketch the app on paper. Show it to one person before you write code.</li><li>Train and save the photo model. Test it on five photos of your own clothes, not just the dataset.</li><li>Train and save the review model.</li><li>Write one Python file for each tool, with no window code inside.</li><li>Add the window and the command line on top of those files.</li><li>Profile it, improve it, package it, and try it on a computer without Python.</li></ol>
+<h2>What good looks like</h2><p>"The app scored well on dataset photos but got only 2 of my own 5 photos right. The dataset has light clothes on black. My photos had dark clothes on a white bed. After inverting my photos it got 4 of 5." The numbers here are invented, but this is the kind of honest detective work that earns full marks.</p>
+<h2>Using AI</h2><div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div><p>Use AI freely to build the window, the packaging and the glue code. You must be able to explain the network, the scores and any line your teacher points at. See <a href="../ai-guide.html">how to keep an AI log</a>.</p>
+<h2>How it is marked</h2>
+<div class="scroll"><table><thead><tr><th>What your teacher looks for</th><th>Points</th></tr></thead><tbody><tr><td>Your checklist is complete and the work runs on another computer</td><td>25</td></tr><tr><td>Skills from this phase and every earlier phase are used, and used correctly</td><td>30</td></tr><tr><td>Honest thinking: clear reasons, a fair comparison and stated limits</td><td>25</td></tr><tr><td>Clear README, plain words and a useful AI log</td><td>20</td></tr></tbody></table></div>
+<p>70 points or more is a pass. If you get less, you receive notes, improve the work and send it again. That is normal and not a failure.</p>
+<section class="panel" id="hand-in"><h2>Hand in milestone 4</h2>
+<p>Put your project on GitHub first. <a href="../setup.html#github">Here is how</a>. Your submission is public, so use a first name or nickname and leave out private details.</p>
+<form id="submit" novalidate data-n="4" data-title="The shop helper app">
+<div class="field"><label for="f-student">Your name</label><small id="h-student">A first name or nickname is enough.</small><input id="f-student" name="student" aria-describedby="h-student e-student" type="text" maxlength="60" autocomplete="nickname"><p class="err" id="e-student" hidden></p></div>
+<div class="field"><label for="f-link">Link to your project</label><small id="h-link">Usually a GitHub address, such as https://github.com/yourname/milestone-4</small><input id="f-link" name="link" aria-describedby="h-link e-link" type="url" inputmode="url" maxlength="300"><p class="err" id="e-link" hidden></p></div>
+<div class="field"><label for="f-demo">Link to a demo or video (optional)</label><small id="h-demo">For example a screen recording or a Colab notebook that anyone can open.</small><input id="f-demo" name="demo" aria-describedby="h-demo e-demo" type="url" inputmode="url" maxlength="300"><p class="err" id="e-demo" hidden></p></div>
+<div class="field"><label for="f-about">Short description</label><small id="h-about">What did you build, and what did you find out? Three to six sentences.</small><textarea id="f-about" name="about" aria-describedby="h-about e-about" maxlength="1500"></textarea><p class="err" id="e-about" hidden></p></div>
+<div class="field"><label for="f-ai">How did you use AI?</label><small id="h-ai">What did it do, what did you check, and what did it get wrong?</small><textarea id="f-ai" name="ai" aria-describedby="h-ai e-ai" maxlength="1000"></textarea><p class="err" id="e-ai" hidden></p></div>
+<fieldset class="field" style="border:0;padding:0;margin-inline:0"><legend class="lab">My project has</legend><label class="check"><input type="checkbox" name="have" value="Source code with a clear folder for each part"><span>Source code with a clear folder for each part</span></label><label class="check"><input type="checkbox" name="have" value="A packaged app, or a short video of it running"><span>A packaged app, or a short video of it running</span></label><label class="check"><input type="checkbox" name="have" value="A results page: baselines, scores, confusion matrices and time before and after"><span>A results page: baselines, scores, confusion matrices and time before and after</span></label><label class="check"><input type="checkbox" name="have" value="Five photos and five reviews that it gets wrong, with your guess as to why"><span>Five photos and five reviews that it gets wrong, with your guess as to why</span></label><label class="check"><input type="checkbox" name="have" value="A README and an `AI-LOG.md`"><span>A README and an <code>AI-LOG.md</code></span></label></fieldset>
+<button class="btn" type="submit">Prepare my submission</button>
+</form>
+<div class="sent" id="sent" tabindex="-1" hidden><h3>One step left</h3><p id="goText"></p><div class="next" style="margin-top:0"><a class="btn" id="go" target="_blank" rel="noopener" href="#">Open GitHub</a><button class="btn plain" type="button" id="asText">Copy as text</button></div></div>
+</section>
+<h2>Submissions and feedback</h2>
+<p id="subsText" role="status"></p><ul class="subs" id="subs" data-n="4"></ul>
+<button class="btn plain" type="button" id="refresh">Check again</button>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="mile4" data-label="Mark milestone 4 as done">Mark milestone 4 as done</button><a class="btn" href="../weeks/week-17.html">Go to phase 5</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

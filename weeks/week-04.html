@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 4: Matrices and distance | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="To a computer, a photo, a song and a customer are all just rows of numbers. This week you learn to work with them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html" aria-current="page"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 4 of 18, in phase 2: Math and statistics</p>
+<h1>Matrices and distance</h1>
+<p class="lead">To a computer, a photo, a song and a customer are all just rows of numbers. This week you learn to work with them.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Multiply, flip and invert a matrix, and say what each one is for</li><li>Measure how far apart two things are in more than one way</li><li>Explain what the rank of a matrix tells you</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>Why this matters</h2>
+<p>Suppose each customer is a row: <code>[age, visits per month]</code>. "Find customers like this one" becomes "find the rows closest to this row". So you need a way to measure closeness. That is what a <strong>norm</strong> does.</p>
+<p>A <strong>vector</strong> is a list of numbers. A <strong>matrix</strong> is a table of numbers. That is all.</p>
+<h2>Measure a vector</h2>
+<p>A <strong>norm</strong> is the length of a vector. There is more than one sensible way to measure length.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L1 "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>        <span class="c1"># 3 + 4: walking along city streets</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"L2 "</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>        <span class="c1"># straight line, as a bird flies</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"max"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">))</span>   <span class="c1"># only the biggest step counts</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">L1  7.0
+L2  5.0
+max 4.0</pre></div>
+<p>These all belong to one family called the <strong>p-norm</strong>: raise each number to the power p, add them, then take the p-th root. With p = 1 you get L1. With p = 2 you get L2.</p>
+<p>The <strong>distance</strong> between two things is the norm of their difference:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">ada</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">25</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>    <span class="c1"># age, visits</span>
+<span class="n">ben</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">27</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">eve</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">60</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ada to Ben"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">ada</span> <span class="o">-</span> <span class="n">ben</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ada to Eve"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">ada</span> <span class="o">-</span> <span class="n">eve</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">Ada to Ben 2.24
+Ada to Eve 35.13</pre></div>
+<p>Ada is much more like Ben. You have just done the core step of a real ML method called nearest neighbours.</p>
+<p>You can measure the gap between two matrices the same way. The <strong>Frobenius norm</strong> treats the whole table as one long vector:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">A</span> <span class="o">-</span> <span class="n">B</span><span class="p">))</span>   <span class="c1"># the tables differ by 2 in one place</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">2.0</pre></div>
+<h2>Multiply matrices</h2>
+<p>Rule: take a <strong>row</strong> from the left and a <strong>column</strong> from the right. Multiply the pairs and add them up.</p>
+<p>Here is a use you already understand. Rows are people, columns are how many apples and loaves they buy. The second table is the price in two shops.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">basket</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>     <span class="c1"># Ada: 2 apples, 1 loaf</span>
+                   <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>    <span class="c1"># Ben: 5 apples</span>
+<span class="n">price</span>  <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>     <span class="c1"># apple price in shop X, shop Y</span>
+                   <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">]])</span>    <span class="c1"># loaf price in shop X, shop Y</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">basket</span> <span class="o">@</span> <span class="n">price</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[[ 6  7]
+ [ 5 10]]</pre></div>
+<p>Check the first answer by hand. Ada in shop X: 2 × 1 + 1 × 4 = 6. The <code>@</code> sign does this for every person and shop at once.</p>
+<p>Two warnings. The number of columns on the left must match the number of rows on the right. And order matters: <code>A @ B</code> is usually not <code>B @ A</code>.</p>
+<h2>Flip, undo and special matrices</h2>
+<ul>
+<li><strong>Transpose</strong> (<code>A.T</code>) flips a table so rows become columns.</li>
+<li>The <strong>identity</strong> matrix has 1s on the diagonal and 0s elsewhere. Multiplying by it changes nothing, like multiplying by 1.</li>
+<li>The <strong>inverse</strong> undoes a matrix. A matrix times its inverse gives the identity.</li>
+<li>A <strong>diagonal</strong> matrix only has numbers on the diagonal. A <strong>symmetric</strong> matrix equals its own transpose.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]])</span>
+<span class="n">inv</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inv</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">A</span> <span class="o">@</span> <span class="n">inv</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[[ 1. -1.]
+ [-1.  2.]]
+[[1. 0.]
+ [0. 1.]]</pre></div>
+<h2>Rank: how much is really there</h2>
+<p><strong>Rank</strong> counts the rows (or columns) that carry new information. Imagine a table with one column in metres and another with the same heights in centimetres. The second column tells you nothing new.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">heights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1.6</span><span class="p">,</span> <span class="mi">160</span><span class="p">],</span>
+                    <span class="p">[</span><span class="mf">1.7</span><span class="p">,</span> <span class="mi">170</span><span class="p">],</span>
+                    <span class="p">[</span><span class="mf">1.8</span><span class="p">,</span> <span class="mi">180</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"columns:"</span><span class="p">,</span> <span class="n">heights</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s2">" rank:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">heights</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">columns: 2  rank: 1</pre></div>
+<p>Two columns, but rank 1. A square matrix with less than full rank has no inverse, because information was lost and cannot be brought back.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Write your own function <code>my_norm(v, p)</code> for the p-norm without using <code>np.linalg.norm</code>. Check it against NumPy for p = 1, 2 and 3 on <code>[3, -4, 12]</code>.</p><details class="answer"><summary>Show a hint</summary><div><p>Use <code>np.abs(v)</code> first, because a length is never negative.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">my_norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">p</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">**</span> <span class="n">p</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">**</span> <span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">p</span><span class="p">)</span>
+
+<span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">my_norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">p</span><span class="p">),</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">p</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">1 19.0 19.0
+2 13.0 13.0
+3 12.2071 12.2071</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>AI is excellent at finding another way to explain an idea. If one picture does not work, ask for a different one.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Explain matrix multiplication to me using a cooking example with small whole numbers. Then give me one example to solve by hand and check my answer.</code></pre></div>
+<p><strong>Then check it.</strong> Do the multiplication on paper, then run it with <code>@</code> in NumPy. Trust NumPy over the chat if they disagree.</p>
+<h2 id="build">Build this week</h2>
+<p>Write three functions from scratch: <code>my_norm</code>, <code>matrix_distance</code> (Frobenius) and <code>my_matmul</code> using loops. Test each one against NumPy on three examples. Then make a small table of five friends or films with three numbers each, and find the two most alike.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.3blue1brown.com/lessons/matrix-multiplication/">3Blue1Brown: Matrix multiplication</a> Beautiful pictures of what a matrix does.</li><li><a target="_blank" rel="noopener" href="https://mml-book.github.io/">Mathematics for Machine Learning</a> Free book. Chapters 2 and 3 go deeper.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz4",
+ "exam": false,
+ "items": [
+  {
+   "q": "What is the L1 norm of `[3, -4]`?",
+   "options": [
+    "7",
+    "5",
+    "-1",
+    "4"
+   ],
+   "why": "L1 adds the sizes and ignores the signs: 3 + 4 = 7. The L2 norm would be 5."
+  },
+  {
+   "q": "A is 2 rows by 3 columns. Which matrix can go on the right in `A @ B`?",
+   "options": [
+    "One with 3 rows",
+    "One with 2 rows",
+    "One with any shape",
+    "Only another 2 by 3 matrix"
+   ],
+   "why": "Columns on the left must match rows on the right, so B needs 3 rows."
+  },
+  {
+   "q": "A table stores the same weights in kilograms and in pounds. What happens to its rank?",
+   "options": [
+    "The second column adds nothing to it",
+    "It doubles",
+    "It becomes zero",
+    "It equals the number of rows"
+   ],
+   "why": "One column is just the other multiplied by a constant, so it carries no new information."
+  },
+  {
+   "q": "What does multiplying a matrix by its inverse give?",
+   "options": [
+    "The identity matrix",
+    "Zero",
+    "The transpose",
+    "The rank"
+   ],
+   "why": "The inverse undoes the matrix, leaving the identity, which changes nothing."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week4" data-label="Mark week 4 as done">Mark week 4 as done</button><a class="btn" href="week-05.html">Go to week 5</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 17: Final project, part one | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="No new lessons. You have the tools. Now you choose a problem that matters and take it from question to first model.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html" aria-current="page"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 17 of 18, in phase 5: Final project</p>
+<h1>Final project, part one</h1>
+<p class="lead">No new lessons. You have the tools. Now you choose a problem that matters and take it from question to first model.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Write a one-page plan that a stranger could understand</li><li>Get clean data and a baseline that you must beat</li><li>Direct AI like a team member, with clear tasks and checks</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>Day 1: Write the plan before the code</h2>
+<p>Copy this into a file called <code>PLAN.md</code> and fill it in:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Problem:      Who has it, and what does it cost them today?
+Decision:     What will they do differently with my answer?
+Data:         Where is it from? Am I allowed to use it? Who is missing?
+Type:         Regression, classification, clustering, vision or text?
+Baseline:     The simplest thing that could work.
+Success:      The metric and the number that would make it useful.
+Risks:        What happens to a real person when it is wrong?
+How it ships: Command line, desktop app, notebook or web page?</code></pre></div>
+<p>Here is an example that is the right size:</p>
+<blockquote>
+<p><strong>Problem:</strong> My aunt's bakery throws away unsold bread every day. <strong>Decision:</strong> how many loaves to bake tomorrow. <strong>Data:</strong> 14 months of her sales, with her permission. <strong>Type:</strong> regression. <strong>Baseline:</strong> bake what was sold on the same day last week. <strong>Success:</strong> a smaller average mistake than the baseline by at least 15%. <strong>Risk:</strong> baking too little on a holiday.</p>
+</blockquote>
+<p>It is small, real, and it has someone who will tell you the truth about the result.</p>
+<h2>Choose a topic</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>If you like</th>
+<th>You could build</th>
+<th>Skills it leans on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Tomorrow's sales for a small shop</td>
+<td>Regression, dates</td>
+</tr>
+<tr>
+<td>Health</td>
+<td>A risk checker using a public dataset</td>
+<td>Classification, recall</td>
+</tr>
+<tr>
+<td>Farming</td>
+<td>Plant disease from leaf photos</td>
+<td>Transfer learning</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>Sorting complaints by topic and mood</td>
+<td>NLP</td>
+</tr>
+<tr>
+<td>Music or film</td>
+<td>Groups of similar songs or films</td>
+<td>Clustering, PCA</td>
+</tr>
+</tbody>
+</table></div>
+<p>Avoid stock prices and lottery numbers. They look exciting and teach you mostly about noise.</p>
+<h2>Days 2 and 3: Get the data ready</h2>
+<p>Use your week 3 and week 8 notes. Split off the test set now and do not touch it until next week. Write down every cleaning decision.</p>
+<h2>Days 4 and 5: Baseline, then one real model</h2>
+<p>Score the baseline first. Then train one sensible model with cross-validation. If your model loses to the baseline, that is a finding, not a failure. Ask why.</p>
+<h2>How to work with AI on a real project</h2>
+<p>Treat it like a fast, keen junior colleague who sometimes makes things up.</p>
+<ol>
+<li><strong>Split the work.</strong> "Build my project" gives you a mess. "Write a function that turns these dates into weekday and holiday columns" gives you something you can check.</li>
+<li><strong>Give context.</strong> Share your plan, column names and five example rows with private details removed.</li>
+<li><strong>Ask for options.</strong> "Give me three ways, with the downside of each."</li>
+<li><strong>Test each piece</strong> before you ask for the next.</li>
+<li><strong>Keep a log.</strong> Write what you asked, what you kept, what was wrong and how you found out.</li>
+</ol>
+<h2 id="try">Try it yourself</h2>
+<p>Write your plan in fewer than 200 words. Read it to someone who does not study computers. Ask them to tell you what the project does. If they cannot, rewrite it.</p>
+<h2 id="ai">Use AI this week</h2>
+<p>Before you build, let AI attack your plan.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Here is my project plan: [paste]. Act as a sceptical client. Ask me the five hardest questions about the problem, the data and the risks. Then tell me the one part most likely to fail in the first week.</code></pre></div>
+<p><strong>Then check it.</strong> Answer all five in writing. If you cannot answer one, change the plan.</p>
+<h2 id="build">Build this week</h2>
+<p>By the end of the week your GitHub repository should have: <code>PLAN.md</code>, the data or a link to it, a cleaning notebook, a baseline score, one real model with cross-validation, and <code>AI-LOG.md</code>.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.kaggle.com/datasets">Kaggle Datasets</a> Search by topic. Check the licence before you use one.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz17",
+ "exam": false,
+ "items": [
+  {
+   "q": "Which project is the best size for two weeks?",
+   "options": [
+    "Predict tomorrow's bread sales for one bakery",
+    "Build a self-driving car",
+    "Predict the stock market",
+    "Make an AI that can do anything"
+   ],
+   "why": "It has one user, one decision, data you can get and a clear way to measure success."
+  },
+  {
+   "q": "Your first model does worse than the baseline. What now?",
+   "options": [
+    "Find out why and report it honestly",
+    "Hide the baseline",
+    "Change the test set until it wins",
+    "Give up on the project"
+   ],
+   "why": "It often points to weak features, a bug or too little data. The baseline is there to tell you."
+  },
+  {
+   "q": "Which request to an AI helper will give the most useful result?",
+   "options": [
+    "\"Write a function that turns this date column into weekday and month. Here are 5 rows.\"",
+    "\"Do my project\"",
+    "\"Make it better\"",
+    "\"Write some machine learning code\""
+   ],
+   "why": "Small, clear tasks with example data give you code that you can test."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week17" data-label="Mark week 17 as done">Mark week 17 as done</button><a class="btn" href="week-18.html">Go to week 18</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

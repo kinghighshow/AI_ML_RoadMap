@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milestone 2: The evidence report | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Use matrices, probability and tests to back up a claim, starting from data you cleaned yourself.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html" aria-current="page"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Milestone 2 of 5, after weeks 4 to 7</p>
+<h1>The evidence report</h1>
+<p class="lead">Use matrices, probability and tests to back up a claim, starting from data you cleaned yourself.</p>
+<p>A wildlife team has measured hundreds of penguins. They have three questions. Which birds are most alike? Can four measurements be reduced to two? Are the differences between species real or luck? You answer with evidence.</p>
+<section class="panel" id="assessment"><h2>Phase 2 assessment</h2><p>Eight questions on this phase and the ones before it. You need 6 to pass, and you can take it again. Keep AI and your notes closed. Your score is added to your submission.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "exam2",
+ "exam": true,
+ "items": [
+  {
+   "q": "What is the straight-line (L2) distance between `[1, 2]` and `[4, 6]`?",
+   "options": [
+    "5",
+    "7",
+    "3",
+    "25"
+   ],
+   "why": "The differences are 3 and 4, and the square root of 9 + 16 is 5."
+  },
+  {
+   "q": "`A` has shape (100, 4) and `B` has shape (4, 2). What is the shape of `A @ B`?",
+   "options": [
+    "(100, 2)",
+    "(4, 4)",
+    "(2, 100)",
+    "It cannot be done"
+   ],
+   "why": "The inner numbers match (4 and 4), and the outer numbers give the result."
+  },
+  {
+   "q": "The first two PCA components hold 88% of the variance of four columns. What can you say?",
+   "options": [
+    "A two-column chart keeps most of the information",
+    "Two columns should be deleted from the file",
+    "The model is 88% accurate",
+    "12% of the rows are wrong"
+   ],
+   "why": "The components are mixes of all four columns, and two of them hold most of the spread."
+  },
+  {
+   "q": "A free throw shooter scores 70% of the time. Which tool gives the chance of exactly 7 out of 10?",
+   "options": [
+    "The binomial PMF",
+    "The normal PDF at 7",
+    "A t-test",
+    "The rank of a matrix"
+   ],
+   "why": "It is a count of successes in a fixed number of yes-or-no tries."
+  },
+  {
+   "q": "You estimate a percentage from 50 people, then from 5,000. What changes?",
+   "options": [
+    "The second estimate wobbles much less",
+    "The second estimate is always higher",
+    "Nothing",
+    "The true value changes"
+   ],
+   "why": "Bigger samples give steadier estimates, as you saw in your simulation."
+  },
+  {
+   "q": "ANOVA gives a tiny p-value for the weights of three species. What do you know?",
+   "options": [
+    "At least one species average differs",
+    "All three averages differ",
+    "The first species is the heaviest",
+    "The weights are equal"
+   ],
+   "why": "ANOVA does not tell you which ones differ. You need a follow-up test for that."
+  },
+  {
+   "q": "Phase 1 check: you drop rows with missing values and lose 40% of the data. What should worry you?",
+   "options": [
+    "The rows that remain may not represent everyone",
+    "The file is now smaller",
+    "NumPy will be slower",
+    "Nothing"
+   ],
+   "why": "Gaps are often not random. The people with missing values may differ from the rest."
+  },
+  {
+   "q": "Phase 1 check: two columns have a correlation of 0.95. How does this link to PCA?",
+   "options": [
+    "One direction can describe most of both columns",
+    "PCA will not work",
+    "They must both be deleted",
+    "The eigenvalues will be equal"
+   ],
+   "why": "Strong correlation means repeated information, which is exactly what PCA squeezes together."
+  }
+ ]
+}
+</script></section>
+<h2>Skills you must show</h2>
+<p>This project covers the whole of this phase and everything before it.</p>
+<div class="scroll skills"><table><thead><tr><th>From</th><th>Skill</th><th>How to show it</th></tr></thead><tbody><tr><td>Phase 1</td><td>Cleaning, charts, functions</td><td>Load the penguins with <code>sns.load_dataset("penguins")</code>, handle the gaps and draw at least two charts</td></tr><tr><td>Week 4</td><td>Norms, distance, matrix work</td><td>Write a function that finds the five birds nearest to any bird you choose. Report the rank of the data matrix</td></tr><tr><td>Week 5</td><td>Eigenvectors, SVD, PCA</td><td>Do PCA with NumPy only, draw the result, and check it against SVD</td></tr><tr><td>Week 6</td><td>Probability and simulation</td><td>Is the share of female birds different from half? Simulate it and compare with the binomial formula</td></tr><tr><td>Week 7</td><td>Hypothesis tests</td><td>Run a t-test, an ANOVA and a chi-square test on questions you wrote down before testing</td></tr></tbody></table></div>
+<h2>Steps</h2><ol><li>Load and clean the data with functions from your first project.</li><li>Standardize the four measurement columns with NumPy: subtract the mean and divide by the standard deviation.</li><li>Build the nearest-bird function and test it on three birds.</li><li>Work out the covariance matrix, its eigenvectors and your two new columns. Colour the chart by species.</li><li>Write three hypotheses. Then test them. Report the size of each gap as well as the p-value.</li><li>Finish with one page for the wildlife team, without any jargon.</li></ol>
+<h2>What good looks like</h2><p>"Gentoo penguins weigh about 1.4 kg more than Adelie penguins on average (5.1 kg against 3.7 kg). A gap this large would almost never appear by chance if the species weighed the same." It gives the size first, then the certainty, and it avoids the word "proves".</p>
+<h2>Using AI</h2><div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div><p>Write the math functions yourself, then ask AI to review them. AI may help you with charts and with plain wording. Check every number it gives you. See <a href="../ai-guide.html">how to keep an AI log</a>.</p>
+<h2>How it is marked</h2>
+<div class="scroll"><table><thead><tr><th>What your teacher looks for</th><th>Points</th></tr></thead><tbody><tr><td>Your checklist is complete and the work runs on another computer</td><td>25</td></tr><tr><td>Skills from this phase and every earlier phase are used, and used correctly</td><td>30</td></tr><tr><td>Honest thinking: clear reasons, a fair comparison and stated limits</td><td>25</td></tr><tr><td>Clear README, plain words and a useful AI log</td><td>20</td></tr></tbody></table></div>
+<p>70 points or more is a pass. If you get less, you receive notes, improve the work and send it again. That is normal and not a failure.</p>
+<section class="panel" id="hand-in"><h2>Hand in milestone 2</h2>
+<p>Put your project on GitHub first. <a href="../setup.html#github">Here is how</a>. Your submission is public, so use a first name or nickname and leave out private details.</p>
+<form id="submit" novalidate data-n="2" data-title="The evidence report">
+<div class="field"><label for="f-student">Your name</label><small id="h-student">A first name or nickname is enough.</small><input id="f-student" name="student" aria-describedby="h-student e-student" type="text" maxlength="60" autocomplete="nickname"><p class="err" id="e-student" hidden></p></div>
+<div class="field"><label for="f-link">Link to your project</label><small id="h-link">Usually a GitHub address, such as https://github.com/yourname/milestone-2</small><input id="f-link" name="link" aria-describedby="h-link e-link" type="url" inputmode="url" maxlength="300"><p class="err" id="e-link" hidden></p></div>
+<div class="field"><label for="f-demo">Link to a demo or video (optional)</label><small id="h-demo">For example a screen recording or a Colab notebook that anyone can open.</small><input id="f-demo" name="demo" aria-describedby="h-demo e-demo" type="url" inputmode="url" maxlength="300"><p class="err" id="e-demo" hidden></p></div>
+<div class="field"><label for="f-about">Short description</label><small id="h-about">What did you build, and what did you find out? Three to six sentences.</small><textarea id="f-about" name="about" aria-describedby="h-about e-about" maxlength="1500"></textarea><p class="err" id="e-about" hidden></p></div>
+<div class="field"><label for="f-ai">How did you use AI?</label><small id="h-ai">What did it do, what did you check, and what did it get wrong?</small><textarea id="f-ai" name="ai" aria-describedby="h-ai e-ai" maxlength="1000"></textarea><p class="err" id="e-ai" hidden></p></div>
+<fieldset class="field" style="border:0;padding:0;margin-inline:0"><legend class="lab">My project has</legend><label class="check"><input type="checkbox" name="have" value="A notebook with your own norm, distance and PCA functions"><span>A notebook with your own norm, distance and PCA functions</span></label><label class="check"><input type="checkbox" name="have" value="A check that your answers match NumPy or SciPy"><span>A check that your answers match NumPy or SciPy</span></label><label class="check"><input type="checkbox" name="have" value="Three tests, with the hypotheses written first"><span>Three tests, with the hypotheses written first</span></label><label class="check"><input type="checkbox" name="have" value="A one-page summary for people who are not statisticians"><span>A one-page summary for people who are not statisticians</span></label><label class="check"><input type="checkbox" name="have" value="A README and an `AI-LOG.md`"><span>A README and an <code>AI-LOG.md</code></span></label></fieldset>
+<button class="btn" type="submit">Prepare my submission</button>
+</form>
+<div class="sent" id="sent" tabindex="-1" hidden><h3>One step left</h3><p id="goText"></p><div class="next" style="margin-top:0"><a class="btn" id="go" target="_blank" rel="noopener" href="#">Open GitHub</a><button class="btn plain" type="button" id="asText">Copy as text</button></div></div>
+</section>
+<h2>Submissions and feedback</h2>
+<p id="subsText" role="status"></p><ul class="subs" id="subs" data-n="2"></ul>
+<button class="btn plain" type="button" id="refresh">Check again</button>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="mile2" data-label="Mark milestone 2 as done">Mark milestone 2 as done</button><a class="btn" href="../weeks/week-08.html">Go to phase 3</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

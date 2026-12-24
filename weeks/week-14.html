@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 14: Teach a computer to see | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A picture is a grid of numbers. This week you find edges in one and train a network to recognise what is in another.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html" aria-current="page"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 14 of 18, in phase 4: Deep learning and applications</p>
+<h1>Teach a computer to see</h1>
+<p class="lead">A picture is a grid of numbers. This week you find edges in one and train a network to recognise what is in another.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Load, change and filter images with OpenCV and scikit-image</li><li>Explain what a convolution does</li><li>Train a small image classifier in PyTorch</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>A photo is a matrix</h2>
+<p>A grey photo is a table of brightness, from 0 (black) to 255 (white). A colour photo is three tables: red, green and blue. OpenCV stores them in the order blue, green, red, which surprises everyone once.</p>
+<p>Install the tools with <code>pip install opencv-python scikit-image</code>.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+
+<span class="n">photo</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astronaut</span><span class="p">()</span>                          <span class="c1"># height, width, colours</span>
+<span class="n">grey</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">cvtColor</span><span class="p">(</span><span class="n">photo</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">COLOR_RGB2GRAY</span><span class="p">)</span>
+<span class="n">small</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">resize</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="p">(</span><span class="mi">128</span><span class="p">,</span> <span class="mi">128</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"colour"</span><span class="p">,</span> <span class="n">photo</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">" grey"</span><span class="p">,</span> <span class="n">grey</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">" small"</span><span class="p">,</span> <span class="n">small</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"top-left corner:"</span><span class="p">,</span> <span class="n">small</span><span class="p">[:</span><span class="mi">2</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">colour (512, 512, 3)  grey (512, 512)  small (128, 128)
+top-left corner: [[151, 168, 138], [229, 200, 69]]</pre></div>
+<h2>Filters: look through a small window</h2>
+<p>Slide a 3 by 3 window over the photo. At each stop, multiply the pixels by the numbers in the window and add them up. That is a <strong>convolution</strong>. Different numbers find different things: some blur, some find edges.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+
+<span class="n">grey</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">camera</span><span class="p">()</span>
+<span class="n">blur</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Canny</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">picture</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="n">grey</span><span class="p">,</span> <span class="n">blur</span><span class="p">,</span> <span class="n">edges</span><span class="p">],</span> <span class="p">[</span><span class="s2">"original"</span><span class="p">,</span> <span class="s2">"blurred"</span><span class="p">,</span> <span class="s2">"edges"</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre></div><img src="../assets/plots/w14.png" width="1033" height="354" loading="lazy" alt="A photo shown three ways: original, blurred, and as white edge lines on black.">
+<p>Edges, corners and textures are <strong>features</strong>: useful facts pulled out of raw pixels. For years people designed them by hand. scikit-image still offers good ones, such as HOG, which counts edge directions:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage.feature</span><span class="w"> </span><span class="kn">import</span> <span class="n">hog</span>
+
+<span class="n">grey</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">camera</span><span class="p">()</span>
+<span class="n">features</span> <span class="o">=</span> <span class="n">hog</span><span class="p">(</span><span class="n">grey</span><span class="p">,</span> <span class="n">orientations</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">pixels_per_cell</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">cells_per_block</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grey</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="s2">"pixels became"</span><span class="p">,</span> <span class="n">features</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="s2">"features"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">262144 pixels became 512 features</pre></div>
+<p>You could feed those features to the SVM from week 11. That was a standard recipe for finding people in photos.</p>
+<h2>Networks that learn their own filters</h2>
+<p>A <strong>convolutional neural network</strong> (CNN) learns the numbers in the window by itself.</p>
+<ul>
+<li><strong>Convolution layer:</strong> slides many small windows and learns what each should look for.</li>
+<li><strong>Pooling layer:</strong> shrinks the picture and keeps the strongest signals.</li>
+<li><strong>Dense layer</strong> at the end: makes the decision.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch</span><span class="w"> </span><span class="kn">import</span> <span class="n">nn</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_digits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_digits</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">X</span> <span class="o">/</span> <span class="mi">16</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>   <span class="c1"># batch, colours, height, width</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">cnn</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>                 <span class="c1"># 8 x 8 becomes 4 x 4</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="n">opt</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">cnn</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">60</span><span class="p">):</span>
+    <span class="n">opt</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">functional</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">cnn</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span> <span class="n">y_train</span><span class="p">)</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+    <span class="n">opt</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+<span class="n">right</span> <span class="o">=</span> <span class="p">(</span><span class="n">cnn</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">y_test</span><span class="p">)</span><span class="o">.</span><span class="n">float</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"accuracy above 95%:"</span><span class="p">,</span> <span class="n">right</span> <span class="o">&gt;</span> <span class="mf">0.95</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">accuracy above 95%: True</pre></div>
+<h2>The main jobs in computer vision</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classification</td>
+<td>What is in this photo?</td>
+</tr>
+<tr>
+<td>Object detection</td>
+<td>What is here, and where? It draws boxes.</td>
+</tr>
+<tr>
+<td>Segmentation</td>
+<td>Which pixels belong to which object?</td>
+</tr>
+</tbody>
+</table></div>
+<p>For real photos you rarely start from zero. You take a network trained on millions of images and retrain only the last layer on yours. This is <strong>transfer learning</strong>, and it can work with a few hundred photos.</p>
+<h2>Think about people</h2>
+<p>Face recognition has worked less well for some groups of people because they were missing from the training photos. Before you use photos of people, ask for permission, check who is missing, and measure your score for each group separately.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Make your own edge filter without Canny. Use the window <code>[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]</code> with <code>cv2.filter2D</code>. Which kind of edges does it find?</p><details class="answer"><summary>Show a hint</summary><div><p>Convert to float first: <code>grey.astype("float32")</code>.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">square</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="s2">"float32"</span><span class="p">)</span>
+<span class="n">square</span><span class="p">[:,</span> <span class="mi">3</span><span class="p">:]</span> <span class="o">=</span> <span class="mi">1</span>                      <span class="c1"># dark on the left, bright on the right</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]],</span> <span class="s2">"float32"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">cv2</span><span class="o">.</span><span class="n">filter2D</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">window</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"It lights up where the picture changes from left to right: vertical edges."</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[[0. 0. 4. 4. 0. 0.]
+ [0. 0. 4. 4. 0. 0.]
+ [0. 0. 4. 4. 0. 0.]
+ [0. 0. 4. 4. 0. 0.]
+ [0. 0. 4. 4. 0. 0.]
+ [0. 0. 4. 4. 0. 0.]]
+It lights up where the picture changes from left to right: vertical edges.</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Use AI to find why your model fails, not just to raise its score.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>My image classifier confuses these pairs most often: [list from the confusion matrix]. Here is my model and how I prepare the images: [paste]. Give me three possible reasons, and one cheap test for each.</code></pre></div>
+<p><strong>Then check it.</strong> Look at 20 wrong photos with your own eyes before you run any of the tests. Your eyes will often find the reason first.</p>
+<h2 id="build">Build this week</h2>
+<p>Train a CNN on Fashion-MNIST, which is built into both Keras and torchvision. Show the confusion matrix and six photos it got wrong. Compare it with a random forest on the same photos. Also <strong>choose your final project topic this week</strong> and send it to your teacher with one sentence on who it helps.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://docs.opencv.org/4.13.0/d6/d00/tutorial_py_root.html">OpenCV-Python tutorials</a> Start with "Image Processing in OpenCV".</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz14",
+ "exam": false,
+ "items": [
+  {
+   "q": "What does a pooling layer do?",
+   "options": [
+    "Shrinks the picture and keeps strong signals",
+    "Adds more colours",
+    "Splits the test data",
+    "Removes bad photos from the dataset"
+   ],
+   "why": "It lowers the size, which saves work and makes the network less fussy about the exact position."
+  },
+  {
+   "q": "You need to know where each car is in a street photo. Which job is this?",
+   "options": [
+    "Object detection",
+    "Image classification",
+    "Clustering",
+    "Regression with one output"
+   ],
+   "why": "Classification only says that there is a car. Detection says where."
+  },
+  {
+   "q": "You have 300 photos of plant diseases. What is the best start?",
+   "options": [
+    "Transfer learning from a network trained on many images",
+    "A large CNN trained from zero",
+    "Collect a million photos first",
+    "K-means on the file names"
+   ],
+   "why": "A trained network already knows edges, textures and shapes. You only teach it the last step."
+  },
+  {
+   "q": "Your colours look wrong: faces are blue. What is the likely cause?",
+   "options": [
+    "OpenCV uses blue, green, red order",
+    "The photo is too large",
+    "The network is overfitting",
+    "The camera is broken"
+   ],
+   "why": "Swap the order with `cv2.cvtColor(img, cv2.COLOR_BGR2RGB)` before you show the photo."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week14" data-label="Mark week 14 as done">Mark week 14 as done</button><a class="btn" href="week-15.html">Go to week 15</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

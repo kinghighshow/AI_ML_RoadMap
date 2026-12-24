@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Milestone 1: Data detective | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Take a messy table from the real world, clean it, and tell a true story with it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html" aria-current="page"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Milestone 1 of 5, after weeks 1 to 3</p>
+<h1>Data detective</h1>
+<p class="lead">Take a messy table from the real world, clean it, and tell a true story with it.</p>
+<p>You are the new analyst in a small team. Your manager gives you a messy file and one sentence: "Tell me something I can use." You hand back a notebook and three findings.</p>
+<section class="panel" id="assessment"><h2>Phase 1 assessment</h2><p>Eight questions on this phase. You need 6 to pass, and you can take it again. Keep AI and your notes closed. Your score is added to your submission.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "exam1",
+ "exam": true,
+ "items": [
+  {
+   "q": "What does this print? `for n in [1, 2, 3]:` with `print(n * 2)` inside",
+   "options": [
+    "2, 4 and 6 on separate lines",
+    "6",
+    "[2, 4, 6]",
+    "1, 2 and 3"
+   ],
+   "why": "The loop runs once for each item and prints each result on its own line."
+  },
+  {
+   "q": "You want to find a student's city by name. Which container fits best?",
+   "options": [
+    "A dictionary",
+    "A tuple",
+    "A list of numbers",
+    "A float"
+   ],
+   "why": "A dictionary looks things up by key, such as `city[\"Ada\"]`."
+  },
+  {
+   "q": "A column holds the values \"low\", \"medium\" and \"high\". What type is it?",
+   "options": [
+    "Ordinal",
+    "Numerical",
+    "Categorical with no order",
+    "Continuous"
+   ],
+   "why": "The values have a natural order but no measured distance between them."
+  },
+  {
+   "q": "Mean salary is 5,900 and median salary is 2,150. What is most likely?",
+   "options": [
+    "A few very high salaries pull the mean up",
+    "The median was worked out wrongly",
+    "Everyone earns about 5,900",
+    "Half the salaries are missing"
+   ],
+   "why": "The mean feels extreme values. The median does not."
+  },
+  {
+   "q": "`df.isna().sum()` shows 177 for `age`. What does it mean?",
+   "options": [
+    "177 ages are missing",
+    "The total of all ages is 177",
+    "The oldest person is 177",
+    "177 rows are duplicates"
+   ],
+   "why": "`isna()` marks gaps as True, and `sum()` counts them for each column."
+  },
+  {
+   "q": "You replace missing ages with the median. What must you do as well?",
+   "options": [
+    "Say in your notes that these values are estimates",
+    "Delete all the other columns",
+    "Nothing",
+    "Replace the known ages too"
+   ],
+   "why": "Filled values are guesses. Readers need to know which numbers were measured."
+  },
+  {
+   "q": "The correlation between two columns is -0.8. What does it mean?",
+   "options": [
+    "When one goes up, the other tends to go down",
+    "There is no link",
+    "One causes the other to fall",
+    "80% of the data is negative"
+   ],
+   "why": "The sign gives the direction and the size gives the strength. It says nothing about cause."
+  },
+  {
+   "q": "A school wants to predict each student's final mark from past records that include marks. What is this?",
+   "options": [
+    "Supervised learning, regression",
+    "Supervised learning, classification",
+    "Unsupervised learning",
+    "Reinforcement learning"
+   ],
+   "why": "Past answers exist, so it is supervised. A mark is a number, so it is regression."
+  }
+ ]
+}
+</script></section>
+<h2>Skills you must show</h2>
+<p>This first project covers all of phase 1.</p>
+<div class="scroll skills"><table><thead><tr><th>From</th><th>Skill</th><th>How to show it</th></tr></thead><tbody><tr><td>Week 1</td><td>Functions, loops, <code>if</code>, lists and dictionaries</td><td>Write at least two functions of your own and use a loop and a dictionary</td></tr><tr><td>Week 1</td><td>Types of ML problem</td><td>Say which ML problem this data could be used for one day, and why</td></tr><tr><td>Week 2</td><td>NumPy, data types, averages and spread</td><td>Label every column by type. Report the mean, median and standard deviation of two columns using NumPy</td></tr><tr><td>Week 3</td><td>Cleaning, grouping, histograms, correlation</td><td>Fix missing, wrong and duplicate rows. Include one grouped table, two charts and one correlation</td></tr></tbody></table></div>
+<h2>Steps</h2><ol><li>Pick a dataset with at least 500 rows and some real mess. If you are unsure, use the Titanic data: <code>sns.load_dataset("titanic")</code>.</li><li>Write your question, who needs the answer and what they will do with it.</li><li>Clean the data. Keep a small table: what was wrong, what you did, why.</li><li>Explore it. Draw a chart for each finding.</li><li>Write three findings in plain words. For one of them, name a hidden cause that could fool people.</li><li>Put everything on GitHub with a README.</li></ol>
+<h2>What good looks like</h2><p>"Passengers in first class were more than twice as likely to survive as those in third (63% against 24%)." This is a good finding. It compares two groups, gives both numbers, and can be checked. "Class was important" is not a finding.</p>
+<h2>Using AI</h2><div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div><p>Write the code yourself. AI may explain errors, quiz you and challenge your cleaning decisions. It may not write your functions or your findings. See <a href="../ai-guide.html">how to keep an AI log</a>.</p>
+<h2>How it is marked</h2>
+<div class="scroll"><table><thead><tr><th>What your teacher looks for</th><th>Points</th></tr></thead><tbody><tr><td>Your checklist is complete and the work runs on another computer</td><td>25</td></tr><tr><td>Skills from this phase and every earlier phase are used, and used correctly</td><td>30</td></tr><tr><td>Honest thinking: clear reasons, a fair comparison and stated limits</td><td>25</td></tr><tr><td>Clear README, plain words and a useful AI log</td><td>20</td></tr></tbody></table></div>
+<p>70 points or more is a pass. If you get less, you receive notes, improve the work and send it again. That is normal and not a failure.</p>
+<section class="panel" id="hand-in"><h2>Hand in milestone 1</h2>
+<p>Put your project on GitHub first. <a href="../setup.html#github">Here is how</a>. Your submission is public, so use a first name or nickname and leave out private details.</p>
+<form id="submit" novalidate data-n="1" data-title="Data detective">
+<div class="field"><label for="f-student">Your name</label><small id="h-student">A first name or nickname is enough.</small><input id="f-student" name="student" aria-describedby="h-student e-student" type="text" maxlength="60" autocomplete="nickname"><p class="err" id="e-student" hidden></p></div>
+<div class="field"><label for="f-link">Link to your project</label><small id="h-link">Usually a GitHub address, such as https://github.com/yourname/milestone-1</small><input id="f-link" name="link" aria-describedby="h-link e-link" type="url" inputmode="url" maxlength="300"><p class="err" id="e-link" hidden></p></div>
+<div class="field"><label for="f-demo">Link to a demo or video (optional)</label><small id="h-demo">For example a screen recording or a Colab notebook that anyone can open.</small><input id="f-demo" name="demo" aria-describedby="h-demo e-demo" type="url" inputmode="url" maxlength="300"><p class="err" id="e-demo" hidden></p></div>
+<div class="field"><label for="f-about">Short description</label><small id="h-about">What did you build, and what did you find out? Three to six sentences.</small><textarea id="f-about" name="about" aria-describedby="h-about e-about" maxlength="1500"></textarea><p class="err" id="e-about" hidden></p></div>
+<div class="field"><label for="f-ai">How did you use AI?</label><small id="h-ai">What did it do, what did you check, and what did it get wrong?</small><textarea id="f-ai" name="ai" aria-describedby="h-ai e-ai" maxlength="1000"></textarea><p class="err" id="e-ai" hidden></p></div>
+<fieldset class="field" style="border:0;padding:0;margin-inline:0"><legend class="lab">My project has</legend><label class="check"><input type="checkbox" name="have" value="A notebook that runs from top to bottom without errors"><span>A notebook that runs from top to bottom without errors</span></label><label class="check"><input type="checkbox" name="have" value="Your cleaning table with a reason for each decision"><span>Your cleaning table with a reason for each decision</span></label><label class="check"><input type="checkbox" name="have" value="Three findings, each with a chart"><span>Three findings, each with a chart</span></label><label class="check"><input type="checkbox" name="have" value="A README and an `AI-LOG.md`"><span>A README and an <code>AI-LOG.md</code></span></label></fieldset>
+<button class="btn" type="submit">Prepare my submission</button>
+</form>
+<div class="sent" id="sent" tabindex="-1" hidden><h3>One step left</h3><p id="goText"></p><div class="next" style="margin-top:0"><a class="btn" id="go" target="_blank" rel="noopener" href="#">Open GitHub</a><button class="btn plain" type="button" id="asText">Copy as text</button></div></div>
+</section>
+<h2>Submissions and feedback</h2>
+<p id="subsText" role="status"></p><ul class="subs" id="subs" data-n="1"></ul>
+<button class="btn plain" type="button" id="refresh">Check again</button>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="mile1" data-label="Mark milestone 1 as done">Mark milestone 1 as done</button><a class="btn" href="../weeks/week-04.html">Go to phase 2</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

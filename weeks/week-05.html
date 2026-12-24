@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 5: Finding what matters most in data | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Eigenvectors and SVD sound frightening. They answer one friendly question: which directions in this data matter most?">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html" aria-current="page"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 5 of 18, in phase 2: Math and statistics</p>
+<h1>Finding what matters most in data</h1>
+<p class="lead">Eigenvectors and SVD sound frightening. They answer one friendly question: which directions in this data matter most?</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Say what an eigenvector and an eigenvalue are in plain words</li><li>Compress a picture with SVD and see the quality change</li><li>Do principal component analysis (PCA) with only NumPy</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>Directions that do not turn</h2>
+<p>A matrix can be seen as a machine that moves points: it stretches, squashes and turns them. Most arrows change direction when they pass through. A few special arrows only get longer or shorter.</p>
+<ul>
+<li>An <strong>eigenvector</strong> is an arrow that keeps its direction.</li>
+<li>Its <strong>eigenvalue</strong> is how much it got stretched.</li>
+</ul>
+<p>Spin a globe. Every point moves, except those on the axis. The axis is an eigenvector.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">2.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span>
+              <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">]])</span>
+<span class="n">values</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"eigenvalues "</span><span class="p">,</span> <span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"eigenvectors</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">vectors</span><span class="p">)</span>     <span class="c1"># each column is one arrow</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">eigenvalues  [2. 5.]
+eigenvectors
+ [[1. 0.]
+ [0. 1.]]</pre></div>
+<p>This matrix stretches sideways by 2 and upwards by 5. So the special arrows are "sideways" and "up", with stretches 2 and 5. Use <code>eigh</code> for symmetric matrices and <code>eig</code> for others.</p>
+<h2>Split any matrix with SVD</h2>
+<p><strong>Singular value decomposition</strong> (SVD) splits any matrix into three simple parts: <code>A = U × S × Vt</code>. The middle part, S, is a list of importance scores from biggest to smallest. If the last scores are tiny, you can throw those parts away and lose very little.</p>
+<p>A photo is a matrix of brightness values, so let us throw some away:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">camera</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>     <span class="c1"># 512 x 512 grey photo</span>
+<span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">]:</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">S</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="p">(</span><span class="mi">512</span> <span class="o">+</span> <span class="mi">512</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">img</span><span class="o">.</span><span class="n">size</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">img</span> <span class="o">-</span> <span class="n">small</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"keep </span><span class="si">{</span><span class="n">k</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2"> parts: store </span><span class="si">{</span><span class="n">kept</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> of the numbers, error </span><span class="si">{</span><span class="n">error</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">keep  5 parts: store 2% of the numbers, error 17%
+keep 20 parts: store 8% of the numbers, error 10%
+keep 50 parts: store 20% of the numbers, error 6%</pre></div>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">camera</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">512</span><span class="p">]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">S</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">k</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2"> parts"</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s2">"off"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre></div><img src="../assets/plots/w05.png" width="1033" height="276" loading="lazy" alt="The same photo of a man with a camera built from 5, 20, 50 and 512 parts. It is blurry at 5 and clear at 50.">
+<p>With 50 parts out of 512 you can clearly see the photographer. That is the power of keeping what matters. Notice that you measured the error with a norm from last week.</p>
+<h2>PCA: the same idea for tables</h2>
+<p>Imagine a table with height and arm length. The two rise together, so most of the story lies along one line. <strong>Principal component analysis</strong> (PCA) finds that line. The recipe:</p>
+<ol>
+<li>Subtract the mean from each column, so the data sits around zero.</li>
+<li>Work out the covariance matrix (week 3).</li>
+<li>Find its eigenvectors. The one with the biggest eigenvalue is the most important direction.</li>
+<li>Multiply the data by it. Two columns become one.</li>
+</ol>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">150</span><span class="p">,</span> <span class="mi">60</span><span class="p">],</span> <span class="p">[</span><span class="mi">160</span><span class="p">,</span> <span class="mi">65</span><span class="p">],</span> <span class="p">[</span><span class="mi">170</span><span class="p">,</span> <span class="mi">69</span><span class="p">],</span> <span class="p">[</span><span class="mi">180</span><span class="p">,</span> <span class="mi">74</span><span class="p">],</span> <span class="p">[</span><span class="mi">190</span><span class="p">,</span> <span class="mi">78</span><span class="p">]],</span> <span class="nb">float</span><span class="p">)</span>
+<span class="n">centred</span> <span class="o">=</span> <span class="n">X</span> <span class="o">-</span> <span class="n">X</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">centred</span><span class="p">,</span> <span class="n">rowvar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">values</span><span class="p">,</span> <span class="n">vectors</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">eigh</span><span class="p">(</span><span class="n">cov</span><span class="p">)</span>      <span class="c1"># smallest first</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of the story:"</span><span class="p">,</span> <span class="p">(</span><span class="n">values</span> <span class="o">/</span> <span class="n">values</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="n">best</span> <span class="o">=</span> <span class="n">vectors</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"one number per person:"</span><span class="p">,</span> <span class="p">(</span><span class="n">centred</span> <span class="o">@</span> <span class="n">best</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">share of the story: [2.000e-04 9.998e-01]
+one number per person: [ 22.   10.8   0.1 -11.1 -21.8]</pre></div>
+<p>The best direction holds almost all the information. You can describe each person with one number instead of two. (An arrow and its opposite count as the same direction, so your signs may be flipped. That is fine.)</p>
+<p>When columns use different units, such as metres and dollars, scale them first. Otherwise the column with the biggest numbers wins just because of its units. You will learn how in week 8.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Using the camera photo, find the smallest number of parts that brings the error below 10%.</p><details class="answer"><summary>Show a hint</summary><div><p>Loop k from 1 upwards and <code>break</code> when the error is small enough.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">skimage</span><span class="w"> </span><span class="kn">import</span> <span class="n">data</span>
+<span class="n">img</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">camera</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">svd</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">full_matrices</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">513</span><span class="p">):</span>
+    <span class="n">small</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="p">:</span><span class="n">k</span><span class="p">]</span> <span class="o">*</span> <span class="n">S</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">Vt</span><span class="p">[:</span><span class="n">k</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">img</span> <span class="o">-</span> <span class="n">small</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">img</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.10</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"smallest k:"</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="k">break</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">smallest k: 21</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Teach the AI. Explaining something is the fastest way to find the holes in what you know.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>I will explain eigenvectors to you as if you were 12 years old. Find anything wrong or unclear in my explanation and ask me one question about it. My explanation: [write yours]</code></pre></div>
+<p><strong>Then check it.</strong> Compare its corrections with the globe example above. Rewrite your explanation once, in your own words, and keep it in your notebook.</p>
+<h2 id="build">Build this week</h2>
+<p>Take a photo of your own, turn it to grey, and compress it with SVD at four levels. Then do PCA by hand on a small table with at least three number columns. Write one paragraph: what did you lose, and was it worth it?</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.3blue1brown.com/lessons/eigenvalues/">3Blue1Brown: Eigenvectors and eigenvalues</a> Watch this one twice.</li><li><a target="_blank" rel="noopener" href="https://statquest.org/video_index.html">StatQuest video index</a> See "PCA Step-by-Step".</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz5",
+ "exam": false,
+ "items": [
+  {
+   "q": "What makes an eigenvector special?",
+   "options": [
+    "The matrix does not turn it off its line",
+    "It is always the longest arrow",
+    "It is always length zero",
+    "It only exists in photos"
+   ],
+   "why": "It may be stretched, shrunk or flipped, but it stays on the same line."
+  },
+  {
+   "q": "In SVD, the last few singular values are almost zero. What can you do?",
+   "options": [
+    "Drop those parts and lose very little",
+    "Nothing, every part is needed",
+    "Multiply them by 100",
+    "Start again with a new matrix"
+   ],
+   "why": "Small singular values mark parts that add little, which is why SVD can compress data."
+  },
+  {
+   "q": "Why subtract the mean before PCA?",
+   "options": [
+    "So PCA measures spread around the centre",
+    "To make every number positive",
+    "To delete outliers",
+    "To make the file smaller"
+   ],
+   "why": "PCA looks for directions of spread. Without centring, it mostly finds where the data sits."
+  },
+  {
+   "q": "PCA says the first component holds 98% of the variance in 10 columns. What does that suggest?",
+   "options": [
+    "The columns mostly repeat the same information",
+    "The data has 98 rows",
+    "98% of the data is wrong",
+    "The model is 98% accurate"
+   ],
+   "why": "The columns move together so closely that one direction describes nearly all the differences between rows."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week5" data-label="Mark week 5 as done">Mark week 5 as done</button><a class="btn" href="week-06.html">Go to week 6</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 1: Your first Python program | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="This week you write real code, and you learn what people actually mean by &quot;machine learning&quot;.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html" aria-current="page"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 1 of 18, in phase 1: Python and data</p>
+<h1>Your first Python program</h1>
+<p class="lead">This week you write real code, and you learn what people actually mean by "machine learning".</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Write a short Python program that stores data, makes decisions and repeats work</li><li>Explain supervised, unsupervised and reinforcement learning to a friend</li><li>Put a notebook on GitHub so your teacher can see it</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>Start in your browser</h2>
+<p>You do not need to install anything today. Go to <a href="https://colab.research.google.com" target="_blank" rel="noopener">Google Colab</a>, sign in with a Google account and choose <strong>New notebook</strong>. A notebook is a page made of boxes called cells. You type code in a cell, press <strong>Shift + Enter</strong>, and the answer appears underneath.</p>
+<p>Type this into the first cell and run it:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="nb">print</span><span class="p">(</span><span class="s2">"Hello, I am learning Python"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">Hello, I am learning Python</pre></div>
+<p>If you see your sentence, you have written a program. <code>print</code> is a <strong>function</strong>: a named action you can ask Python to do. The part in brackets is what you hand to it.</p>
+<h2>Store things in variables</h2>
+<p>A <strong>variable</strong> is a label stuck on a value so you can use it later. Think of a jar with a name written on it.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">name</span> <span class="o">=</span> <span class="s2">"Ada"</span>
+<span class="n">age</span> <span class="o">=</span> <span class="mi">21</span>
+<span class="n">height_m</span> <span class="o">=</span> <span class="mf">1.68</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">"will be"</span><span class="p">,</span> <span class="n">age</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"next year"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">Ada will be 22 next year</pre></div>
+<p>Text goes inside quotes and is called a <strong>string</strong>. Whole numbers are <strong>integers</strong>. Numbers with a decimal point are <strong>floats</strong>.</p>
+<h2>Keep many things together</h2>
+<p>One jar holds one thing. For many things you need a container.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">91</span><span class="p">]</span>                    <span class="c1"># a list: ordered, can change</span>
+<span class="n">point</span> <span class="o">=</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>                              <span class="c1"># a tuple: ordered, cannot change</span>
+<span class="n">student</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">:</span> <span class="s2">"Lagos"</span><span class="p">}</span>  <span class="c1"># a dictionary: look up by name</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">marks</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>          <span class="c1"># counting starts at 0, not 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">student</span><span class="p">[</span><span class="s2">"city"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">marks</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">72
+Lagos
+4</pre></div>
+<p>Anything after <code>#</code> is a <strong>comment</strong>. Python skips it. Comments are notes for people.</p>
+<h2>Make decisions and repeat work</h2>
+<p><code>if</code> chooses. <code>for</code> repeats. The spaces at the start of a line matter: they show Python which lines belong inside.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">marks</span> <span class="o">=</span> <span class="p">[</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">91</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">mark</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">mark</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">mark</span><span class="p">,</span> <span class="s2">"distinction"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">mark</span> <span class="o">&gt;=</span> <span class="mi">65</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">mark</span><span class="p">,</span> <span class="s2">"pass"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">mark</span><span class="p">,</span> <span class="s2">"try again"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">72 pass
+85 distinction
+60 try again
+91 distinction</pre></div>
+<p>Read it aloud: "For each mark in marks, if the mark is at least 80, print distinction." Python often reads like English.</p>
+<p>A <code>while</code> loop repeats until something stops being true:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">savings</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">years</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">while</span> <span class="n">savings</span> <span class="o">&lt;</span> <span class="mi">150</span><span class="p">:</span>
+    <span class="n">savings</span> <span class="o">=</span> <span class="n">savings</span> <span class="o">*</span> <span class="mf">1.10</span>
+    <span class="n">years</span> <span class="o">=</span> <span class="n">years</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"It takes"</span><span class="p">,</span> <span class="n">years</span><span class="p">,</span> <span class="s2">"years"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">It takes 5 years</pre></div>
+<h2>Make your own function</h2>
+<p>When you write the same steps twice, give them a name.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">numbers</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">n</span>
+    <span class="k">return</span> <span class="n">total</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">72</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">91</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">average</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">77.0
+15.0</pre></div>
+<p><code>def</code> defines the function, <code>numbers</code> is what it receives, and <code>return</code> hands back the answer.</p>
+<h2>What machine learning is</h2>
+<p>In normal programming, a person writes the rules. In <strong>machine learning</strong> (ML), you give the computer examples and it works out the rules itself.</p>
+<ul>
+<li><strong>Supervised learning</strong> learns from examples that already have answers. Example: 1,000 emails marked "spam" or "not spam".</li>
+<li><strong>Unsupervised learning</strong> finds patterns when there are no answers. Example: grouping shoppers with similar habits.</li>
+<li><strong>Reinforcement learning</strong> learns by trying things and getting rewards. Example: a program that plays chess against itself.</li>
+</ul>
+<p><strong>Artificial intelligence</strong> is the wide field of making machines do things that seem to need thinking. ML is one part of it. <strong>Deep learning</strong> is one part of ML that uses large neural networks.</p>
+<p>The field is older than most people think. The name "artificial intelligence" was used at a workshop at Dartmouth College in 1956. In 1997 IBM's Deep Blue beat the world chess champion. In 2012 a neural network called AlexNet won a major image recognition contest by a wide margin. In 2017 researchers published the transformer design that today's chat assistants are built on. The problems today are less about whether it works and more about whether it is fair, correct and safe.</p>
+<h2>What ML is good for, and what it is not</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Question type</th>
+<th>Name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How much?</td>
+<td>Regression</td>
+<td>What will this house sell for?</td>
+</tr>
+<tr>
+<td>Which one?</td>
+<td>Classification</td>
+<td>Is this photo a cat or a dog?</td>
+</tr>
+<tr>
+<td>What goes together?</td>
+<td>Clustering</td>
+<td>Which customers are alike?</td>
+</tr>
+<tr>
+<td>What is strange?</td>
+<td>Anomaly detection</td>
+<td>Which card payment looks wrong?</td>
+</tr>
+</tbody>
+</table></div>
+<p>ML is a poor choice when a simple rule works, when you have very little data, or when nobody could check a wrong answer. You do not need ML to work out sales tax.</p>
+<h2>Set up your own computer</h2>
+<p>Do this near the end of the week, once Colab feels comfortable. The <a href="../setup.html">setup page</a> takes you through Python, VS Code and GitHub one step at a time.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Write a function called <code>middle</code> that returns the <strong>median</strong> of a list: sort the list, then take the middle value. If there are two middle values, return their average. Test it with <code>[3, 1, 2]</code> and <code>[4, 1, 3, 2]</code>.</p><details class="answer"><summary>Show a hint</summary><div><p><code>sorted(numbers)</code> gives you a sorted copy. <code>len(numbers) // 2</code> gives a whole-number position.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">middle</span><span class="p">(</span><span class="n">numbers</span><span class="p">):</span>
+    <span class="n">ordered</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">numbers</span><span class="p">)</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">ordered</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">ordered</span><span class="p">[</span><span class="n">half</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">ordered</span><span class="p">[</span><span class="n">half</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">ordered</span><span class="p">[</span><span class="n">half</span><span class="p">])</span> <span class="o">/</span> <span class="mi">2</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">middle</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">middle</span><span class="p">([</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">2
+2.5</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Type the code yourself this week. Typing is how your hands learn it. Use AI as a patient tutor who explains, not as a writer.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>I am a complete beginner in Python. Explain this error message in simple words and tell me what to look at, but do not write the fixed code for me: [paste the error]</code></pre></div>
+<p><strong>Then check it.</strong> After reading the explanation, close the chat and fix it yourself. If you cannot, ask for a hint, not the answer.</p>
+<h2 id="build">Build this week</h2>
+<p>Make a notebook called <code>week-01.ipynb</code>. Make a list of 10 numbers from your own life, such as minutes of sleep or money spent per day. Without any library, find the mean, the median and the <strong>mode</strong> (the most common value). Under your code, write one sentence on what each number tells you. Then add a glossary with 10 words from this week in your own words.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.kaggle.com/learn/python">Kaggle Learn: Python</a> Short lessons with exercises.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz1",
+ "exam": false,
+ "items": [
+  {
+   "q": "What does `marks[0]` give you when `marks = [72, 85, 60]`?",
+   "options": [
+    "72",
+    "85",
+    "0",
+    "An error"
+   ],
+   "why": "Python counts positions from 0, so position 0 is the first item."
+  },
+  {
+   "q": "A bank has 50,000 past payments, each marked \"fraud\" or \"fine\". It wants to flag new ones. What kind of learning is this?",
+   "options": [
+    "Supervised learning",
+    "Unsupervised learning",
+    "Reinforcement learning",
+    "No learning is needed"
+   ],
+   "why": "The examples already carry answers, so the model can learn from them. That is supervised learning."
+  },
+  {
+   "q": "What is wrong with this code? `if age > 18:` followed by `print(\"adult\")` on the next line with no spaces in front",
+   "options": [
+    "The print line must be indented",
+    "`age` must be in quotes",
+    "`print` needs a capital P",
+    "Nothing is wrong"
+   ],
+   "why": "The spaces show Python which lines belong inside the `if`. Without them you get an IndentationError."
+  },
+  {
+   "q": "Which job is a poor fit for machine learning?",
+   "options": [
+    "Adding 8% tax to a price",
+    "Guessing tomorrow's ice cream sales",
+    "Spotting tumours in scans",
+    "Grouping similar songs"
+   ],
+   "why": "Adding tax is an exact rule. A single line of ordinary code does it perfectly."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week1" data-label="Mark week 1 as done">Mark week 1 as done</button><a class="btn" href="week-02.html">Go to week 2</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

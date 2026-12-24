@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 16: Turn your model into an app | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A model in a notebook helps nobody. This week you put it in someone&#x27;s hands, and make it quick.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html" aria-current="page"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 16 of 18, in phase 4: Deep learning and applications</p>
+<h1>Turn your model into an app</h1>
+<p class="lead">A model in a notebook helps nobody. This week you put it in someone's hands, and make it quick.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Write a Python program that runs from the command line</li><li>Build a small window with Tkinter and package it</li><li>Find the slow part of a program and speed it up</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>From notebook to program</h2>
+<p>A program is a <code>.py</code> file that runs from start to finish. <code>argparse</code> reads what the user types after its name.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="c1"># mood.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">nltk.sentiment.vader</span><span class="w"> </span><span class="kn">import</span> <span class="n">SentimentIntensityAnalyzer</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">SentimentIntensityAnalyzer</span><span class="p">()</span><span class="o">.</span><span class="n">polarity_scores</span><span class="p">(</span><span class="n">text</span><span class="p">)[</span><span class="s2">"compound"</span><span class="p">]</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">parser</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s2">"Score the mood of a sentence"</span><span class="p">)</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"mood: </span><span class="si">{</span><span class="n">score</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">text</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre></div>
+<p>Open a terminal in that folder and run:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>python mood.py &quot;I love rainy days&quot;</code></pre></div>
+<p>The line <code>if __name__ == "__main__":</code> means "do this only when the file is run directly". It lets other files use your <code>score</code> function without starting the whole program.</p>
+<h2>Give it a window</h2>
+<p><strong>Tkinter</strong> comes with Python. It works by <strong>events</strong>: the program waits, and when the user clicks, it calls a function you chose. You do not decide the order. The user does.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="c1"># mood_app.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tkinter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">tk</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mood</span><span class="w"> </span><span class="kn">import</span> <span class="n">score</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">on_click</span><span class="p">():</span>
+    <span class="n">value</span> <span class="o">=</span> <span class="n">score</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">get</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">value</span> <span class="o">&gt;</span> <span class="mf">0.05</span><span class="p">:</span>
+        <span class="n">word</span> <span class="o">=</span> <span class="s2">"positive"</span>
+    <span class="k">elif</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">0.05</span><span class="p">:</span>
+        <span class="n">word</span> <span class="o">=</span> <span class="s2">"negative"</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">word</span> <span class="o">=</span> <span class="s2">"neutral"</span>
+    <span class="n">answer</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">word</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">value</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+
+<span class="n">window</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">Tk</span><span class="p">()</span>
+<span class="n">window</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Mood checker"</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">Entry</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">box</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">padx</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">pady</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">tk</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"Check mood"</span><span class="p">,</span> <span class="n">command</span><span class="o">=</span><span class="n">on_click</span><span class="p">)</span><span class="o">.</span><span class="n">pack</span><span class="p">()</span>
+<span class="n">answer</span> <span class="o">=</span> <span class="n">tk</span><span class="o">.</span><span class="n">Label</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="s2">"Type a sentence"</span><span class="p">)</span>
+<span class="n">answer</span><span class="o">.</span><span class="n">pack</span><span class="p">(</span><span class="n">pady</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">window</span><span class="o">.</span><span class="n">mainloop</span><span class="p">()</span>        <span class="c1"># wait for events</span></code></pre></div>
+<p>Notice <code>command=on_click</code> has no brackets. You hand over the function itself, as in week 2. With brackets it would run at once.</p>
+<p>Tkinter needs a screen, so run this on your own computer and not in Colab.</p>
+<h2>Package it</h2>
+<p>Your friend does not have Python. <strong>PyInstaller</strong> bundles everything into one app:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>pip install pyinstaller
+pyinstaller --onefile --windowed --collect-data nltk mood_app.py</code></pre></div>
+<p>The app appears in the <code>dist</code> folder. Three things to know:</p>
+<ul>
+<li>Build on Windows for Windows and on a Mac for a Mac. It cannot build for a different system.</li>
+<li>Data files are not included by themselves. Add your model with <code>--add-data</code>, and test the app on a computer without Python.</li>
+<li>NLTK's word lists live in a separate folder. Ask your AI helper how to bundle <code>vader_lexicon</code>, then check that it works with the internet turned off.</li>
+</ul>
+<h2>Find the slow part</h2>
+<p>Do not guess. <strong>Measure.</strong> Here are two ways to compute the same thing:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distances_loop</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">points</span><span class="p">:</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+            <span class="n">total</span> <span class="o">+=</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">total</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">distances_numpy</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(((</span><span class="n">points</span> <span class="o">-</span> <span class="n">target</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+
+<span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">random</span><span class="p">((</span><span class="mi">100_000</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">distances_loop</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="n">slow</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">distances_numpy</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">points</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span> <span class="n">fast</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy at least 10 times faster:"</span><span class="p">,</span> <span class="n">slow</span> <span class="o">/</span> <span class="n">fast</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">NumPy at least 10 times faster: True</pre></div>
+<p>For a whole program, use the profiler that comes with Python. It lists each function and the time it took:</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>python -m cProfile -s cumtime mood.py &quot;I love rainy days&quot;</code></pre></div>
+<p>Look at the top lines. In <code>mood.py</code>, most of the time goes on loading libraries and the word list. If you score 1,000 sentences, build the analyzer <strong>once</strong> and reuse it, instead of building it in every call.</p>
+<p>The usual fixes, in order:</p>
+<ol>
+<li>Stop repeating work. Load once and keep the result.</li>
+<li>Replace loops with NumPy or Pandas operations.</li>
+<li>Use a better container. Checking <code>x in my_set</code> is much faster than <code>x in my_list</code>.</li>
+<li>Use less data, or smaller number types, if memory is the limit.</li>
+</ol>
+<h2>Limits you will meet in real AI apps</h2>
+<ul>
+<li><strong>Memory:</strong> a big model may not fit on a phone.</li>
+<li><strong>Waiting time:</strong> people leave if an answer takes too long.</li>
+<li><strong>Cost:</strong> a paid AI service charges for each request.</li>
+<li><strong>Privacy:</strong> some data must never leave the user's device.</li>
+</ul>
+<h2 id="try">Try it yourself</h2>
+<p>This function removes duplicates but is very slow on long lists. Make it fast without changing the result.</p>
+<p><code>def unique(items): out = []; [out.append(i) for i in items if i not in out]; return out</code></p><details class="answer"><summary>Show a hint</summary><div><p>Checking a list means reading it from the start each time. Keep a <code>set</code> of what you have seen.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unique_slow</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">unique_fast</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+    <span class="n">seen</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(),</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">seen</span><span class="p">:</span>
+            <span class="n">seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+            <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="n">items</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5000</span><span class="p">))</span> <span class="o">*</span> <span class="mi">2</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">a</span> <span class="o">=</span> <span class="n">unique_slow</span><span class="p">(</span><span class="n">items</span><span class="p">);</span> <span class="n">slow</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">b</span> <span class="o">=</span> <span class="n">unique_fast</span><span class="p">(</span><span class="n">items</span><span class="p">);</span> <span class="n">fast</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"same result:"</span><span class="p">,</span> <span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">,</span> <span class="s2">" at least 10 times faster:"</span><span class="p">,</span> <span class="n">slow</span> <span class="o">/</span> <span class="n">fast</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">same result: True  at least 10 times faster: True</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>This is the week to work fast with AI. You can describe an app and have a first version in minutes. Your job is to define it, test it and own it.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Build a Tkinter app that [does what] for [who]. It must: load the model once at the start, show a clear message if the input is empty, and never freeze. Use only the standard library and scikit-learn. List the ways a user could break it.</code></pre></div>
+<p><strong>Then check it.</strong> Try to break it yourself: empty text, 10,000 words, emoji, no internet. Fix what fails. Never paste passwords, keys or private data into an AI chat.</p>
+<h2 id="build">Build this week</h2>
+<p>Turn your week 15 sentiment model into a command-line tool and a desktop app. Profile it, make one real improvement, and record the time before and after. Give it to someone else and watch them use it without helping.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://pyinstaller.org/en/stable/usage.html">PyInstaller guide</a> Every option explained.</li><li><a target="_blank" rel="noopener" href="https://docs.python.org/3.14/library/profile.html">Python profilers</a> How to read the table.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz16",
+ "exam": false,
+ "items": [
+  {
+   "q": "Why write `command=on_click` and not `command=on_click()`?",
+   "options": [
+    "You pass the function so that it runs later, on a click",
+    "Brackets are not allowed in Tkinter",
+    "It runs faster",
+    "There is no difference"
+   ],
+   "why": "With brackets, Python runs it at once and passes on the result, so the button does nothing."
+  },
+  {
+   "q": "Your program is slow. What do you do first?",
+   "options": [
+    "Profile it to find the slow part",
+    "Rewrite everything",
+    "Buy a faster computer",
+    "Remove the comments"
+   ],
+   "why": "Most of the time usually goes on a small part of the code, and guesses about which part are often wrong."
+  },
+  {
+   "q": "You need an app for Windows users but only have a Mac. What does PyInstaller need?",
+   "options": [
+    "A Windows machine to build on",
+    "Only the Mac",
+    "A phone",
+    "A paid licence"
+   ],
+   "why": "PyInstaller builds for the system it runs on. A virtual machine is one way to do it."
+  },
+  {
+   "q": "Where should a model be loaded in an app?",
+   "options": [
+    "Once, when the app starts",
+    "On every click",
+    "Inside every loop",
+    "Only when the app closes"
+   ],
+   "why": "Loading is slow. Load once, keep it in memory and reuse it."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week16" data-label="Mark week 16 as done">Mark week 16 as done</button><a class="btn" href="../milestones/milestone-4.html">Go to milestone 4</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

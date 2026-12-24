@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 11: Trees, forests and choosing a model | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="This week you meet the models that win on everyday tables of data, and learn to choose one for good reasons.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html" aria-current="page"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 11 of 18, in phase 3: Classical machine learning</p>
+<h1>Trees, forests and choosing a model</h1>
+<p class="lead">This week you meet the models that win on everyday tables of data, and learn to choose one for good reasons.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Explain how a decision tree makes a choice</li><li>Say why many weak trees beat one strong one</li><li>Choose a model by more than its score</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>Decision trees: twenty questions</h2>
+<p>A <strong>decision tree</strong> asks yes-or-no questions, one after another. It picks each question so the two groups are as pure as possible.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span><span class="p">,</span> <span class="n">export_text</span>
+
+<span class="n">penguins</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"penguins"</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">penguins</span><span class="p">[[</span><span class="s2">"bill_length_mm"</span><span class="p">,</span> <span class="s2">"flipper_length_mm"</span><span class="p">]]</span>
+<span class="n">tree</span> <span class="o">=</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">penguins</span><span class="p">[</span><span class="s2">"species"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">export_text</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">feature_names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">)))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">|--- flipper_length_mm &lt;= 206.50
+|   |--- bill_length_mm &lt;= 43.35
+|   |   |--- class: Adelie
+|   |--- bill_length_mm &gt;  43.35
+|   |   |--- class: Chinstrap
+|--- flipper_length_mm &gt;  206.50
+|   |--- bill_length_mm &lt;= 40.85
+|   |   |--- class: Adelie
+|   |--- bill_length_mm &gt;  40.85
+|   |   |--- class: Gentoo</pre></div>
+<p>You can print a tree and read it aloud to a client. Few models are that easy to explain. Trees do not need scaling either. Their weakness is overfitting, which you saw in week 8.</p>
+<h2>Ensembles: ask a crowd</h2>
+<p>Ask one person how many sweets are in a jar and they will be far off. Average 200 guesses and you will be close. <strong>Ensembles</strong> do this with models.</p>
+<ul>
+<li><strong>Random forest:</strong> grow many trees, each on a different random sample of rows and columns, then let them vote. Their separate mistakes cancel out.</li>
+<li><strong>Gradient boosting:</strong> grow small trees one after another. Each new tree fixes the mistakes of the ones before.</li>
+</ul>
+<h2>Support vector machines: the widest street</h2>
+<p>A <strong>support vector machine</strong> (SVM) separates two classes with the widest possible street. Only the points at the edge of the street matter. They are the "support vectors". With a <strong>kernel</strong>, the street can bend.</p>
+<h2>Compare them fairly</h2>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_column_transformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">GradientBoostingClassifier</span><span class="p">,</span> <span class="n">RandomForestClassifier</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleImputer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneHotEncoder</span><span class="p">,</span> <span class="n">StandardScaler</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.svm</span><span class="w"> </span><span class="kn">import</span> <span class="n">SVC</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeClassifier</span>
+
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">,</span> <span class="s2">"sibsp"</span><span class="p">,</span> <span class="s2">"parch"</span><span class="p">]],</span> <span class="n">titanic</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">]</span>
+<span class="n">prepare</span> <span class="o">=</span> <span class="n">make_column_transformer</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"median"</span><span class="p">),</span> <span class="n">StandardScaler</span><span class="p">()),</span> <span class="p">[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">,</span> <span class="s2">"sibsp"</span><span class="p">,</span> <span class="s2">"parch"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="n">OneHotEncoder</span><span class="p">(),</span> <span class="p">[</span><span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">]))</span>
+
+<span class="n">models</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"baseline"</span><span class="p">:</span> <span class="n">DummyClassifier</span><span class="p">(),</span>
+          <span class="s2">"one full tree"</span><span class="p">:</span> <span class="n">DecisionTreeClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+          <span class="s2">"random forest"</span><span class="p">:</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">min_samples_leaf</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+          <span class="s2">"boosting"</span><span class="p">:</span> <span class="n">GradientBoostingClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+          <span class="s2">"svm"</span><span class="p">:</span> <span class="n">SVC</span><span class="p">()}</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="n">models</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">prepare</span><span class="p">,</span> <span class="n">model</span><span class="p">),</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">14</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  (varies by </span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">baseline       0.62  (varies by 0.00)
+one full tree  0.79  (varies by 0.03)
+random forest  0.83  (varies by 0.03)
+boosting       0.82  (varies by 0.01)
+svm            0.83  (varies by 0.02)</pre></div>
+<p>Look at the last column. When two averages are closer than their spread, do not claim that one has won. This is week 7 thinking applied to models.</p>
+<h2>Tune the settings</h2>
+<p>A <strong>hyperparameter</strong> is a setting you choose before training, such as tree depth. <code>GridSearchCV</code> tries many settings with cross-validation. Only then do you open the test set, once.</p>
+<h2>The score is not the whole story</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>Why it matters</th>
+<th>Points towards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Must someone explain each decision?</td>
+<td>Loans, health, school</td>
+<td>Logistic regression, small tree</td>
+</tr>
+<tr>
+<td>Must it answer in milliseconds?</td>
+<td>Payments, games</td>
+<td>Linear models, small trees</td>
+</tr>
+<tr>
+<td>How much data is there?</td>
+<td>Little data punishes big models</td>
+<td>Simple models</td>
+</tr>
+<tr>
+<td>Is the data a table, or photos and text?</td>
+<td>Shape of the problem</td>
+<td>Trees for tables, neural networks for photos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then ask how it will be used. A <strong>batch</strong> job scores everyone once a night. A <strong>live service</strong> answers one request at a time. A model on a <strong>phone</strong> must be small. Decide this early, because it can rule out your favourite model. After launch, keep measuring: the world changes and scores drift down.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Train a random forest on the penguins using bill length, bill depth, flipper length and body mass. Print which feature matters most.</p><details class="answer"><summary>Show a hint</summary><div><p>After <code>fit</code>, look at <code>feature_importances_</code>.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.ensemble</span><span class="w"> </span><span class="kn">import</span> <span class="n">RandomForestClassifier</span>
+<span class="n">penguins</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"penguins"</span><span class="p">)</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+<span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"bill_length_mm"</span><span class="p">,</span> <span class="s2">"bill_depth_mm"</span><span class="p">,</span> <span class="s2">"flipper_length_mm"</span><span class="p">,</span> <span class="s2">"body_mass_g"</span><span class="p">]</span>
+<span class="n">forest</span> <span class="o">=</span> <span class="n">RandomForestClassifier</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">penguins</span><span class="p">[</span><span class="n">cols</span><span class="p">],</span> <span class="n">penguins</span><span class="p">[</span><span class="s2">"species"</span><span class="p">])</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="n">forest</span><span class="o">.</span><span class="n">feature_importances_</span><span class="p">),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">pair</span><span class="p">:</span> <span class="o">-</span><span class="n">pair</span><span class="p">[</span><span class="mi">1</span><span class="p">]):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">18</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">score</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">bill_length_mm     0.41
+flipper_length_mm  0.30
+bill_depth_mm      0.20
+body_mass_g        0.09</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Let AI build the comparison quickly, then act as the reviewer. Reading code with a critical eye is now part of the job.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Compare logistic regression, random forest and gradient boosting on my data with 5-fold cross-validation, a baseline and the metric [yours]. Return a table with the mean and the spread. Keep a test set aside and do not touch it.</code></pre></div>
+<p><strong>Then check it.</strong> Confirm three things in the code: the test set is untouched, preprocessing sits inside the pipeline, and a baseline is there. Then change one setting yourself and predict the effect before you run it.</p>
+<h2 id="build">Build this week</h2>
+<p>On your week 10 problem, add a tree, a forest, boosting and an SVM. Write a half-page "model choice" note for a manager: which model, why, what it costs, how it would be deployed and what would make you change your mind.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://inria.github.io/scikit-learn-mooc/">scikit-learn course</a> Do "Decision tree models" and "Ensemble of models".</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz11",
+ "exam": false,
+ "items": [
+  {
+   "q": "Why does a random forest usually beat one deep tree?",
+   "options": [
+    "Different trees make different mistakes, and voting cancels many of them",
+    "It uses less data",
+    "It asks only one question",
+    "It never needs a test set"
+   ],
+   "why": "Averaging many varied trees lowers variance, which is the main weakness of a single deep tree."
+  },
+  {
+   "q": "Forest: 0.82 with a spread of 0.03. Boosting: 0.83 with a spread of 0.03. What do you conclude?",
+   "options": [
+    "There is no clear winner on this evidence",
+    "Boosting is certainly better",
+    "The forest is broken",
+    "Both are overfitting"
+   ],
+   "why": "The gap is smaller than the normal wobble between folds, so choose using speed, simplicity or explanation."
+  },
+  {
+   "q": "A bank must tell each person why their loan was refused. Which model is the safest start?",
+   "options": [
+    "Logistic regression",
+    "A forest with 1,000 trees",
+    "An SVM with a curved kernel",
+    "A deep neural network"
+   ],
+   "why": "Its coefficients show what pushed the decision each way. The others are much harder to explain to a person."
+  },
+  {
+   "q": "When do you use the final test set?",
+   "options": [
+    "Once, after all choices are made",
+    "After every experiment",
+    "To choose hyperparameters",
+    "Before training"
+   ],
+   "why": "Every look at the test set lets it influence your choices, and the score stops being honest."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week11" data-label="Mark week 11 as done">Mark week 11 as done</button><a class="btn" href="week-12.html">Go to week 12</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

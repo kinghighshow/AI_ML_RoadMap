@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 8: Getting data ready, fairly | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Most ML mistakes happen before the model is even chosen. This week is about avoiding them.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html" aria-current="page"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 8 of 18, in phase 3: Classical machine learning</p>
+<h1>Getting data ready, fairly</h1>
+<p class="lead">Most ML mistakes happen before the model is even chosen. This week is about avoiding them.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Split data so your test is honest</li><li>Scale numbers, encode categories and fill gaps without cheating</li><li>Recognise overfitting when you see it</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>The exam rule</h2>
+<p>A teacher who hands out the exam answers a week early cannot learn who studied. ML has the same problem. If a model sees the test data during training, its score means nothing.</p>
+<p>So we split the data:</p>
+<ul>
+<li><strong>Training set</strong> (often 60 to 80%): the model learns from this.</li>
+<li><strong>Validation set</strong>: you compare ideas with this.</li>
+<li><strong>Test set</strong>: you open it once, at the very end.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_breast_cancer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_breast_cancer</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span>
+    <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">test_size</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">stratify</span><span class="o">=</span><span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X_train</span><span class="p">),</span> <span class="s2">"to learn from,"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">X_test</span><span class="p">),</span> <span class="s2">"for the exam"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"share of class 1:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">y_train</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">y_test</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">455 to learn from, 114 for the exam
+share of class 1: 0.63 0.63</pre></div>
+<p>By habit, <code>X</code> holds the inputs (<strong>features</strong>) and <code>y</code> holds the answer (<strong>label</strong>). <code>stratify=y</code> keeps the same mix of answers in both parts. <code>random_state</code> makes the split repeatable.</p>
+<p>If your data has dates, do not shuffle. Train on the past and test on the future.</p>
+<h2>Put numbers on the same scale</h2>
+<p>Age runs from 0 to 100. Salary runs into the thousands. A model that measures distance (week 4) would only notice salary.</p>
+<ul>
+<li><strong>Standardization</strong> makes the mean 0 and the standard deviation 1. A good default.</li>
+<li><strong>Normalization</strong> squeezes values between 0 and 1.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span><span class="p">,</span> <span class="n">MinMaxScaler</span>
+
+<span class="n">pay</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">1000.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">2000.0</span><span class="p">],</span> <span class="p">[</span><span class="mf">3000.0</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">StandardScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pay</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">MinMaxScaler</span><span class="p">()</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">pay</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[-1.22  0.    1.22]
+[0.  0.5 1. ]</pre></div>
+<p>Skewed columns such as income often behave better after <code>np.log1p</code>, which pulls in the long tail. Making a new column from old ones, such as price per square metre, is called <strong>feature engineering</strong>.</p>
+<h2>Turn words into numbers</h2>
+<p>Models need numbers. How you convert depends on the data type from week 2.</p>
+<ul>
+<li><strong>Categorical:</strong> one column per value with 0 or 1. This is <strong>one-hot encoding</strong>.</li>
+<li><strong>Ordinal:</strong> numbers in the right order, such as small = 0, medium = 1, large = 2.</li>
+</ul>
+<p>Do not number cities 1, 2, 3. The model would think city 3 is three times city 1.</p>
+<h2>Do it all in a pipeline</h2>
+<p>A <strong>pipeline</strong> joins the steps so that they always run in the same order. It also learns the averages from the training data only. If you fill gaps using the whole table, facts about the test set leak in. That is called <strong>data leakage</strong>.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.compose</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_column_transformer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.impute</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimpleImputer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LogisticRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">cross_val_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">OneHotEncoder</span><span class="p">,</span> <span class="n">StandardScaler</span>
+
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">,</span> <span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">]]</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">titanic</span><span class="p">[</span><span class="s2">"survived"</span><span class="p">]</span>
+
+<span class="n">prepare</span> <span class="o">=</span> <span class="n">make_column_transformer</span><span class="p">(</span>
+    <span class="p">(</span><span class="n">make_pipeline</span><span class="p">(</span><span class="n">SimpleImputer</span><span class="p">(</span><span class="n">strategy</span><span class="o">=</span><span class="s2">"median"</span><span class="p">),</span> <span class="n">StandardScaler</span><span class="p">()),</span> <span class="p">[</span><span class="s2">"age"</span><span class="p">,</span> <span class="s2">"fare"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="n">OneHotEncoder</span><span class="p">(</span><span class="n">handle_unknown</span><span class="o">=</span><span class="s2">"ignore"</span><span class="p">),</span> <span class="p">[</span><span class="s2">"sex"</span><span class="p">,</span> <span class="s2">"class"</span><span class="p">]),</span>
+<span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">make_pipeline</span><span class="p">(</span><span class="n">prepare</span><span class="p">,</span> <span class="n">LogisticRegression</span><span class="p">())</span>
+<span class="n">scores</span> <span class="o">=</span> <span class="n">cross_val_score</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">cv</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"average"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">scores</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">[0.79 0.78 0.79 0.78 0.8 ]
+average 0.79</pre></div>
+<h2>Cross-validation: five small exams</h2>
+<p>One split can be lucky. <strong>Cross-validation</strong> cuts the training data into five parts. It trains on four, tests on the fifth, then rotates until each part has been the exam. You get five scores, and their spread tells you how stable the model is.</p>
+<h2>Overfitting: memorising instead of learning</h2>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">DecisionTreeRegressor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">80</span><span class="p">))</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">x_tr</span><span class="p">,</span> <span class="n">x_te</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">y_te</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">depth</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">]:</span>
+    <span class="n">tree</span> <span class="o">=</span> <span class="n">DecisionTreeRegressor</span><span class="p">(</span><span class="n">max_depth</span><span class="o">=</span><span class="n">depth</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">x_tr</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"depth </span><span class="si">{</span><span class="n">depth</span><span class="si">:</span><span class="s2">2</span><span class="si">}</span><span class="s2">: train </span><span class="si">{</span><span class="n">tree</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">x_tr</span><span class="p">,</span><span class="w"> </span><span class="n">y_tr</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  test </span><span class="si">{</span><span class="n">tree</span><span class="o">.</span><span class="n">score</span><span class="p">(</span><span class="n">x_te</span><span class="p">,</span><span class="w"> </span><span class="n">y_te</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">depth  1: train 0.77  test 0.74
+depth  3: train 0.89  test 0.81
+depth 20: train 1.00  test 0.77</pre></div>
+<ul>
+<li>Depth 1 is too simple. It does badly on both. This is <strong>underfitting</strong>, or high <strong>bias</strong>.</li>
+<li>Depth 20 is perfect on training data and worse on new data. It memorised the noise. This is <strong>overfitting</strong>, or high <strong>variance</strong>.</li>
+<li>Depth 3 is the sensible middle.</li>
+</ul>
+<p>To fight overfitting: get more data, use a simpler model, or use fewer features.</p>
+<h2>When one answer is rare</h2>
+<p>Suppose 1% of payments are fraud. A model that always says "fine" is 99% accurate and completely useless. This is <strong>class imbalance</strong>. Do not judge it by accuracy (week 10 shows better scores). You can also set <code>class_weight="balanced"</code>, or add copies of the rare class to the <strong>training part only</strong>.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Make a function <code>check_fit(train_score, test_score)</code> that returns "underfitting", "overfitting" or "looks fine". Choose your own limits and explain them.</p><details class="answer"><summary>Show a hint</summary><div><p>Overfitting shows as a big gap between the two scores. Underfitting shows as two low scores.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="k">def</span><span class="w"> </span><span class="nf">check_fit</span><span class="p">(</span><span class="n">train_score</span><span class="p">,</span> <span class="n">test_score</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">train_score</span> <span class="o">&lt;</span> <span class="mf">0.6</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"underfitting"</span>
+    <span class="k">if</span> <span class="n">train_score</span> <span class="o">-</span> <span class="n">test_score</span> <span class="o">&gt;</span> <span class="mf">0.1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"overfitting"</span>
+    <span class="k">return</span> <span class="s2">"looks fine"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">check_fit</span><span class="p">(</span><span class="mf">0.45</span><span class="p">,</span> <span class="mf">0.43</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">check_fit</span><span class="p">(</span><span class="mf">1.00</span><span class="p">,</span> <span class="mf">0.71</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">check_fit</span><span class="p">(</span><span class="mf">0.86</span><span class="p">,</span> <span class="mf">0.84</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">underfitting
+overfitting
+looks fine</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>From this week you may let AI write code for you. The new skill is <strong>directing</strong> it: say what you have, what you want, and what must not happen.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>I have a Pandas table with these columns and types: [list]. I want to predict [column]. Write a scikit-learn pipeline that fills gaps, scales numbers and one-hot encodes categories. All preprocessing must be learned from training data only. Explain each step in one line.</code></pre></div>
+<p><strong>Then check it.</strong> Find the line where the data is split. Is anything fitted before that line? If so, it leaks. Ask the AI to fix it and explain the problem in your notes.</p>
+<h2 id="build">Build this week</h2>
+<p>Turn your week 3 dataset into a clean pipeline ending in any simple model. Report five cross-validation scores. Then break it on purpose: scale the data before splitting, compare the scores, and write why this is wrong even if the score hardly changes.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://inria.github.io/scikit-learn-mooc/">scikit-learn course</a> Do "The predictive modeling pipeline".</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz8",
+ "exam": false,
+ "items": [
+  {
+   "q": "You fill missing ages with the average of the whole table, then split. What went wrong?",
+   "options": [
+    "Information from the test set leaked into training",
+    "Nothing went wrong",
+    "The average should have been the mode",
+    "The split must be exactly 50/50"
+   ],
+   "why": "The average was worked out using test rows. Split first, then learn the average from the training part."
+  },
+  {
+   "q": "Training score 0.99, test score 0.70. What is happening?",
+   "options": [
+    "Overfitting",
+    "Underfitting",
+    "Class imbalance",
+    "A perfect model"
+   ],
+   "why": "The model memorised the training rows and does not carry over to new ones."
+  },
+  {
+   "q": "How should you encode a column of city names?",
+   "options": [
+    "One-hot encoding",
+    "1, 2, 3 in alphabetical order",
+    "The length of the name",
+    "Leave it as text"
+   ],
+   "why": "Cities have no order. One-hot encoding avoids inventing one."
+  },
+  {
+   "q": "Why use five-fold cross-validation?",
+   "options": [
+    "To see how much the score depends on a lucky split",
+    "To make the training data five times bigger",
+    "To avoid needing a test set",
+    "To make the model faster"
+   ],
+   "why": "You get five scores and can see both the average and the spread. You still keep a final test set aside."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week8" data-label="Mark week 8 as done">Mark week 8 as done</button><a class="btn" href="week-09.html">Go to week 9</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

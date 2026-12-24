@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 3: Clean and explore real data | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Real data is messy. This week you learn to clean it, question it and draw it.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html" aria-current="page"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 3 of 18, in phase 1: Python and data</p>
+<h1>Clean and explore real data</h1>
+<p class="lead">Real data is messy. This week you learn to clean it, question it and draw it.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Load a table with Pandas and find what is missing or wrong</li><li>Fix missing, incorrect and duplicate rows, and say why you chose each fix</li><li>Read a histogram and a correlation without fooling yourself</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#e9a400"/><circle cx="25" cy="72" r="10" style="fill:#ececec"/></svg><div><b>AI as a coach</b>It may explain, question and hint. You write the code.</div></div>
+<h2>Begin with a question</h2>
+<p>Do not start with the data. Start with a question that a real person needs answered. "Look at sales" is not a question. "Which product should we stop selling next month?" is one.</p>
+<p>Before you open a file, write down:</p>
+<ol>
+<li><strong>The question</strong> in one sentence.</li>
+<li><strong>Who will use the answer</strong>, and what they will do differently.</li>
+<li><strong>Where the data comes from</strong>, and who might be missing from it.</li>
+</ol>
+<p>Good free sources are <a href="https://www.kaggle.com/datasets" target="_blank" rel="noopener">Kaggle Datasets</a>, government open data sites, and the small datasets built into Python libraries.</p>
+<h2>Load and look</h2>
+<p><strong>Pandas</strong> gives you the <strong>DataFrame</strong>: a table with named columns, like a spreadsheet you control with code. We will use a messy little shop table.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">shop</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s2">"customer"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"Ada"</span><span class="p">,</span> <span class="s2">"Ben"</span><span class="p">,</span> <span class="s2">"Chi"</span><span class="p">,</span> <span class="s2">"Chi"</span><span class="p">,</span> <span class="s2">"Dan"</span><span class="p">,</span> <span class="s2">"Eve"</span><span class="p">],</span>
+    <span class="s2">"city"</span><span class="p">:</span>     <span class="p">[</span><span class="s2">"Lagos"</span><span class="p">,</span> <span class="s2">"lagos"</span><span class="p">,</span> <span class="s2">"Accra"</span><span class="p">,</span> <span class="s2">"Accra"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"Accra"</span><span class="p">],</span>
+    <span class="s2">"age"</span><span class="p">:</span>      <span class="p">[</span><span class="mi">21</span><span class="p">,</span> <span class="mi">34</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">230</span><span class="p">,</span> <span class="kc">None</span><span class="p">],</span>
+    <span class="s2">"spent"</span><span class="p">:</span>    <span class="p">[</span><span class="mf">40.0</span><span class="p">,</span> <span class="mf">55.5</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">12.0</span><span class="p">,</span> <span class="mf">60.0</span><span class="p">,</span> <span class="mf">25.0</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shop</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shop</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>   <span class="c1"># how many values are missing in each column</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">  customer   city    age  spent
+0      Ada  Lagos   21.0   40.0
+1      Ben  lagos   34.0   55.5
+2      Chi  Accra   28.0   12.0
+3      Chi  Accra   28.0   12.0
+4      Dan    NaN  230.0   60.0
+5      Eve  Accra    NaN   25.0
+customer    0
+city        1
+age         1
+spent       0
+dtype: int64</pre></div>
+<p>To load a file instead, use <code>pd.read_csv("file.csv")</code>. There is also <code>pd.read_excel</code> and <code>pd.read_json</code>.</p>
+<p>Look closely. Can you find five problems before reading on?</p>
+<h2>Clean it, one decision at a time</h2>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="n">shop</span> <span class="o">=</span> <span class="n">shop</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">()</span>                    <span class="c1"># Chi appears twice</span>
+<span class="n">shop</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shop</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>          <span class="c1"># lagos becomes Lagos</span>
+<span class="n">shop</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shop</span><span class="p">[</span><span class="s2">"city"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s2">"Unknown"</span><span class="p">)</span>    <span class="c1"># be honest about the gap</span>
+<span class="n">shop</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">shop</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">120</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>        <span class="c1"># nobody is 230</span>
+<span class="n">shop</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span> <span class="o">=</span> <span class="n">shop</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="n">shop</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">shop</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">  customer     city   age  spent
+0      Ada    Lagos  21.0   40.0
+1      Ben    Lagos  34.0   55.5
+2      Chi    Accra  28.0   12.0
+4      Dan  Unknown  28.0   60.0
+5      Eve    Accra  28.0   25.0</pre></div>
+<p>Every line is a choice, and you should be able to defend it. You could also delete rows with gaps, but then you lose data. Filling an age with the median is a guess, so say so in your notes.</p>
+<h2>Group and compare</h2>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">titanic</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"sex"</span><span class="p">)[</span><span class="s2">"survived"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"survived"</span><span class="p">]</span><span class="o">.</span><span class="n">agg</span><span class="p">([</span><span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"count"</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">(891, 15)
+sex
+female    0.74
+male      0.19
+Name: survived, dtype: float64
+        mean  count
+class              
+First   0.63    216
+Second  0.47    184
+Third   0.24    491</pre></div>
+<p><code>groupby</code> splits the table into piles, then does a sum for each pile. <code>survived</code> is 0 or 1, so its mean is the share of people who lived. Three lines of code tell you a hard story about who got into the lifeboats.</p>
+<h2>See the shape</h2>
+<p>A <strong>histogram</strong> groups numbers into bins and shows how many fall in each. Always draw one before trusting an average.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">titanic</span><span class="p">[</span><span class="s2">"fare"</span><span class="p">],</span> <span class="n">bins</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Fare paid"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Number of passengers"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Most tickets were cheap, a few were very expensive"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre></div><img src="../assets/plots/w03.png" width="813" height="506" loading="lazy" alt="Histogram of Titanic fares. Most are under 50 and a few reach above 500.">
+<p>This shape has a long tail to the right. We call it <strong>right-skewed</strong>. For skewed data, the median describes a typical person better than the mean.</p>
+<h2>Do two things move together?</h2>
+<p><strong>Covariance</strong> says whether two columns rise together. Its size depends on the units, so it is hard to read. <strong>Correlation</strong> is covariance scaled to sit between -1 and 1.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">hours</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">])</span>
+<span class="n">marks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">52</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">71</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"covariance "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">marks</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"correlation"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">corrcoef</span><span class="p">(</span><span class="n">hours</span><span class="p">,</span> <span class="n">marks</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">covariance  14.3
+correlation 0.99</pre></div>
+<p>Near 1 means they rise together. Near -1 means one falls as the other rises. Near 0 means no straight-line link.</p>
+<p><strong>Correlation is not cause.</strong> Ice cream sales and drownings rise together. Ice cream does not drown people. Hot days cause both.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Using the Titanic data, find the median age for each class. Then check how many ages are missing.</p><details class="answer"><summary>Show a hint</summary><div><p><code>titanic.groupby("class", observed=True)["age"].median()</code></p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+<span class="n">titanic</span> <span class="o">=</span> <span class="n">sns</span><span class="o">.</span><span class="n">load_dataset</span><span class="p">(</span><span class="s2">"titanic"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">titanic</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"class"</span><span class="p">,</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"missing ages:"</span><span class="p">,</span> <span class="n">titanic</span><span class="p">[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">class
+First     37.0
+Second    29.0
+Third     24.0
+Name: age, dtype: float64
+missing ages: 177</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Ask AI to challenge your cleaning decisions. This is closer to how you will use it at work: as a second pair of eyes.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Here are the columns in my dataset and the cleaning steps I chose, with my reasons: [paste]. Act as a careful data analyst. Which of my decisions could mislead someone, and why? Do not write code.</code></pre></div>
+<p><strong>Then check it.</strong> For each point it raises, look at the actual data and decide if it is true. Write down one point you agreed with and one you rejected.</p>
+<h2 id="build">Build this week</h2>
+<p>Pick a dataset from Kaggle with at least 500 rows and some gaps. Clean it and write a short note for every decision. You will use this for your first milestone project, so choose something you care about.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://www.kaggle.com/learn">Kaggle Learn</a> Take the Pandas course.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz3",
+ "exam": false,
+ "items": [
+  {
+   "q": "A column of ages has the value 230. What is the best first step?",
+   "options": [
+    "Treat it as missing and note why",
+    "Keep it, because data is data",
+    "Replace it with 23",
+    "Delete the whole column"
+   ],
+   "why": "Nobody is 230, so it is an error. You do not know the true value, so mark it as missing. Guessing 23 would invent a fact."
+  },
+  {
+   "q": "Shoe size and reading ability are strongly correlated in children. Why?",
+   "options": [
+    "Older children have bigger feet and read better",
+    "Big feet help reading",
+    "Reading makes feet grow",
+    "The data must be wrong"
+   ],
+   "why": "Age drives both. A hidden third cause like this is why correlation does not prove cause."
+  },
+  {
+   "q": "What does `df.groupby(\"city\")[\"spent\"].mean()` give you?",
+   "options": [
+    "The average spent in each city",
+    "The average of all spending",
+    "The number of cities",
+    "The total spent in each city"
+   ],
+   "why": "It splits the rows by city, then takes the mean of `spent` within each pile."
+  },
+  {
+   "q": "Which is a good question to start a data project?",
+   "options": [
+    "Which delivery areas have the most late orders?",
+    "What does the data say?",
+    "Can we use AI on this?",
+    "How many rows are there?"
+   ],
+   "why": "It names something specific that somebody can act on. The others have no decision behind them."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week3" data-label="Mark week 3 as done">Mark week 3 as done</button><a class="btn" href="../milestones/milestone-1.html">Go to milestone 1</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 9: Predict a number | AI and ML roadmap</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Linear regression draws the best straight line through your data. You will build it by hand, then use the professional version.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><a class="brand" href="../index.html">AI and ML roadmap</a><nav aria-label="Main"><a href="../index.html#path">Roadmap</a><a href="../setup.html">Setup</a><a href="../ai-guide.html">Using AI</a><a href="../progress.html">My progress</a></nav></header>
+<div class="wrap"><aside class="side"><details open><summary>All weeks and milestones</summary><div><b>Phase 1: Python and data</b><a href="../weeks/week-01.html"><span>1. Your first Python program</span><span class="tick" data-tick="week1"></span></a><a href="../weeks/week-02.html"><span>2. Numbers, arrays and averages</span><span class="tick" data-tick="week2"></span></a><a href="../weeks/week-03.html"><span>3. Clean and explore real data</span><span class="tick" data-tick="week3"></span></a><a class="m" href="../milestones/milestone-1.html"><span>Milestone 1</span><span class="tick" data-tick="mile1"></span></a><b>Phase 2: Math and statistics</b><a href="../weeks/week-04.html"><span>4. Matrices and distance</span><span class="tick" data-tick="week4"></span></a><a href="../weeks/week-05.html"><span>5. Finding what matters most in data</span><span class="tick" data-tick="week5"></span></a><a href="../weeks/week-06.html"><span>6. Chance and probability</span><span class="tick" data-tick="week6"></span></a><a href="../weeks/week-07.html"><span>7. Is the difference real?</span><span class="tick" data-tick="week7"></span></a><a class="m" href="../milestones/milestone-2.html"><span>Milestone 2</span><span class="tick" data-tick="mile2"></span></a><b>Phase 3: Classical machine learning</b><a href="../weeks/week-08.html"><span>8. Getting data ready, fairly</span><span class="tick" data-tick="week8"></span></a><a href="../weeks/week-09.html" aria-current="page"><span>9. Predict a number</span><span class="tick" data-tick="week9"></span></a><a href="../weeks/week-10.html"><span>10. Predict a category</span><span class="tick" data-tick="week10"></span></a><a href="../weeks/week-11.html"><span>11. Trees, forests and choosing a model</span><span class="tick" data-tick="week11"></span></a><a href="../weeks/week-12.html"><span>12. Find patterns without answers</span><span class="tick" data-tick="week12"></span></a><a class="m" href="../milestones/milestone-3.html"><span>Milestone 3</span><span class="tick" data-tick="mile3"></span></a><b>Phase 4: Deep learning and applications</b><a href="../weeks/week-13.html"><span>13. Neural networks from the inside</span><span class="tick" data-tick="week13"></span></a><a href="../weeks/week-14.html"><span>14. Teach a computer to see</span><span class="tick" data-tick="week14"></span></a><a href="../weeks/week-15.html"><span>15. Teach a computer to read</span><span class="tick" data-tick="week15"></span></a><a href="../weeks/week-16.html"><span>16. Turn your model into an app</span><span class="tick" data-tick="week16"></span></a><a class="m" href="../milestones/milestone-4.html"><span>Milestone 4</span><span class="tick" data-tick="mile4"></span></a><b>Phase 5: Final project</b><a href="../weeks/week-17.html"><span>17. Final project, part one</span><span class="tick" data-tick="week17"></span></a><a href="../weeks/week-18.html"><span>18. Final project, part two</span><span class="tick" data-tick="week18"></span></a><a class="m" href="../milestones/milestone-5.html"><span>Milestone 5</span><span class="tick" data-tick="mile5"></span></a></div></details></aside>
+<main class="page" id="main">
+<p class="where">Week 9 of 18, in phase 3: Classical machine learning</p>
+<h1>Predict a number</h1>
+<p class="lead">Linear regression draws the best straight line through your data. You will build it by hand, then use the professional version.</p>
+<div class="goals"><h2>By the end of this week you can</h2><ul><li>Explain what a slope and an intercept mean in a real case</li><li>Write gradient descent and watch the error shrink</li><li>Read a residual plot</li></ul></div>
+<div class="light"><svg class="art " viewBox="0 0 50 94" aria-hidden="true"><rect x="6" y="3" width="38" height="88" rx="14"/><circle cx="25" cy="20" r="10" style="fill:#ececec"/><circle cx="25" cy="46" r="10" style="fill:#ececec"/><circle cx="25" cy="72" r="10" style="fill:#1a7a4c"/></svg><div><b>AI on</b>Let it write code. You direct it, test it and own the result.</div></div>
+<h2>The line on the home page</h2>
+<p>Remember the dots on the first page of this site? Each time you added one, the line moved. That was <strong>linear regression</strong>. The line has two numbers:</p>
+<p><code>prediction = intercept + slope × input</code></p>
+<p>If a taxi fare is <code>3 + 2 × km</code>, then 3 is the starting charge and each kilometre adds 2.</p>
+<h2>Let the library do it</h2>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+
+<span class="n">size</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">50</span><span class="p">],</span> <span class="p">[</span><span class="mi">60</span><span class="p">],</span> <span class="p">[</span><span class="mi">80</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">],</span> <span class="p">[</span><span class="mi">120</span><span class="p">]])</span>      <span class="c1"># square metres</span>
+<span class="n">price</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">150</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">235</span><span class="p">,</span> <span class="mi">310</span><span class="p">,</span> <span class="mi">355</span><span class="p">])</span>            <span class="c1"># thousands</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">price</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"slope    "</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">coef_</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"intercept"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">intercept_</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"90 m2 costs about"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">predict</span><span class="p">([[</span><span class="mi">90</span><span class="p">]])[</span><span class="mi">0</span><span class="p">]),</span> <span class="s2">"thousand"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">slope     3.0
+intercept 0.0
+90 m2 costs about 270 thousand</pre></div>
+<p>Each extra square metre adds about 3 thousand. Be careful with sizes far outside 50 to 120. The line has never seen them.</p>
+<h2>How does it learn? Gradient descent</h2>
+<p>Imagine standing on a foggy hill. You want the bottom but can only feel the slope under your feet. So you take a small step downhill, again and again.</p>
+<ul>
+<li>The <strong>height</strong> is the error. We use the mean squared error: the average of the squared mistakes.</li>
+<li>The <strong>slope under your feet</strong> is the <strong>gradient</strong>.</li>
+<li>The <strong>step size</strong> is the <strong>learning rate</strong>.</li>
+</ul>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">,</span> <span class="mf">1.20</span><span class="p">])</span>   <span class="c1"># size in hundreds of m2</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.50</span><span class="p">,</span> <span class="mf">1.80</span><span class="p">,</span> <span class="mf">2.35</span><span class="p">,</span> <span class="mf">3.10</span><span class="p">,</span> <span class="mf">3.55</span><span class="p">])</span>   <span class="c1"># price in hundreds of thousands</span>
+<span class="n">slope</span><span class="p">,</span> <span class="n">start</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+<span class="n">rate</span> <span class="o">=</span> <span class="mf">0.5</span>
+
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1001</span><span class="p">):</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">y</span>
+    <span class="n">slope</span> <span class="o">=</span> <span class="n">slope</span> <span class="o">-</span> <span class="n">rate</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">error</span> <span class="o">*</span> <span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">start</span> <span class="o">-</span> <span class="n">rate</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">error</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">step</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"step </span><span class="si">{</span><span class="n">step</span><span class="si">:</span><span class="s2">4</span><span class="si">}</span><span class="s2">: slope </span><span class="si">{</span><span class="n">slope</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  start </span><span class="si">{</span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  mse </span><span class="si">{</span><span class="p">(</span><span class="n">error</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">step    1: slope 2.21  start 2.46  mse 6.6450
+step   10: slope 1.79  start 0.96  mse 0.1123
+step  100: slope 2.97  start 0.03  mse 0.0031
+step 1000: slope 3.00  start 0.00  mse 0.0030</pre></div>
+<p>It arrives at the same slope as the library. If the learning rate is too small, it crawls. If it is too big, it jumps over the bottom and the error explodes. Try <code>rate = 1.5</code> and see.</p>
+<ul>
+<li><strong>Batch gradient descent</strong> uses every row for each step. Steady, but slow on big data.</li>
+<li><strong>Stochastic gradient descent</strong> (SGD) uses one random row per step. Fast, but it wobbles.</li>
+<li><strong>Mini-batch</strong> uses a small group, often 32 rows. This is how neural networks are trained.</li>
+</ul>
+<h2>Many inputs</h2>
+<p>Price depends on more than size. <strong>Multiple linear regression</strong> gives each input its own slope.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">DummyRegressor</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">mean_absolute_error</span><span class="p">,</span> <span class="n">r2_score</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">model</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"always guess the mean"</span><span class="p">,</span> <span class="n">DummyRegressor</span><span class="p">()),</span>
+                    <span class="p">(</span><span class="s2">"linear regression"</span><span class="p">,</span> <span class="n">LinearRegression</span><span class="p">())]:</span>
+    <span class="n">guess</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">22</span><span class="si">}</span><span class="s2"> average mistake </span><span class="si">{</span><span class="n">mean_absolute_error</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">   R2 </span><span class="si">{</span><span class="n">r2_score</span><span class="p">(</span><span class="n">y_test</span><span class="p">,</span><span class="w"> </span><span class="n">guess</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">always guess the mean  average mistake 58   R2 -0.00
+linear regression      average mistake 45   R2 0.36</pre></div>
+<p>Always include a <strong>baseline</strong>, the silliest model you can think of. If yours does not beat it, you have nothing. <strong>R²</strong> is the share of the ups and downs the model explains: 1 is perfect, and 0 is no better than guessing the mean.</p>
+<p>Each slope means "the change when this input rises by one and the others stay the same". It is not proof of cause.</p>
+<h2>Look at the mistakes</h2>
+<p>A <strong>residual</strong> is the real value minus the prediction. Plot the residuals against the predictions. You want a boring cloud around zero.</p>
+<div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_diabetes</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.linear_model</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearRegression</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.model_selection</span><span class="w"> </span><span class="kn">import</span> <span class="n">train_test_split</span>
+
+<span class="n">X</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">load_diabetes</span><span class="p">(</span><span class="n">return_X_y</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">X_train</span><span class="p">,</span> <span class="n">X_test</span><span class="p">,</span> <span class="n">y_train</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">=</span> <span class="n">train_test_split</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">guess</span> <span class="o">=</span> <span class="n">LinearRegression</span><span class="p">()</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">y_train</span><span class="p">)</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">X_test</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">guess</span><span class="p">,</span> <span class="n">y_test</span> <span class="o">-</span> <span class="n">guess</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"Prediction"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"Residual"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Residuals should scatter around zero with no pattern"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre></div><img src="../assets/plots/w09.png" width="821" height="506" loading="lazy" alt="Residuals plotted against predictions, scattered on both sides of a zero line.">
+<p>A curve means the truth is not a straight line. A funnel means the mistakes grow as the predictions grow.</p>
+<h2 id="try">Try it yourself</h2>
+<p>Change the gradient descent code to be <strong>stochastic</strong>: at each step, use one random row. Compare the final slope with the batch version.</p><details class="answer"><summary>Show a hint</summary><div><p>Pick a row with <code>i = rng.integers(len(x))</code> and use a smaller rate, such as 0.05.</p></div></details><details class="answer"><summary>Show one answer</summary><div><div class="code has-copy"><button class="copy" type="button">Copy</button><pre tabindex="0"><code><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.50</span><span class="p">,</span> <span class="mf">0.60</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">1.00</span><span class="p">,</span> <span class="mf">1.20</span><span class="p">])</span>
+<span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.50</span><span class="p">,</span> <span class="mf">1.80</span><span class="p">,</span> <span class="mf">2.35</span><span class="p">,</span> <span class="mf">3.10</span><span class="p">,</span> <span class="mf">3.55</span><span class="p">])</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">slope</span><span class="p">,</span> <span class="n">start</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span>
+<span class="k">for</span> <span class="n">step</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">20000</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+    <span class="n">error</span> <span class="o">=</span> <span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">slope</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">])</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="n">slope</span> <span class="o">-=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">error</span> <span class="o">*</span> <span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+    <span class="n">start</span> <span class="o">-=</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">error</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"slope"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">slope</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">" start"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span></code></pre><div class="outlabel">Output</div><pre class="out" tabindex="0">slope 3.0  start -0.0</pre></div></div></details>
+<h2 id="ai">Use AI this week</h2>
+<p>Write gradient descent yourself, because it is the engine inside every neural network. Then use AI for what surrounds it.</p>
+<div class="code has-copy prompt"><button class="copy" type="button">Copy</button><pre tabindex="0"><code>Here is my working gradient descent code: [paste]. Suggest three experiments that would help me understand the learning rate, and tell me what I should expect to see before I run them.</code></pre></div>
+<p><strong>Then check it.</strong> Write down the AI's prediction, run the experiment, and note whether it was right. Predict, test, compare: that is the habit you are building.</p>
+<h2 id="build">Build this week</h2>
+<p>Use <code>fetch_california_housing</code> from scikit-learn, or your own data, to predict a number. Compare a baseline, your own gradient descent and scikit-learn. Include a residual plot and say in plain words when your model should not be trusted.</p>
+<h2 id="more">Go deeper</h2>
+<ul><li><a target="_blank" rel="noopener" href="https://statlearning.com">An Introduction to Statistical Learning</a> Free book. Read chapter 3 on regression.</li></ul>
+<section class="panel" id="quiz-section"><h2>Quick quiz</h2><p>Keep AI off for this one.</p>
+<div id="quiz"></div><noscript><p>Turn on JavaScript to take the quiz.</p></noscript>
+<script type="application/json" id="quizData">
+{
+ "key": "quiz9",
+ "exam": false,
+ "items": [
+  {
+   "q": "A model says `pay = 1500 + 120 × years`. What does 120 mean?",
+   "options": [
+    "Each extra year goes with about 120 more pay",
+    "Everyone earns at least 120",
+    "The model is 120% accurate",
+    "New staff earn 120"
+   ],
+   "why": "120 is the slope: the change in the prediction for one more year. New staff start at 1500."
+  },
+  {
+   "q": "Your error gets bigger at every step of gradient descent. What should you try first?",
+   "options": [
+    "A smaller learning rate",
+    "A bigger learning rate",
+    "More steps",
+    "A different computer"
+   ],
+   "why": "Steps that are too long jump over the bottom of the valley and climb the other side."
+  },
+  {
+   "q": "Your residual plot shows a clear U shape. What does it tell you?",
+   "options": [
+    "A straight line is missing a curve in the data",
+    "The model is perfect",
+    "There is too much data",
+    "The test set is too small"
+   ],
+   "why": "A pattern in the mistakes is something the model failed to learn."
+  },
+  {
+   "q": "Your model has an R² of 0.02. What does this mean?",
+   "options": [
+    "It is barely better than guessing the mean",
+    "It is wrong 2% of the time",
+    "It is 98% accurate",
+    "It explains nearly everything"
+   ],
+   "why": "R² of 0.02 means the model explains only 2% of the variation."
+  }
+ ]
+}
+</script></section>
+<div class="next"><button class="btn plain" type="button" id="done" data-key="week9" data-label="Mark week 9 as done">Mark week 9 as done</button><a class="btn" href="week-10.html">Go to week 10</a></div>
+</main></div>
+<footer><p>Learn the idea, build the thing, check the answer.</p><p>Your progress is saved in this browser only. Use the same browser each time.</p></footer>
+<script src="../assets/config.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
