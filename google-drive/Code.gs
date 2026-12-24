@@ -79,7 +79,10 @@ function doGet(e) {
 
 /** You type a student ID and a name in the Students tab. The link appears by itself. */
 function onEdit(e) {
-  if (e && e.range && e.range.getSheet().getName() === PEOPLE) links_(e.range.getSheet());
+  if (e && e.range && e.range.getSheet().getName() === PEOPLE) {
+    ready_();
+    links_(e.range.getSheet());
+  }
 }
 
 var CODE = /^[a-z][a-z0-9]{15}$/;
@@ -91,7 +94,7 @@ function check_(d) {
   if (!String(d.student || '').trim()) return 'The name is missing.';
   if (!/^https?:\/\/\S+$/.test(String(d.link || ''))) return 'The project link is wrong.';
   if (d.demo && !/^https?:\/\/\S+$/.test(String(d.demo))) return 'The demo link is wrong.';
-  var limits = { student: 60, link: 300, demo: 300, about: 1500, ai: 1000, checklist: 1500, assessment: 40 };
+  var limits = { link: 300, demo: 300, about: 1500, ai: 1000, checklist: 1500, assessment: 40 };
   for (var k in limits) if (String(d[k] || '').length > limits[k]) return 'One of the answers is too long.';
   return '';
 }
@@ -191,57 +194,50 @@ function links_(sheet) {
   });
 }
 
-/** Makes the two tabs the first time, and adds the Student ID column to an older sheet. */
+/** Makes the two tabs the first time, and puts a deleted heading row back. */
 function ready_() {
-  var sheet = book_().getSheetByName(SHEET);
-  var people = book_().getSheetByName(PEOPLE);
-  if (sheet && people && sheet.getRange(1, 3).getValue() === HEADERS[2] && people.getRange(1, 3).getValue() === PEOPLE_HEADERS[2]) return;
+  if (whole_(SHEET, 14) && whole_(PEOPLE, 7)) return;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    sheet = sheet_();
-    if (sheet.getRange(1, 3).getValue() !== HEADERS[2]) {
-      sheet.insertColumnBefore(3);
-      sheet.getRange(1, 3).setValue(HEADERS[2]);
-      sheet.setColumnWidth(3, 100);
-    }
-    people_();
+    tab_(SHEET, 0, HEADERS, 14, submissionsLook_);
+    tab_(PEOPLE, 1, PEOPLE_HEADERS, 7, peopleLook_);
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
   }
 }
 
-function people_() {
-  var sheet = book_().getSheetByName(PEOPLE);
-  if (sheet && sheet.getRange(1, 3).getValue() === PEOPLE_HEADERS[2]) return sheet;
-  if (sheet) for (var n = 0; n < 3; n++) sheet.insertColumnBefore(3);   // an earlier version of this tab had four columns
-  else sheet = book_().insertSheet(PEOPLE, 1);
-  sheet.getRange(1, 1, 1, 8).setValues([PEOPLE_HEADERS]).setFontWeight('bold');
+/** True when a tab has a heading row. You may reword a heading, so only its place is checked. */
+function whole_(name, codeColumn) {
+  var sheet = book_().getSheetByName(name);
+  if (!sheet) return false;
+  var first = String(sheet.getRange(1, codeColumn).getValue());
+  return first !== '' && !CODE.test(first);   // a private code in row 1 means the headings are gone
+}
+
+function tab_(name, place, headings, codeColumn, look) {
+  if (whole_(name, codeColumn)) return;
+  var sheet = book_().getSheetByName(name), isNew = !sheet;
+  if (isNew) sheet = book_().insertSheet(name, place);
+  else if (sheet.getRange(1, 1, 1, headings.length).getValues()[0].some(function (v) { return v !== ''; })) sheet.insertRowBefore(1);
+  sheet.getRange(1, 1, 1, headings.length).setValues([headings]).setFontWeight('bold');
   sheet.setFrozenRows(1);
+  if (isNew) look(sheet);
+}
+
+function submissionsLook_(sheet) {
+  [130, 80, 100, 120, 240, 150, 60, 360, 360, 280, 200, 280, 100, 150, 150].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
+  sheet.getRange('A2:O').setWrap(true).setVerticalAlignment('top');
+  sheet.getRange('F2:F').setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
+}
+
+function peopleLook_(sheet) {
   [110, 180, 70, 230, 140, 560, 170, 200].forEach(function (w, i) { sheet.setColumnWidth(i + 1, w); });
   sheet.getRange('A2:B').setNumberFormat('@');   // keeps an ID such as 001 as you typed it
   sheet.getRange('C2:C').setDataValidation(
     SpreadsheetApp.newDataValidation().requireValueInList(['On', 'Off'], true).build());
-  return sheet;
-}
-
-/** Finds the Submissions tab, or makes it the first time. */
-function sheet_() {
-  var book = book_();
-  var sheet = book.getSheetByName(SHEET);
-  if (sheet) return sheet;
-  sheet = book.insertSheet(SHEET, 0);
-  sheet.appendRow(HEADERS);
-  sheet.setFrozenRows(1);
-  sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
-  [130, 80, 100, 120, 240, 150, 60, 360, 360, 280, 200, 280, 100, 150, 150].forEach(function (w, i) {
-    sheet.setColumnWidth(i + 1, w);
-  });
-  sheet.getRange('A2:O').setWrap(true).setVerticalAlignment('top');
-  sheet.getRange('F2:F').setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(STATUSES, true).build());
-  return sheet;
 }
 
 function tell_(d) {
@@ -261,6 +257,6 @@ function reply_(data) {
 /** Run this once from the editor. It makes the two tabs and asks for permission. */
 function setup() {
   ready_();
-  links_(people_());
+  links_(book_().getSheetByName(PEOPLE));
   MailApp.getRemainingDailyQuota();
 }

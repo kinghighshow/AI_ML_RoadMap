@@ -61,6 +61,8 @@ When the student opens the link, the site knows them. Their finished weeks, quiz
 
 **Access** is **On** or **Off**. When it is Off, the student cannot hand in, save progress or see feedback, and the site closes the lessons the next time they load a page. Their work is kept, so you can switch them On again at any time.
 
+**Keep the columns in their order.** The script finds things by their place, so do not move, add or remove columns. You can sort the rows, delete a student or an entry, and widen columns. If the heading row is deleted, the script puts it back.
+
 **A link got out?** Delete the code in that student's **Private code** cell and send the new link that appears. Then put the new code in the **Student code** column of their old rows in **Submissions**, so they keep their feedback.
 
 **What this can and cannot block.** Handing in, saved progress and feedback are checked by your Google script, so nobody can get past that without a working link. The lessons are different. They are ordinary files in a public repository, so a person with technical skill can still read them on GitHub. To open the lessons to everyone, set `lessonsNeedId` to `false` in `assets/config.js`.
