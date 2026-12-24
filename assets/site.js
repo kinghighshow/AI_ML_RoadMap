@@ -53,8 +53,14 @@ $("#done")?.addEventListener("click", e => {
 // ---------- small things ----------
 const top_ = $(".top");
 addEventListener("scroll", () => top_.classList.toggle("stuck", scrollY > 8), { passive: true });
-const side = $(".side details");
-if (side && innerWidth <= 900) side.open = false;
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("focus");
+// Plays a short slide-in on an element, in the direction the reader moved.
+const slideIn = (el, way) => {
+  el.classList.remove("moved", "fwd", "bk");
+  if (!way || calm()) return;
+  void el.offsetWidth;
+  el.classList.add("moved", way > 0 ? "fwd" : "bk");
+};
 
 async function copy(text, btn) {
   const old = btn.textContent;
@@ -63,6 +69,112 @@ async function copy(text, btn) {
   setTimeout(() => (btn.textContent = old), 1800);
 }
 for (const b of $$(".copy")) b.addEventListener("click", () => copy($("code", b.parentElement).textContent, b));
+
+// ---------- slides ----------
+const deck = $("#deck");
+if (deck) {
+  const list = $$(".slides > li", deck), bar = $(".deckbar", deck), full = $(".full", bar), hear = $(".hear", bar);
+  const [back, next] = $$("[data-d]", bar), voice = window.speechSynthesis;
+  let at = 0;
+  const quiet = () => { voice?.cancel(); hear.textContent = "Listen"; };
+  const go = (to, way) => {
+    at = Math.max(0, Math.min(list.length - 1, to));
+    list.forEach((li, i) => li.classList.toggle("on", i === at));
+    slideIn($(".sheet", list[at]), way);
+    $(".n", bar).textContent = `${at + 1} of ${list.length}`;
+    back.disabled = at === 0; next.disabled = at === list.length - 1;
+    quiet();
+  };
+  const move = d => { if (list[at + d]) go(at + d, d); };
+  bar.hidden = false; go(0);
+  back.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+
+  if (voice && window.SpeechSynthesisUtterance) {
+    hear.hidden = false;
+    hear.addEventListener("click", () => {
+      if (hear.textContent === "Stop") return quiet();
+      const words = new SpeechSynthesisUtterance(`${list[at].getAttribute("aria-label")}. ${$(".say", list[at]).textContent}`);
+      words.lang = "en"; words.rate = 0.95;
+      words.onend = words.onerror = () => { hear.textContent = "Listen"; };
+      voice.cancel(); voice.speak(words); hear.textContent = "Stop";
+    });
+    addEventListener("pagehide", quiet);
+  }
+
+  const big = on => {
+    deck.classList.toggle("big", on);
+    document.body.style.overflow = on ? "hidden" : "";
+    full.textContent = on ? "Close full screen" : "Full screen";
+    if (on) deck.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen();
+  };
+  full.addEventListener("click", () => big(!deck.classList.contains("big")));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && deck.classList.contains("big")) big(false); });
+  addEventListener("keydown", e => {
+    const open = deck.classList.contains("big");
+    if (e.key === "Escape" && open) { big(false); e.stopImmediatePropagation(); return; }
+    if (!open && !deck.contains(document.activeElement)) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); move(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); move(-1); }
+  });
+}
+
+// ---------- one step at a time, and focus mode ----------
+const lesson = $("main[data-page]");
+if (lesson) {
+  const root = document.documentElement, page = "step-" + lesson.dataset.page;
+  const parts = $$(".step", lesson), links = $$(".steps a"), all = $("#showAll");
+  const back = $("#back"), next = $("#fwd");
+  let at = 0;
+  const open = (to, way) => {
+    at = to;
+    parts.forEach((p, i) => p.classList.toggle("on", i === at));
+    links.forEach((a, i) => { a.classList.toggle("seen", i < at); i === at ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); });
+    back.hidden = at === 0;
+    next.hidden = at === parts.length - 1;
+    if (!next.hidden) next.textContent = "Next: " + parts[at + 1].dataset.name;
+    $("#count").textContent = `Step ${at + 1} of ${parts.length}`;
+    slideIn(parts[at], way);
+    if (way) save({ [page]: at });
+  };
+  const travel = to => {
+    if (to === at || !parts[to]) return;
+    window.speechSynthesis?.cancel();
+    open(to, to - at);
+    history.replaceState(null, "", "#" + parts[to].id);
+    scrollTo({ top: 0, behavior: "instant" });
+    parts[to].focus({ preventScroll: true });
+  };
+  const find = () => { try { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); return parts.findIndex(p => p === el || p.contains(el)); } catch { return -1; } };
+
+  const whole = on => {
+    lesson.classList.toggle("whole", on); $(".stepnav").hidden = on;
+    all.textContent = on ? "Show one step at a time" : "Show everything on one page";
+  };
+  all.hidden = false;
+  all.addEventListener("click", () => { const on = !load().whole; save({ whole: on }); whole(on); });
+  links.forEach((a, i) => a.addEventListener("click", e => { if (!load().whole) { e.preventDefault(); travel(i); } }));
+  back.addEventListener("click", () => travel(at - 1));
+  next.addEventListener("click", () => travel(at + 1));
+  addEventListener("hashchange", () => { const to = find(); if (to >= 0 && !load().whole) open(to); });
+
+  const focus = on => {
+    root.classList.toggle("focus", on);
+    save({ focus: on }); whole(!on && !!load().whole);
+    scrollTo({ top: 0, behavior: "instant" });
+    (on ? $(".focusbar [data-focus]") : $(".focusbtn")).focus({ preventScroll: true });
+  };
+  $(".focusbtn").hidden = false;
+  for (const b of $$("[data-focus]")) b.addEventListener("click", () => focus(!root.classList.contains("focus")));
+  addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("focus")) focus(false); });
+
+  // Come back to the step you were on, unless the link names one.
+  const asked = find();
+  open(asked >= 0 ? asked : Math.min(load()[page] || 0, parts.length - 1));
+  whole(!root.classList.contains("focus") && !!load().whole);
+  if (asked < 0) scrollTo(0, 0);
+}
 
 // ---------- talking to the teacher's Google Sheet ----------
 const CODE = /^[a-z][a-z0-9]{15}$/;
@@ -105,7 +217,7 @@ if (quizBox) {
 
     const again = document.createElement("button");
     again.className = "btn plain"; again.type = "button"; again.textContent = "Try again";
-    again.addEventListener("click", () => { draw(); quizBox.scrollIntoView(); });
+    again.addEventListener("click", () => { draw(); quizBox.parentElement.scrollIntoView(); });
 
     const mark = (set, item, picked) => {
       for (const o of $$(".opt", set)) {
@@ -296,34 +408,100 @@ if (subs) {
 // ---------- home page: draw dots, watch the line learn ----------
 const plot = $("#plot");
 if (plot) {
-  const X = v => 60 + v * 54, Y = v => 380 - v * 3.5;     // hours 0-10, marks 0-100
+  const X = v => 60 + v * 54, Y = v => 366 - v * 3.4;     // hours 0-10, marks 0-100
   const first = [[1, 30], [2, 52], [3.5, 44], [5, 71], [6.6, 62], [8.3, 86]];
-  let dots = first.map(d => [...d]);
-  const NS = "http://www.w3.org/2000/svg";
-  const make = (tag, at, cls) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (cls) e.setAttribute("class", cls); return e; };
-  const layer = $("#dots");
+  const NS = "http://www.w3.org/2000/svg", layer = $("#dots");
+  const make = (tag, at, cls) => { const e = document.createElementNS(NS, tag); set(e, at); if (cls) e.setAttribute("class", cls); return e; };
+  const set = (e, at) => { for (const k in at) e.setAttribute(k, at[k]); };
   const clamp = v => Math.max(0, Math.min(100, v));
-  const render = () => {
-    layer.replaceChildren();
-    const n = dots.length, mx = dots.reduce((s, d) => s + d[0], 0) / n, my = dots.reduce((s, d) => s + d[1], 0) / n;
-    const sxx = dots.reduce((s, d) => s + (d[0] - mx) ** 2, 0), sxy = dots.reduce((s, d) => s + (d[0] - mx) * (d[1] - my), 0);
-    const ok = n > 1 && sxx > 0.01;
-    if (ok) {
-      const m = sxy / sxx, c = my - m * mx;
-      for (const d of dots) layer.append(make("line", { x1: X(d[0]), y1: Y(d[1]), x2: X(d[0]), y2: Y(c + m * d[0]) }, "miss"));
-      layer.append(make("line", { x1: X(0), y1: Y(c), x2: X(10), y2: Y(c + 10 * m) }, "fitline"));
-      $("#fitOut").textContent = `Study 6 hours and the line predicts a mark of about ${Math.round(clamp(c + 6 * m))}.`;
-    } else $("#fitOut").textContent = "Add at least two dots in different places so the line has something to learn from.";
-    for (const d of dots) layer.append(make("circle", { cx: X(d[0]), cy: Y(d[1]), r: 9 }, "dot"));
+  const line = make("line", {}, "fitline");
+  let dots = [], frame = 0, last = 0;
+  // Two springs: the height of the line at its left and right end.
+  const left = { now: 12, speed: 0, goal: 12 }, right = { now: 12, speed: 0, goal: 12 };
+
+  const draw = () => {
+    set(line, { x1: X(0), y1: Y(left.now), x2: X(10), y2: Y(right.now) });
+    for (const d of dots) {
+      const y = left.now + (right.now - left.now) * d.h / 10;
+      set(d.miss, { x1: X(d.h), y1: Y(d.m), x2: X(d.h), y2: Y(y) });
+      set(d.el, { cx: X(d.h), cy: Y(d.m), r: d.size.now });
+    }
   };
-  const put = (h, mark) => { if (dots.length < 60) { dots.push([Math.max(0, Math.min(10, h)), clamp(mark)]); render(); } };
+  const tick = t => {
+    const dt = Math.min(0.03, (t - last) / 1000 || 0.016); last = t;
+    let moving = false;
+    for (const s of [left, right, ...dots.map(d => d.size)]) {
+      s.speed += ((s.goal - s.now) * 90 - s.speed * 11) * dt;
+      s.now += s.speed * dt;
+      if (Math.abs(s.speed) > 0.05 || Math.abs(s.goal - s.now) > 0.05) moving = true; else { s.now = s.goal; s.speed = 0; }
+    }
+    draw(); frame = moving ? requestAnimationFrame(tick) : 0;
+  };
+  const learn = () => {
+    const n = dots.length, mx = dots.reduce((s, d) => s + d.h, 0) / n, my = dots.reduce((s, d) => s + d.m, 0) / n;
+    const sxx = dots.reduce((s, d) => s + (d.h - mx) ** 2, 0), sxy = dots.reduce((s, d) => s + (d.h - mx) * (d.m - my), 0);
+    const m = sxy / sxx, c = my - m * mx;
+    left.goal = c; right.goal = c + 10 * m;
+    $("#fitOut").textContent = `Study 6 hours, and it predicts a mark of ${Math.round(clamp(c + 6 * m))}.`;
+    if (calm()) { for (const s of [left, right, ...dots.map(d => d.size)]) s.now = s.goal; draw(); }
+    else if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  };
+  const add = (h, m) => {
+    const d = { h, m, size: { now: 0, speed: 0, goal: 10 }, el: make("circle", {}), miss: make("line", {}, "miss") };
+    dots.push(d); layer.prepend(d.miss); layer.append(d.el);
+  };
+  const put = (h, m) => { if (dots.length < 60) { add(Math.max(0, Math.min(10, h)), clamp(m)); learn(); } };
+  const reset = () => { dots = []; layer.replaceChildren(line); first.forEach(d => add(...d)); learn(); };
   plot.addEventListener("click", e => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(plot.getScreenCTM().inverse());
-    put((p.x - 60) / 54, (380 - p.y) / 3.5);
+    if (p.x > 22 && p.x < 626 && p.y > 2 && p.y < 414) put((p.x - 60) / 54, (366 - p.y) / 3.4);
   });
   $("#addDot").addEventListener("click", () => put(Math.random() * 10, Math.random() * 100));
-  $("#resetDots").addEventListener("click", () => { dots = first.map(d => [...d]); render(); });
-  render();
+  $("#resetDots").addEventListener("click", reset);
+  reset();
+}
+
+// ---------- home page: the road, inked up to where the student is ----------
+const road = $("#road");
+if (road) {
+  const stops = $$("[data-key]", road), saved = load();
+  let now = stops.findIndex(s => !saved[s.dataset.key]);
+  if (now < 0) now = stops.length;
+  stops.forEach((s, i) => { s.classList.toggle("past", i < now); s.classList.toggle("now", i === now); });
+  if (stops[now]) {
+    const here = document.createElement("span"); here.className = "here";
+    here.textContent = now ? "You are here" : "Start here"; stops[now].append(here);
+  }
+  const route = () => {
+    const box = road.getBoundingClientRect();
+    const at = stops.map(s => { const r = $("i", s).getBoundingClientRect(); return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2]; });
+    const path = pts => pts.map(([x, y], i) => {
+      if (!i) return `M${x} ${y}`;
+      const [a, b] = pts[i - 1], dx = x - a, dy = y - b, bend = i % 2 ? 16 : -16;
+      if (Math.abs(dy) < 20) return `C${a + dx / 3} ${b + bend} ${a + dx * 2 / 3} ${y - bend} ${x} ${y}`;          // along a row
+      if (box.width < 700) return `C${a} ${b + dy / 2} ${x} ${y - dy / 2} ${x} ${y}`;                            // down a phone screen
+      const out = a > box.width / 2 ? box.width + 45 : -45;                                                                // round the bend
+      return `C${out} ${b} ${out} ${y} ${x} ${y}`;
+    }).join("");
+    $(".grey", road).setAttribute("d", path(at));
+    $(".ink", road).setAttribute("d", now ? path(at.slice(0, now + 1)) : "");
+  };
+  route(); new ResizeObserver(route).observe(road); document.fonts?.ready.then(route);
+  const ink = $(".ink", road);
+  if (now && !calm()) new IntersectionObserver((seen, watch) => {
+    if (!seen.some(s => s.isIntersecting)) return;
+    watch.disconnect();
+    ink.setAttribute("pathLength", 1); ink.style.strokeDasharray = 1;
+    ink.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 1400, easing: "cubic-bezier(.4,0,.2,1)" });
+  }, { threshold: 0.15 }).observe(road);
+}
+
+// ---------- resources: open the phase the student is in ----------
+const shelves = $$(".shelf[data-phase]");
+if (shelves.length) {
+  const all = load(), at = Array.from({ length: 18 }, (_, i) => i + 1).find(w => !all["week" + w]) || 18;
+  const phase = [3, 7, 12, 16, 18].findIndex(end => at <= end) + 1;
+  shelves.forEach(s => (s.open = Number(s.dataset.phase) === phase));
 }
 
 paint();

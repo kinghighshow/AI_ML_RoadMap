@@ -1,6 +1,6 @@
 # AI and ML roadmap
 
-An 18-week website that takes a complete beginner from their first line of Python to a finished AI project. It has lessons with tested examples, weekly quizzes, four phase assessments, five milestone projects and a hand-in form.
+An 18-week website that takes a complete beginner from their first line of Python to a finished AI project. It has slides for every week, lessons with tested examples, free learning resources, weekly quizzes, four phase assessments, five milestone projects and a hand-in form.
 
 It is plain HTML, CSS and JavaScript. There is nothing to install or build.
 
@@ -42,6 +42,14 @@ You do this once. It takes about ten minutes, on a computer.
 
 If you change the script later, choose **Deploy**, **Manage deployments**, the pencil, **New version**, **Deploy**. That keeps the same address.
 
+## What the student sees
+
+- **Slides.** Every week opens with a short deck. It runs on the page, full screen or read aloud, and can be downloaded as a PowerPoint file.
+- **One step at a time.** A lesson shows one small part, then the next. The page remembers the last step. "Show everything on one page" turns this off.
+- **Focus mode.** The button at the top of a lesson hides the menus, the list of steps and the footer, and stops all movement. Esc leaves it.
+- **The road on the home page** turns red up to the week the student has reached.
+- **Learning resources** collects the videos, readings, interactive pages and exercises. It also shows which week covers each unit of the four courses.
+
 ## How to review
 
 You get an email for each project. Open the sheet, and in that row:
@@ -50,7 +58,7 @@ You get an email for each project. Open the sheet, and in that row:
 2. Pick a **Status**: Waiting for review, In review, Changes requested or Approved.
 3. Type a **Score** and your **Feedback**. Press Alt + Enter (Option + Enter on a Mac) for a new line.
 
-The student sees the status, score and feedback the next time they open the milestone page or **My progress**. They get no email, so tell them to look.
+The student sees the status, score and feedback the next time they open the milestone page or **Progress**. They get no email, so tell them to look.
 
 You can sort, colour or filter the sheet. Do not rename the tab, move the columns or change the last two columns.
 
@@ -79,8 +87,12 @@ A good habit: point at any line of the project and ask the student to explain it
 | --- | --- |
 | Where submissions go | `assets/config.js` |
 | A lesson and its quiz | `weeks/week-01.html` to `week-18.html` |
+| The PowerPoint files | `slides/week-01.pptx` to `week-18.pptx` |
+| The list of free resources | `resources.html`, and the "Learn more" step in each week |
 | A project and its assessment | `milestones/milestone-1.html` to `milestone-5.html` |
 | Colours and fonts | The top of `assets/style.css` |
+
+The slides on a week page and the PowerPoint file are separate. If you change one, change the other too.
 
 In a quiz, the first option in the list is always the correct one. The page shuffles them for the student.
 

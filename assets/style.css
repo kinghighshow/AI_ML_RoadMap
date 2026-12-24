@@ -13,7 +13,7 @@ html{scroll-padding-top:84px}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
 h1{font:400 clamp(34px,5vw,54px)/1.12 Aleo,Georgia,serif}
-h2{font-size:clamp(26px,3vw,34px);font-weight:700}
+h2{font:400 clamp(28px,3.2vw,38px)/1.18 Aleo,Georgia,serif}
 h3{font-size:21px;font-weight:700}
 p{margin:0 0 1em;text-wrap:pretty}
 a{color:var(--pen-dark)}
@@ -29,89 +29,199 @@ a{color:var(--pen-dark)}
 .top nav{display:flex;gap:4px 22px}
 .top nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:16px}
 .top nav a:hover,.top nav a[aria-current]{color:var(--pen-dark);text-decoration:underline;text-underline-offset:5px}
-footer{background:var(--pale);padding:40px clamp(16px,3vw,40px);color:var(--soft);font-size:16px;text-align:center}
-footer p{max-width:62ch;margin:0 auto .6em}
+footer{border-top:1px solid var(--rule);padding:40px clamp(16px,3vw,40px);color:var(--soft);font-size:16px}
+footer p{margin:0 0 .4em}
 
 /* buttons */
-.btn{display:inline-block;border:0;border-radius:5px;background:var(--pen);color:#fff;font:700 17px/1.2 Figtree,sans-serif;padding:16px 28px;text-decoration:none;cursor:pointer;box-shadow:0 10px 22px rgba(216,30,74,.24)}
+.btn{display:inline-block;border:0;border-radius:5px;background:var(--pen);color:#fff;font:700 17px/1.2 Figtree,sans-serif;padding:16px 28px;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--pen-dark)}
-.btn.plain{background:#fff;color:var(--ink);box-shadow:none;border:2px solid var(--line);padding:12px 22px;font-size:16px}
+.btn.plain{background:#fff;color:var(--ink);border:2px solid var(--line);padding:12px 22px;font-size:16px}
 .btn.plain:hover{background:var(--pale)}
+
+.btn:active{transform:translateY(2px)}
+.link{border:0;background:none;padding:6px 0;font:500 16px/1.4 Figtree,sans-serif;color:var(--pen-dark);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.link+.link{margin-left:18px}
+.link:hover,.page a:hover{text-decoration-thickness:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* line drawings */
 .art{fill:#fff;stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
 .art .g{fill:#ececec}.art .n{fill:none}.art .p{fill:var(--pen);stroke:none}.art .pl{fill:none;stroke:var(--pen)}
 
 /* home */
-.hero{position:relative;text-align:center;padding:clamp(48px,8vw,104px) 20px clamp(40px,6vw,80px);overflow:hidden}
-.hero p{font-size:20px;max-width:34ch;margin:20px auto 32px}
-.hero h1{max-width:15ch;margin:auto}
-.hero .art{position:absolute;pointer-events:none}
-.hero .a1{width:clamp(260px,29vw,430px);left:-60px;top:70px}
-.hero .a2{width:clamp(130px,13vw,190px);right:7%;top:36px}
-.hero .a3{width:clamp(200px,21vw,310px);right:-40px;bottom:-24px}
-.note{font:400 25px/1.1 "Gochi Hand",cursive;color:var(--pen-dark)}
-.band{padding:clamp(56px,8vw,96px) 20px}
-.band.pale{background:var(--pale)}
-.head{text-align:center;max-width:680px;margin:0 auto 44px}
-.head p{margin:14px 0 0;font-size:18px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,76px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(20px,4vw,56px) clamp(16px,3vw,40px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(34px,4.1vw,54px);text-wrap:pretty}
+.say1 p{font-size:20px;max-width:32ch;margin:22px 0 28px}
+.fit{margin:0}
+.fit svg{width:100%;display:block;cursor:crosshair;touch-action:manipulation;fill:#fff;stroke:var(--line);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fit .base{fill:#ececec}.fit .lid{fill:#ececec}.fit .axis,.fit .thin{fill:none}.fit .screen{stroke-width:2}
+.fit text{font:500 17px Figtree,sans-serif;fill:var(--soft);stroke:none}
+.fit .fitline{stroke:var(--pen);stroke-width:6}
+.fit .miss{stroke:var(--pen);stroke-width:2.5;stroke-dasharray:5 7}
+.fit figcaption{margin:14px 0 0 5%;max-width:52ch}
+.fit figcaption p{margin:0 0 4px}
+.fit output{display:block;font:400 27px/1.2 "Gochi Hand",cursive;color:var(--pen-dark);margin:0 0 8px}
 
-.fit{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:36px;align-items:center}
-.fit svg{width:100%;display:block;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:crosshair;touch-action:manipulation}
-.fit text{font:500 15px Figtree,sans-serif;fill:var(--soft)}
-.fit .dot{fill:#fff;stroke:var(--line);stroke-width:3}
-.fit .fitline{stroke:var(--pen);stroke-width:4;stroke-linecap:round}
-.fit .miss{stroke:var(--pen);stroke-width:2.5;stroke-dasharray:5 6}
-.fit output{display:block;font:400 26px/1.3 Aleo,Georgia,serif;margin:0 0 14px}
-.fit .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-
-.path{list-style:none;margin:0 auto;padding:0;max-width:960px;position:relative}
-.path::before{content:"";position:absolute;left:69px;top:60px;bottom:110px;border-left:3px dashed #bbb}
-.path>li{display:grid;grid-template-columns:140px minmax(0,1fr);gap:32px;padding-bottom:56px}
-.path>li:last-child{padding-bottom:0}
-.path .icon{width:140px;height:140px;border-radius:50%;background:#fff;position:relative;display:grid;place-items:center}
-.pale .path .icon{background:#fff}
-.path .icon svg{width:92px}
-.path h3{font-size:25px;margin-top:12px}
-.path p{margin:8px 0 14px}
-.weeks{list-style:none;margin:0 0 18px;padding:0;border-top:1px solid var(--rule)}
-.weeks a{display:grid;grid-template-columns:76px 1fr 24px;gap:10px;padding:12px 4px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;align-items:baseline}
-.weeks a span:first-child{color:var(--soft)}
-.weeks a:hover{background:#fff;color:var(--pen-dark)}
-.tick{color:var(--good);font-weight:800}
-.mile{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;color:var(--ink);text-decoration:none;border:2px solid var(--line);border-radius:8px;padding:14px 18px;background:#fff}
-.mile b{color:var(--pen-dark)}
-.mile:hover{border-color:var(--pen)}
-.how{max-width:1000px;margin:auto;padding:0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px}
-.how li{counter-increment:s;font-size:16px}
-.how li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--line);border-radius:50%;font:400 24px "Gochi Hand",cursive;margin-bottom:14px}
-.how b{display:block;font-size:19px}
-.lights{list-style:none;padding:0;margin:0 auto;max-width:1000px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
-.lights svg{height:92px;display:block;margin-bottom:14px}
-.lights b{display:block;font-size:20px;margin-bottom:4px}
-.lights p{margin:0;font-size:16px}
-.center{text-align:center;margin-top:44px}
+/* the road: a list on its own, a drawn route when the script runs */
+.map{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,3vw,40px)}
+.map h2,.lamp h2,.week h2{font-size:clamp(32px,4vw,48px)}
+.intro{font-size:18px;max-width:54ch;margin:14px 0 0}
+.road{position:relative;margin-top:44px}
+.road>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.road .grey{stroke:#b9b9b9;stroke-width:4;stroke-dasharray:1 13}
+.road .ink{stroke:var(--pen);stroke-width:6}
+.road ol{list-style:none;margin:0;padding:0}
+.leg{position:relative;margin-bottom:58px}
+.legname{margin:0 0 54px 150px;max-width:640px}
+.legname h3{font:400 27px/1.2 Aleo,Georgia,serif}
+.legname p{margin:4px 0 0;color:var(--soft)}
+.leg>ol{display:flex}
+.leg:nth-child(even)>ol{flex-direction:row-reverse}
+.leg li{flex:1 1 0;position:relative}
+.leg a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 8px;color:var(--ink);text-decoration:none;line-height:1.3;font-size:16px}
+.leg a>span{max-width:17ch;text-wrap:balance}
+.leg a:hover>span{text-decoration:underline;text-underline-offset:4px}
+.leg i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:3px solid var(--line);background:#fff;font:400 27px/1 "Gochi Hand",cursive;color:var(--ink)}
+.leg a:hover i{background:var(--pale)}
+.leg .flag i{border-radius:9px;width:56px;height:56px;margin-top:-2px}
+.leg .flag b{display:block;color:var(--pen-dark)}
+.flag svg{width:28px;fill:none;stroke:var(--line);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.flag svg path:last-child{fill:var(--pen);stroke:var(--pen)}
+.leg .past i{background:var(--pen);border-color:var(--pen);color:#fff}
+.leg .past.flag svg,.leg .past.flag svg path:last-child{stroke:#fff}.leg .past.flag svg path:last-child{fill:#fff}
+.leg .now i{border-color:var(--pen);color:var(--pen-dark);box-shadow:0 0 0 7px #fff,0 0 0 9px var(--pen)}
+.here{position:absolute;left:50%;bottom:calc(100% + 14px);translate:-50% 0;white-space:nowrap;line-height:1;font:400 23px/1 "Gochi Hand",cursive;color:var(--pen-dark);background:#fff;padding:2px 8px}
+.week{max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,3vw,40px)}
+.week p{font-size:20px;max-width:58ch;margin:16px 0 0}
+.lamp{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(16px,3vw,40px) clamp(56px,8vw,104px)}
+.lamp>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:clamp(20px,4vw,56px);margin:28px 0 20px}
+.lamp .art{width:120px;stroke-width:3}
+.lamp dl{margin:43px 0 0}
+.lamp dl div{height:112px;display:flex;flex-direction:column;justify-content:center}
+.lamp dt{font:400 25px/1.2 Aleo,Georgia,serif}
+.lamp dd{margin:4px 0 0;max-width:46ch;line-height:1.4}
 
 /* inner pages */
 .wrap{display:grid;grid-template-columns:264px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1180px;margin:0 auto;padding:28px clamp(16px,3vw,40px) 88px}
-.side{font-size:15px}
-.side>details{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow:auto;padding-right:8px}
-.side summary{display:none}
-.side b{display:block;margin:18px 0 4px}
-.side b:first-of-type{margin-top:0}
-.side a{display:flex;gap:8px;justify-content:space-between;color:var(--soft);text-decoration:none;padding:6px 10px;border-radius:5px}
-.side a:hover{background:var(--pale)}
-.side a[aria-current]{background:var(--ink);color:#fff}
-.side a[aria-current] .tick{color:#fff}
-.side .m{color:var(--pen-dark);font-weight:600}
+main.solo{margin:0 auto;padding:28px clamp(16px,3vw,40px) 88px;max-width:820px}
+.side{font-size:16px}
+.side a{color:var(--ink);text-decoration:none}
+.steps ol{list-style:none;margin:0;padding:4px 0 0;position:relative}
+.steps a{display:block;padding:7px 0 7px 30px;position:relative;line-height:1.35}
+.steps a::before{content:"";position:absolute;left:4px;top:13px;width:9px;height:9px;border:2px solid #8b8b8b;border-radius:50%;background:#fff;z-index:1}
+.steps li:not(:last-child) a::after{content:"";position:absolute;left:9.5px;top:26px;bottom:-13px;border-left:3px dotted #c4c4c4}
+.steps .seen::before{border-color:var(--pen);background:var(--pen)}
+.steps li:not(:last-child) .seen::after{border-left:3px solid var(--pen)}
+.steps [aria-current]{font-weight:700}
+.steps [aria-current]::before{border-color:var(--pen);background:#fff;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--pen)}
+.steps a:hover{color:var(--pen-dark)}
+.side .link{font-size:15px;color:var(--soft);margin:14px 0 0;display:block}
+.weeklist{margin-top:14px;font-size:15px}
+.weeklist summary{cursor:pointer;padding:6px 0;color:var(--soft)}
+.weeklist b{display:block;margin:14px 0 4px}
+.weeklist a{display:flex;gap:8px;justify-content:space-between;padding:5px 0}
+.weeklist a:hover{color:var(--pen-dark);text-decoration:underline;text-underline-offset:3px}
+.weeklist a[aria-current]{font-weight:700}
+
+/* one step at a time */
+.js .step:not(.on){display:none}
+.js .whole .step:not(.on){display:block}
+.whole .step+.step{margin-top:64px}
+.step:focus{outline:none}
+.step>h2:first-child,.step>:first-child{margin-top:0}
+.stepnav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:48px}
+.stepnav span{color:var(--soft);margin-left:auto}
+.focusbtn{display:inline-flex;align-items:center;gap:9px;border:2px solid var(--line);background:#fff;border-radius:5px;padding:8px 14px;font:700 16px/1.2 Figtree,sans-serif;color:var(--ink);cursor:pointer}
+.focusbtn:hover{background:var(--pale)}
+.focusbtn svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.6}
+
+/* focus mode: only the lesson, larger, and nothing moves */
+.focusbar{display:none}
+.focus .top,.focus .side,.focus footer,.focus .where{display:none}
+.focus .focusbar{display:flex;gap:20px;justify-content:space-between;align-items:center;padding:16px clamp(16px,3vw,40px);color:var(--soft)}
+.focus .focusbar .link{flex:none;color:var(--ink)}
+.focus .wrap{display:block;max-width:860px;padding-top:clamp(8px,3vw,36px)}
+.focus main.page{max-width:none;font-size:19px}
+.focus .code pre{font-size:16px}
+.focus *{animation:none!important;transition:none!important}
+
+/* slides */
+.deck{margin:0 0 10px}
+.slides{list-style:none;margin:0;padding:0}
+.page .slides>li{margin:0 0 24px}
+.js .slides>li{margin:0}
+.js .slides>li:not(.on){display:none}
+.sheet{container-type:size;aspect-ratio:16/9;border:3px solid var(--line);border-radius:6px 6px 0 0;background:#fff;overflow:hidden}
+.sheet>*{margin-inline:5.5cqw}
+.page .sheet h3{font:400 4.7cqw/1.15 Aleo,Georgia,serif;margin:4.4cqw 5.5cqw 3cqw}
+.sheet li,.sheet dd,.sheet p,.sheet dt{font-size:2.750cqw;line-height:1.4}
+.sheet ul{list-style:disc;padding-left:2.8cqw;margin-block:0}
+.sheet li{margin-bottom:1.5cqw}
+.sheet li::marker{color:var(--pen)}
+.sheet dl{margin-block:0}.sheet dd{margin:0}.sheet dt{font-weight:700}
+.sheet text{font-family:Figtree,sans-serif}
+.sheet .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:3cqw;height:41cqw;align-items:center}
+.sheet>.viz{display:block;height:42cqw;width:89cqw}
+.two .viz{width:100%;max-height:41cqw}
+.cover .sheet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--pale)}
+.cover .sheet>.art{width:27cqw;margin:0 7cqw 0 0}
+.page .cover .sheet h3{font-size:7cqw;margin:1cqw 0 0}
+.cover .sheet p{font:400 4cqw/1 "Gochi Hand",cursive;color:var(--pen-dark);margin:0}
+.today .sheet li{font-size:3.2cqw;margin-bottom:2.6cqw}
+.cards .sheet dl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4cqw;margin-top:7cqw}
+.cards .sheet dt{font:400 3.9cqw/1.2 Aleo,Georgia,serif;color:var(--pen-dark);margin-bottom:1.6cqw}
+.cards .sheet dd{font-size:3cqw}
+.cards .sheet dl+ul{margin-top:4cqw}
+.codes .sheet pre{margin-block:0 2.5cqw;background:#fafafa;border:1px solid var(--rule);border-radius:4px;padding:2.2cqw 2.6cqw;overflow:auto;font:500 2.3cqw/1.55 "JetBrains Mono",monospace}
+.codes .sheet code{all:unset;font:inherit;font-variant-ligatures:none;white-space:pre}
+.pic .sheet img{display:block;max-height:34cqw;max-width:89cqw;width:auto;margin-bottom:1.5cqw}
+.sflow{list-style:none;display:flex;padding:0;gap:6cqw;margin-block:5cqw 6cqw}
+.sheet .sflow li{flex:1;position:relative;border:2px solid var(--line);border-radius:1.2cqw;padding:3cqw 1.6cqw;text-align:center;font-weight:600;display:grid;place-items:center;margin:0}
+.sflow li:not(:last-child)::after{content:"";position:absolute;left:calc(100% + 1.4cqw);width:2.4cqw;height:2.4cqw;border:solid var(--pen);border-width:.5cqw .5cqw 0 0;rotate:45deg}
+.sbars{margin-block:3cqw}
+.sbars div{display:grid;grid-template-columns:24cqw minmax(0,1fr) 9cqw;gap:2cqw;align-items:center;margin-bottom:2cqw;font-size:2.750cqw}
+.sbars i{height:4.6cqw;background:#dcdcdc}.sbars i.hi{background:var(--pen)}
+.think .sheet{background:var(--pen-dark);color:#fff}
+.think .sheet .hand{font:400 4.4cqw/1 "Gochi Hand",cursive;margin:9cqw 5.5cqw 0}
+.page .think .sheet h3{margin-block:2.5cqw 3cqw;font-size:4.5cqw}
+.think details{font-size:2.9cqw}.think summary{cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:.6cqw}
+.think details p{margin:1.4cqw 0 0;font-size:3cqw}
+.think code{background:rgba(255,255,255,.18)}
+.think :focus-visible{outline-color:#fff}
+.words .sheet dl div{display:grid;grid-template-columns:27cqw minmax(0,1fr);gap:3cqw;margin-bottom:3cqw;align-items:baseline}
+.words .sheet dt{font:400 3.5cqw/1.2 Aleo,Georgia,serif;color:var(--pen-dark)}
+.deck .say{border:3px solid var(--line);border-top:0;padding:14px 20px;margin:0;min-height:86px}
+.js .deck .say{border-bottom:0}
+.deckbar{display:flex;align-items:center;gap:4px;border:3px solid var(--line);border-radius:0 0 6px 6px;border-top:1px solid var(--rule);padding:6px}
+.deckbar button{white-space:nowrap;border:0;border-radius:4px;background:none;font:700 16px/1 Figtree,sans-serif;color:var(--ink);padding:14px 16px;cursor:pointer}
+.deckbar button:hover:not(:disabled){background:var(--pale)}
+.deckbar button:disabled{color:#767676;cursor:default}
+.deckbar .n{padding:0 6px;color:var(--soft)}
+.deckbar .hear{margin-left:auto}
+.get{font-size:16px;margin:0 0 26px}
+.deck.big{position:fixed;inset:0;z-index:50;background:#fff;margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center}
+.deck.big .slides,.deck.big .deckbar{width:min(100%,calc((100dvh - 190px)*16/9));margin-inline:auto}
+.deck.big .say{font-size:18px}
+.big .slides{overflow:auto}
+
+/* learning resources */
+.res{list-style:none;margin:20px 0;padding:0}
+.page .res li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;margin:0 0 18px}
+.res span{font:400 23px/1.2 "Gochi Hand",cursive;color:var(--pen-dark)}
+.res a{font-weight:600}
+.res p{margin:2px 0 0;font-size:16px;color:var(--soft)}
+.shelf{border-bottom:1px solid var(--rule)}
+.shelf>summary{cursor:pointer;font:400 25px/1.2 Aleo,Georgia,serif;padding:20px 0}
+.shelf>summary:hover{color:var(--pen-dark)}
+.shelf h3{font-size:19px}
+.shelf td:last-child{text-align:right}
+
 main.page{max-width:740px}
-.where{color:var(--soft);margin:14px 0 10px}
+.where{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;color:var(--soft);margin:0 0 30px;min-height:42px}
+.where p{margin:0}
 .lead{font-size:21px;line-height:1.5;margin:18px 0 28px}
-.goals{background:var(--pale);border-radius:10px;padding:22px 26px;margin:0 0 28px}
-.goals ul,.goals ol{margin:10px 0 0;padding-left:22px}
-.goals h2{font-size:19px}
-.page h2{margin:52px 0 14px}
-.goals h2,.panel h2{margin-top:0}
+.page h2{margin:52px 0 16px}
+.next{margin-top:44px}
 .page h3{margin:30px 0 8px}
 .page li{margin-bottom:6px}
 .page blockquote{margin:0 0 1em;padding:16px 22px;background:var(--pale);border-radius:10px}
@@ -120,10 +230,11 @@ main.page{max-width:740px}
 .light{display:flex;gap:14px;align-items:center;margin:0 0 8px;font-size:16px}
 .light svg{height:54px;flex:none}
 .light b{display:block}
+code,pre{font-variant-ligatures:none}
 code{font:500 .88em "JetBrains Mono",Consolas,monospace;background:#f0f0f0;border-radius:4px;padding:.1em .35em;overflow-wrap:anywhere}
 .code{position:relative;margin:0 0 20px;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:#fafafa}
 .code pre{margin:0;padding:18px 20px;overflow-x:auto;font:500 14.5px/1.6 "JetBrains Mono",Consolas,monospace;tab-size:4}
-.code pre code{all:unset;font:inherit;white-space:pre}
+.code pre code{all:unset;font:inherit;font-variant-ligatures:none;white-space:pre}
 .code .out{border-top:1px solid var(--rule);background:#fff;padding-top:34px}
 .code .outlabel{position:absolute;margin:8px 20px;font-size:14px;color:var(--soft)}
 .copy{position:absolute;right:8px;top:8px;border:1px solid var(--rule);background:#fff;border-radius:5px;font:600 14px Figtree,sans-serif;color:var(--ink);padding:7px 12px;cursor:pointer;z-index:1}
@@ -139,7 +250,6 @@ th{border-bottom:2px solid var(--line)}
 details.answer{border:2px solid var(--line);border-radius:8px;margin:0 0 20px}
 details.answer>summary{cursor:pointer;font-weight:700;padding:13px 18px}
 details.answer>div{padding:0 18px 4px}
-.panel{background:var(--pale);border-radius:12px;padding:clamp(20px,4vw,34px);margin:52px 0 0}
 .next{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:44px}
 
 /* quiz */
@@ -150,6 +260,7 @@ details.answer>div{padding:0 18px 4px}
 .opt input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--ink);flex:none}
 .opt.right{border-color:var(--good);background:#eef8f2}
 .opt.wrong{border-color:var(--pen);background:#fdf0f3}
+.opt.right em::before{content:"";display:inline-block;width:22px;height:20px;margin:-4px 7px -3px 0;background:var(--good);clip-path:polygon(0 55%,14% 45%,35% 72%,86% 0,100% 8%,38% 100%)}
 .opt em{margin-left:auto;font-style:normal;font-weight:700;font-size:15px;white-space:nowrap}
 .right em{color:var(--good)}.wrong em{color:var(--pen-dark)}
 .why{margin:10px 0 0;padding:0 2px}
@@ -178,27 +289,62 @@ details.answer>div{padding:0 18px 4px}
 .bar{height:16px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:12px 0}
 .bar i{display:block;height:100%;background:var(--pen);width:0}
 
+/* motion: it answers something the reader did, and stops there */
+@media(prefers-reduced-motion:no-preference){
+  .bar i{transition:width .4s}
+  .btn{transition:transform .08s}
+  .moved.fwd{animation:fwd .22s cubic-bezier(.2,.7,.3,1)}
+  .moved.bk{animation:bk .22s cubic-bezier(.2,.7,.3,1)}
+  .opt.right em::before{animation:tick .35s ease-out}
+  .leg a i{transition:translate .15s}.leg a:hover i{translate:0 -3px}
+  @keyframes fwd{from{translate:26px 0;opacity:.2}}
+  @keyframes bk{from{translate:-26px 0;opacity:.2}}
+  @keyframes tick{from{clip-path:polygon(0 55%,14% 45%,14% 45%,14% 45%,14% 45%,0 55%)}}
+}
+
 @media(max-width:900px){
-  .hero .a1{width:230px;left:-80px;top:auto;bottom:-30px}.hero .a2{display:none}.hero .a3{width:190px}
-  .hero{padding-bottom:210px}
-  .fit,.lights{grid-template-columns:minmax(0,1fr)}
-  .how{grid-template-columns:minmax(0,1fr);gap:18px}
-  .how li{display:grid;grid-template-columns:46px 1fr;gap:0 16px}.how li::before{grid-row:span 2;margin:0}
-  .wrap{grid-template-columns:minmax(0,1fr);gap:12px}
-  .side>details{position:static;max-height:none;border:2px solid var(--line);border-radius:8px;padding:0}
-  .side summary{display:block;cursor:pointer;font-weight:700;padding:13px 18px}
-  .side details>div{padding:0 10px 14px}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .say1 p{max-width:none}
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{order:2;margin-top:48px;border-top:1px solid var(--rule);padding-top:20px}
+}
+@media(max-width:760px){
+  .legname{margin:0 0 22px 76px}
+  .leg{margin-bottom:34px}
+  .leg>ol,.leg:nth-child(even)>ol{flex-direction:column}
+  .leg li{flex:none;margin-bottom:18px}
+  .leg a{flex-direction:row;text-align:left;gap:16px;padding:0;font-size:17px}
+  .leg a>span{max-width:none}
+  .leg li:nth-child(even) a{padding-left:26px}
+  .here{left:84px;translate:0;bottom:auto;top:calc(100% - 12px);font-size:21px;padding:0}
+  .leg .now{margin-bottom:34px}
+  .lamp dt{font-size:22px}.lamp dd{font-size:16px}
+  .fit text{font-size:26px}
 }
 @media(max-width:640px){
-  .top{flex-wrap:wrap;padding-block:10px 4px;position:static}
-  .brand{width:100%}.top nav{gap:4px 18px;overflow-x:auto}.top nav a{white-space:nowrap}
+  .top{flex-wrap:wrap;padding-block:12px 4px;position:static}
+  .brand{width:100%}.top nav{gap:4px 16px;overflow-x:auto;max-width:100%}.top nav a{white-space:nowrap;font-size:15px}
   html{scroll-padding-top:12px}
-  .path::before{left:35px}
-  .path>li{grid-template-columns:72px minmax(0,1fr);gap:16px}
-  .path .icon{width:72px;height:72px}.path .icon svg{width:50px}
-  .weeks a{grid-template-columns:68px 1fr 18px}
-  .fit text{font-size:24px}
   .code pre{font-size:13.5px;padding:16px}
+  .res span{font-size:21px}.page .res li{grid-template-columns:74px minmax(0,1fr)}
+  .stepnav .btn:not(.plain){flex:1}.stepnav span{margin:0;width:100%}
+  /* slides grow with their text on a small screen */
+  .sheet{container-type:inline-size;aspect-ratio:auto;padding-bottom:20px}
+  .sheet>*{margin-inline:18px}
+  .page .sheet h3,.page .think .sheet h3{font-size:25px;margin:20px 18px 14px}
+  .sheet li,.sheet dd,.cards .sheet dd,.sheet p,.sheet dt,.today .sheet li,.sbars div,.think details,.think details p{font-size:17px}
+  .sheet ul{padding-left:20px}.sheet li,.today .sheet li{margin-bottom:8px}
+  .sheet .two{display:flex;flex-direction:column-reverse;align-items:stretch;height:auto;gap:12px}
+  .sheet>.viz,.two .viz{width:auto;height:auto;max-height:none}
+  .cards .sheet dl{grid-auto-flow:row;margin-top:0;gap:14px}.cards .sheet dt,.words .sheet dt{font-size:21px;margin:0}
+  .codes .sheet pre{font-size:13px;padding:12px}
+  .pic .sheet img{max-width:calc(100% - 36px);max-height:none}
+  .sflow{flex-direction:column;gap:26px;margin-block:0 16px}.sheet .sflow li{padding:12px}
+  .sflow li:not(:last-child)::after{left:calc(50% - 5px);top:calc(100% + 5px);width:9px;height:9px;border-width:3px 3px 0 0;rotate:135deg}
+  .sbars div{grid-template-columns:96px minmax(0,1fr) 44px;gap:8px}.sbars i{height:22px}
+  .words .sheet dl div{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:12px}
+  .cover .sheet{min-height:220px;padding-top:20px}.page .cover .sheet h3{font-size:30px;margin:6px 0 0}.cover .sheet p{font-size:22px}.cover .sheet>.art{width:84px;margin-right:18px}
+  .think .sheet .hand{font-size:24px;margin:22px 18px 0}
+  .deckbar button{padding:14px 8px;font-size:15px}.deckbar .n{padding:0 2px;white-space:nowrap;font-size:15px}
 }
-@media(prefers-reduced-motion:no-preference){.bar i{transition:width .4s}}
-@media print{.top,.side,.btn,.copy,footer{display:none}.wrap{display:block}}
+@media print{.top,.side,.btn,.copy,footer,.stepnav,.deckbar,.focusbar,.focusbtn{display:none}.wrap{display:block}.js .step:not(.on),.js .slides>li:not(.on){display:block}}
