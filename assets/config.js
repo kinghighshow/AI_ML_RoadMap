@@ -6,5 +6,5 @@ window.COURSE = {
 
   // true: lessons, projects and resources open only for students who are On in the Students tab.
   // false: anyone can read them. Handing in and saved progress always need a student ID.
-  lessonsNeedId: false
+  lessonsNeedId: true
 };
