@@ -172,6 +172,9 @@ details.answer>div{padding:0 18px 4px}
 .subs .st{font-weight:700}
 .subs .ok{color:var(--good)}.subs .fix{color:var(--pen-dark)}
 .subs .say{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:10px 0 0}
+.sentlink{color:var(--soft);font-size:16px;overflow-wrap:anywhere}
+.btn:disabled{opacity:.6;cursor:default}
+#myCode{font:600 18px "JetBrains Mono",monospace;overflow-wrap:anywhere}
 .bar{height:16px;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:12px 0}
 .bar i{display:block;height:100%;background:var(--pen);width:0}
 

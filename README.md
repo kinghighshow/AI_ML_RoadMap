@@ -11,29 +11,48 @@ It is plain HTML, CSS and JavaScript. There is nothing to install or build.
 3. Choose the branch `main` and the folder `/ (root)`, then **Save**.
 4. After a few minutes the site is at `https://kinghighshow.github.io/AI_ML_RoadMap/`.
 
-Keep the repository public. Free GitHub accounts can only use Pages with public repositories, and the site can only read feedback from a public one.
+Keep the repository public. Free GitHub accounts can only use Pages with public repositories.
 
-## How submissions work
+## Connect the hand-in form to your Google Drive
 
-1. The student fills in the form on a milestone page. They need a free GitHub account.
-2. The form opens a new GitHub Issue here with everything filled in. The student presses **Create**.
-3. GitHub notifies you if you watch the repository. Choose **Watch**, then **All Activity**, to be sure.
+You do this once. It takes about ten minutes, on a computer.
 
-Submissions are public. Ask students to use a first name or nickname.
+**Make the sheet**
+
+1. Open [sheets.new](https://sheets.new) and name the sheet, for example `Student submissions`. It is saved in your Google Drive.
+2. In the sheet, open **Extensions**, then **Apps Script**.
+3. Delete the code you see there. Copy everything from [`google-drive/Code.gs`](google-drive/Code.gs) in this repository, paste it in, and press **Save**.
+
+**Give it permission**
+
+4. In the bar at the top, choose the function `setup` and press **Run**.
+5. Google asks for permission. Pick your account. Because you made this script yourself, Google says it has not verified the app. Choose **Advanced**, then **Go to (your project name)**, and allow it.
+6. Go back to the sheet. There is now a tab called **Submissions**.
+
+**Make its web address**
+
+7. In Apps Script, choose **Deploy**, then **New deployment**. Press the gear next to **Select type** and choose **Web app**.
+8. Set **Execute as** to **Me** and **Who has access** to **Anyone**. It must be "Anyone" and not "Anyone with a Google account".
+9. Press **Deploy** and copy the **Web app URL**. It ends in `/exec`.
+
+**Tell the website**
+
+10. In this repository, open `assets/config.js`, press the pencil, paste the address between the quotes after `scriptUrl:`, and press **Commit changes**.
+11. Wait a few minutes, hand in a test project on the site, and check that it appears in your sheet.
+
+If you change the script later, choose **Deploy**, **Manage deployments**, the pencil, **New version**, **Deploy**. That keeps the same address.
 
 ## How to review
 
-Open the **Issues** tab. Each submission is one issue.
+You get an email for each project. Open the sheet, and in that row:
 
-| What you do | What the student sees on the site |
-| --- | --- |
-| Nothing yet | Waiting for review |
-| Write a comment | In review, with your latest comment |
-| Add a label called `changes requested` | Changes requested |
-| Close the issue as completed | Approved |
-| Close it as not planned | Closed without approval |
+1. Open the **Project link** and look at the work.
+2. Pick a **Status**: Waiting for review, In review, Changes requested or Approved.
+3. Type a **Score** and your **Feedback**. Press Alt + Enter (Option + Enter on a Mac) for a new line.
 
-Create the `changes requested` label once, under **Issues**, then **Labels**.
+The student sees the status, score and feedback the next time they open the milestone page or **My progress**. They get no email, so tell them to look.
+
+You can sort, colour or filter the sheet. Do not rename the tab, move the columns or change the last two columns.
 
 Every milestone is marked out of 100. A pass is 70.
 
@@ -50,13 +69,15 @@ A good habit: point at any line of the project and ask the student to explain it
 
 - Quiz scores and finished weeks are saved in the student's own browser. You see an assessment score only when they submit a milestone.
 - Quiz answers can be found in the page source. The quizzes are for practice, not for grading.
-- GitHub lets a page check for feedback about 60 times an hour without signing in.
+- Submissions are private: only you can open the sheet. Each student gets a random code, and the site uses it to show them their own feedback only. If a student loses the code, it is in the **Student code** column.
+- The script address is visible in the website's code. Someone who finds it could send a fake entry, but could not read your sheet. The script accepts 200 entries a day at most.
+- The form takes links and text, not files. Students share files through their project link.
 
 ## Change things
 
 | To change | Edit |
 | --- | --- |
-| Where submissions go, or whose are shown | `assets/config.js` |
+| Where submissions go | `assets/config.js` |
 | A lesson and its quiz | `weeks/week-01.html` to `week-18.html` |
 | A project and its assessment | `milestones/milestone-1.html` to `milestone-5.html` |
 | Colours and fonts | The top of `assets/style.css` |

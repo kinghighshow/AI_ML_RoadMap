@@ -64,6 +64,21 @@ async function copy(text, btn) {
 }
 for (const b of $$(".copy")) b.addEventListener("click", () => copy($("code", b.parentElement).textContent, b));
 
+// ---------- talking to the teacher's Google Sheet ----------
+const CODE = /^[a-z][a-z0-9]{15}$/;
+const makeCode = () => {
+  const abc = "abcdefghijkmnpqrstuvwxyz", all = abc + "23456789";
+  return [...crypto.getRandomValues(new Uint32Array(16))].map((r, i) => i ? all[r % all.length] : abc[r % abc.length]).join("");
+};
+// A private code that links this student to their own feedback.
+const studentCode = () => { if (!CODE.test(load().code || "")) save({ code: makeCode() }); return load().code; };
+// No extra headers here: Google only accepts simple requests from a website.
+const ask = async (url, options = {}) => {
+  const r = await fetch(url, { ...options, redirect: "follow", signal: AbortSignal.timeout(45000) });
+  if (!r.ok) throw r.status;
+  return r.json();
+};
+
 // ---------- quizzes ----------
 const shuffle = list => {
   const a = [...list];
@@ -190,71 +205,92 @@ if (form) {
     const first = bad.indexOf(true);
     if (first >= 0) { f(names[first]).focus(); $("#sent").hidden = true; return; }
 
-    const title = `[Milestone ${n}] ${form.dataset.title}: ${v.student}`;
-    const body = [
-      `**Student:** ${v.student}`, `**Project:** ${v.link}`, v.demo ? `**Demo:** ${v.demo}` : null,
-      `**Assessment score:** ${load()["exam" + n] || (n === "5" ? "none for this phase" : "not taken")}`,
-      "", "### What I built and found", v.about, "", "### How I used AI", v.ai, "", "### Checklist",
-      ...boxes.map(b => `- [${b.checked ? "x" : " "}] ${b.value}`)
-    ].filter(x => x !== null).join("\n");
-
-    const base = `https://github.com/${cfg.owner}/${cfg.repo}/issues/new?title=${encodeURIComponent(title)}`;
-    const full = `${base}&body=${encodeURIComponent(body)}`;
-    const long = full.length > 7500;           // GitHub refuses very long addresses
-    $("#go").href = long ? base : full;
-    $("#goText").textContent = long
-      ? "Your text is too long to send automatically. Copy it with the button below, open GitHub, paste it into the large box and press Create."
-      : "Open GitHub, check the text, and press the green Create button. Nothing is sent until you do that.";
-    $("#asText").onclick = ev => copy(`${title}\n\n${body}`, ev.currentTarget);
-    $("#sent").hidden = false;
-    $("#sent").focus();
+    const entry = {
+      milestone: n, code: studentCode(), ...v,
+      assessment: load()["exam" + n] || (n === "5" ? "None for this phase" : "Not taken"),
+      checklist: boxes.map(b => `${b.checked ? "[x]" : "[ ]"} ${b.value}`).join("\n")
+    };
+    $("#asText").onclick = ev => copy([`Milestone ${n}: ${form.dataset.title}`, `Name: ${v.student}`, `Project: ${v.link}`,
+      `Demo: ${v.demo || "none"}`, `Assessment: ${entry.assessment}`, "", v.about, "", `How I used AI: ${v.ai}`, "", entry.checklist].join("\n"), ev.currentTarget);
+    send(entry);
   });
+
+  const tell = (head, text) => {
+    $("#sentHead").textContent = head; $("#sentText").textContent = text;
+    $("#sent").hidden = false; $("#sent").focus();
+  };
+  const button = $("[type=submit]", form);
+  const send = async entry => {
+    if (!cfg.scriptUrl) return tell("Hand-in is not connected yet", "Your teacher still has to connect this form. Copy your work as text and send it to them another way for now.");
+    // The same text keeps the same id, so pressing twice never saves it twice.
+    const text = JSON.stringify(entry), last = load()["try" + n];
+    const id = last?.text === text ? last.id : makeCode();
+    save({ ["try" + n]: { text, id } });
+    button.disabled = true; button.textContent = "Sending…"; $("#sent").hidden = true;
+    try {
+      const answer = await ask(cfg.scriptUrl, { method: "POST", body: JSON.stringify({ ...entry, id }) });
+      if (answer.ok) {
+        save({ [draftKey]: { student: entry.student }, ["try" + n]: null });
+        names.slice(1).forEach(k => (f(k).value = "")); boxes.forEach(b => (b.checked = false));
+        tell("Sent", "Your teacher has your project. Their feedback will show up below on this page.");
+        dispatchEvent(new Event("sent"));
+      } else tell("Not sent", `${answer.error} Your text is still in the form.`);
+    } catch {
+      tell("We could not confirm that it arrived", "Check your connection and press Send again. It is safe to press it more than once. Your text is still in the form.");
+    }
+    button.disabled = false; button.textContent = "Send my project";
+  };
 }
 
-// ---------- submissions and feedback, read from GitHub ----------
+// ---------- status and feedback, read from the teacher's Google Sheet ----------
 const subs = $("#subs");
 if (subs) {
   const only = subs.dataset.n, status = $("#subsText"), refresh = $("#refresh");
-  const get = async url => {
-    const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" }, cache: "no-cache" });
-    if (!r.ok) throw r.status;
-    return r.json();
-  };
   const add = (parent, tag, cls, text) => {
     const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text;
     parent.append(el); return el;
   };
   const show = async () => {
-    status.textContent = "Checking GitHub…"; subs.replaceChildren();
+    subs.replaceChildren();
+    const none = "Nothing handed in yet. Your projects and your teacher's feedback will appear here.";
+    if (!cfg.scriptUrl) { status.textContent = "Hand-in is not connected yet. Your teacher needs to finish the setup."; return; }
+    if (!load().code) { status.textContent = none; return; }
+    status.textContent = "Checking…"; refresh.disabled = true;
     try {
-      const allowed = cfg.students.map(s => s.toLowerCase());
-      const list = (await get(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/issues?state=all&per_page=100`))
-        .filter(i => !i.pull_request)
-        .map(i => ({ ...i, n: /^\[Milestone (\d)\]/.exec(i.title)?.[1] }))
-        .filter(i => i.n && (!only || i.n === only) && (!allowed.length || allowed.includes(i.user.login.toLowerCase())));
-      status.textContent = list.length ? "" : "No submissions yet. Yours will appear here after you send it.";
+      const answer = await ask(`${cfg.scriptUrl}?student=${studentCode()}`);
+      if (!answer.ok) throw 0;
+      const list = answer.entries.filter(i => !only || String(i.milestone) === only);
+      status.textContent = list.length ? "" : none;
       for (const i of list) {
         const li = add(subs, "li");
-        const a = add(li, "a", "", i.title); a.href = `https://github.com/${cfg.owner}/${cfg.repo}/issues/${Number(i.number)}`; a.target = "_blank"; a.rel = "noopener";
-        const redo = i.labels.some(l => /changes/i.test(l.name));
-        const [text, cls] = i.state === "closed" ? (i.state_reason === "not_planned" ? ["Closed without approval", "fix"] : ["Approved", "ok"])
-          : redo ? ["Changes requested", "fix"] : i.comments ? ["In review", ""] : ["Waiting for review", ""];
-        const line = add(li, "div"); add(line, "span", "st " + cls, text);
-        line.append(`, sent by ${i.user.login} on ${new Date(i.created_at).toLocaleDateString()}`);
-        if (i.comments) {
-          const teacher = (await get(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/issues/${Number(i.number)}/comments?per_page=100`))
-            .filter(c => c.user.login.toLowerCase() === cfg.owner.toLowerCase());
-          if (teacher.length) add(li, "div", "say", teacher.at(-1).body);
-        }
+        add(li, "b", "", `Milestone ${i.milestone}`);
+        const cls = /approved/i.test(i.status) ? "ok" : /changes/i.test(i.status) ? "fix" : "";
+        const line = add(li, "div"); add(line, "span", "st " + cls, i.status || "Waiting for review");
+        line.append(`, sent on ${new Date(i.received).toLocaleDateString()}${i.score ? `. Score: ${i.score} of 100` : ""}`);
+        add(li, "div", "sentlink", i.link);
+        if (i.feedback) add(li, "div", "say", i.feedback);
       }
-    } catch (code) {
-      status.textContent = code === 403 || code === 429
-        ? "GitHub limits how often this page can check. Try again in an hour, or open your submission on GitHub."
-        : "Could not reach GitHub from this page. Check your connection, then press Check again.";
+    } catch {
+      status.textContent = "Could not load your feedback. Check your connection, then press Check again.";
     }
+    refresh.disabled = false;
   };
   refresh.addEventListener("click", show);
+  addEventListener("sent", show);
   show();
+
+  const codeForm = $("#codeForm");
+  if (codeForm) {
+    const draw = () => { $("#myCode").textContent = load().code || "You get a code when you hand in your first project."; };
+    codeForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const value = $("#f-code").value.trim().toLowerCase(), good = CODE.test(value);
+      $("#e-code").hidden = good;
+      if (!good) return $("#f-code").focus();
+      save({ code: value }); $("#f-code").value = ""; draw(); show();
+    });
+    draw();
+  }
 }
 
 // ---------- home page: draw dots, watch the line learn ----------

@@ -117,7 +117,7 @@
 <div class="scroll"><table><thead><tr><th>What your teacher looks for</th><th>Points</th></tr></thead><tbody><tr><td>Your checklist is complete and the work runs on another computer</td><td>25</td></tr><tr><td>Skills from this phase and every earlier phase are used, and used correctly</td><td>30</td></tr><tr><td>Honest thinking: clear reasons, a fair comparison and stated limits</td><td>25</td></tr><tr><td>Clear README, plain words and a useful AI log</td><td>20</td></tr></tbody></table></div>
 <p>70 points or more is a pass. If you get less, you receive notes, improve the work and send it again. That is normal and not a failure.</p>
 <section class="panel" id="hand-in"><h2>Hand in milestone 2</h2>
-<p>Put your project on GitHub first. <a href="../setup.html#github">Here is how</a>. Your submission is public, so use a first name or nickname and leave out private details.</p>
+<p>Put your project on GitHub first. <a href="../setup.html#github">Here is how</a>. Then fill in this form. It goes straight to your teacher, and only the two of you can see it.</p>
 <form id="submit" novalidate data-n="2" data-title="The evidence report">
 <div class="field"><label for="f-student">Your name</label><small id="h-student">A first name or nickname is enough.</small><input id="f-student" name="student" aria-describedby="h-student e-student" type="text" maxlength="60" autocomplete="nickname"><p class="err" id="e-student" hidden></p></div>
 <div class="field"><label for="f-link">Link to your project</label><small id="h-link">Usually a GitHub address, such as https://github.com/yourname/milestone-2</small><input id="f-link" name="link" aria-describedby="h-link e-link" type="url" inputmode="url" maxlength="300"><p class="err" id="e-link" hidden></p></div>
@@ -125,11 +125,11 @@
 <div class="field"><label for="f-about">Short description</label><small id="h-about">What did you build, and what did you find out? Three to six sentences.</small><textarea id="f-about" name="about" aria-describedby="h-about e-about" maxlength="1500"></textarea><p class="err" id="e-about" hidden></p></div>
 <div class="field"><label for="f-ai">How did you use AI?</label><small id="h-ai">What did it do, what did you check, and what did it get wrong?</small><textarea id="f-ai" name="ai" aria-describedby="h-ai e-ai" maxlength="1000"></textarea><p class="err" id="e-ai" hidden></p></div>
 <fieldset class="field" style="border:0;padding:0;margin-inline:0"><legend class="lab">My project has</legend><label class="check"><input type="checkbox" name="have" value="A notebook with your own norm, distance and PCA functions"><span>A notebook with your own norm, distance and PCA functions</span></label><label class="check"><input type="checkbox" name="have" value="A check that your answers match NumPy or SciPy"><span>A check that your answers match NumPy or SciPy</span></label><label class="check"><input type="checkbox" name="have" value="Three tests, with the hypotheses written first"><span>Three tests, with the hypotheses written first</span></label><label class="check"><input type="checkbox" name="have" value="A one-page summary for people who are not statisticians"><span>A one-page summary for people who are not statisticians</span></label><label class="check"><input type="checkbox" name="have" value="A README and an `AI-LOG.md`"><span>A README and an <code>AI-LOG.md</code></span></label></fieldset>
-<button class="btn" type="submit">Prepare my submission</button>
+<button class="btn" type="submit">Send my project</button>
 </form>
-<div class="sent" id="sent" tabindex="-1" hidden><h3>One step left</h3><p id="goText"></p><div class="next" style="margin-top:0"><a class="btn" id="go" target="_blank" rel="noopener" href="#">Open GitHub</a><button class="btn plain" type="button" id="asText">Copy as text</button></div></div>
+<div class="sent" id="sent" tabindex="-1" role="status" hidden><h3 id="sentHead"></h3><p id="sentText"></p><button class="btn plain" type="button" id="asText">Copy as text</button></div>
 </section>
-<h2>Submissions and feedback</h2>
+<h2>Your projects and feedback</h2>
 <p id="subsText" role="status"></p><ul class="subs" id="subs" data-n="2"></ul>
 <button class="btn plain" type="button" id="refresh">Check again</button>
 <div class="next"><button class="btn plain" type="button" id="done" data-key="mile2" data-label="Mark milestone 2 as done">Mark milestone 2 as done</button><a class="btn" href="../weeks/week-08.html">Go to phase 3</a></div>
